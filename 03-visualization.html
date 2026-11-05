@@ -221,13 +221,23 @@ Bella Ratmelia &amp; Wei Xia
 <li>Bivariate (two variables) descriptive stats and visualization
 <ul>
 <li>both categorical</li>
-<li>both continuous (+ correlation plot)</li>
+<li>both continuous</li>
 <li>one categorical, one continuous</li>
 </ul></li>
 <li>Using Facets</li>
 <li>Best practices</li>
 <li>Recap + Quiz!</li>
 </ol>
+</section>
+<section id="todays-strategy-for-picking-a-chart" class="slide level2">
+<h2>Today’s strategy for picking a chart</h2>
+<ol type="1">
+<li>Have the ggplot documentation/cheatsheet open</li>
+<li>How many variables are involved? One, two, or more?</li>
+<li>Are they categorical or continuous? (With two: both categorical, both continuous, or one of each?)</li>
+<li>Look up that combination in the cheatsheet to find a chart that makes sense</li>
+</ol>
+<p>We’ll use this all session, and come back to it at the end.</p>
 </section>
 <section id="checklist-when-you-start-rstudio" class="slide level2">
 <h2>Checklist when you start RStudio</h2>
@@ -267,21 +277,11 @@ Bella Ratmelia &amp; Wei Xia
 </section>
 <section id="recap-descriptive-statistics" class="slide level2">
 <h2>Recap: Descriptive Statistics</h2>
+<p>Describing a single variable:</p>
 <ul>
-<li><p>Univariate (i.e.&nbsp;single variable) Descriptive Stats</p>
-<ul>
-<li>Central tendency: <code>mean()</code>, <code>median()</code> (R has no built-in mode function)</li>
-<li>Variability: <code>min()</code>, <code>max()</code>, <code>range()</code>, <code>IQR()</code>, <code>sd()</code> (standard deviation), <code>var()</code> (variance)</li>
-<li>Distribution shape: <code>skewness()</code> and <code>kurtosis()</code> from the <code>moments</code> package. Easiest to see with a histogram</li>
-<li><code>summary()</code> gives a quick overview of all columns at once</li>
-</ul></li>
-<li><p>Bivariate (i.e.&nbsp;two variables) Descriptive Stats</p>
-<ul>
-<li>Contingency table / cross tab (for categorical data)</li>
-<li>Covariance - describe how two variables vary together</li>
-<li>Correlation - describe relationship strength and direction <strong>in a sample</strong>. (If we want to use this to infer about a population from a sample, it would fall under inferential stats)</li>
-<li>Visualizations e.g.&nbsp;Scatterplots, side-by-side boxplots, stacked bar charts, etc.</li>
-</ul></li>
+<li><strong>Centre:</strong> <code>mean()</code>, <code>median()</code></li>
+<li><strong>Spread:</strong> <code>sd()</code>, <code>IQR()</code>, <code>range()</code></li>
+<li><strong>Shape:</strong> <code>skewness()</code>, <code>kurtosis()</code> (from the <code>moments</code> package)</li>
 </ul>
 </section>
 <section id="recap-long-vs-wide-data" class="slide level2">
@@ -306,7 +306,7 @@ Bella Ratmelia &amp; Wei Xia
 <span id="cb2-6"><a aria-label="6"></a>              <span class="at">min =</span> <span class="fu">min</span>(age, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
 <span id="cb2-7"><a aria-label="7"></a>              <span class="at">max =</span> <span class="fu">max</span>(age, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 6
+<pre><code># A tibble: 1 x 6
    mean median    sd   iqr   min   max
   &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
 1  41.1     39  14.3    23    18    95</code></pre>
@@ -441,7 +441,7 @@ Bella Ratmelia &amp; Wei Xia
 </div></section><section id="categorical-data---bar-chart-for-frequency-distribution" class="slide level2">
 <h2>Categorical Data - Bar chart for frequency distribution</h2>
 <ul>
-<li><p>The <code>age</code> variable is a numerical / continuous data. We can’t apply <code>mean()</code>, <code>median()</code> and other central tendency measures to categorical data such as <code>age_group</code> or <code>employment_status</code>. We can, however, visualize them.</p></li>
+<li><p>The <code>age</code> variable is a numerical / continuous data. We can’t apply <code>mean()</code>, <code>median()</code> and other central tendency measures to categorical data such as <code>age_group</code> or <code>education</code>. We can, however, visualize them.</p></li>
 <li><p>When dealing with categorical data, first take note on whether you want to visualize the <strong>proportion</strong> or the <strong>frequency distribution</strong>.</p></li>
 <li><p>Let’s visualize the frequency distribution of survey participants by <code>country</code>:</p></li>
 </ul>
@@ -468,14 +468,13 @@ Bella Ratmelia &amp; Wei Xia
 <p>When we want to show proportion (i.e.&nbsp;in terms of “parts of whole”), we must first quickly calculate the proportion with <code>count()</code></p>
 <p>Let’s create a new dataframe called <code>wvs_country_proportion</code> to hold this data.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>wvs_country_proportion <span class="ot">&lt;-</span> wvs_cleaned <span class="sc">|&gt;</span> </span>
-<span id="cb11-2"><a aria-label="2"></a>    <span class="fu">group_by</span>(country) <span class="sc">|&gt;</span></span>
-<span id="cb11-3"><a aria-label="3"></a>    <span class="fu">summarize</span>(<span class="at">n =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span> <span class="co"># count the number of participants each country</span></span>
-<span id="cb11-4"><a aria-label="4"></a>    <span class="fu">mutate</span>(<span class="at">proportion =</span> n<span class="sc">/</span><span class="fu">sum</span>(n)) <span class="co"># calculate proportion</span></span>
-<span id="cb11-5"><a aria-label="5"></a></span>
-<span id="cb11-6"><a aria-label="6"></a><span class="fu">print</span>(wvs_country_proportion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>wvs_country_proportion <span class="ot">&lt;-</span> wvs_cleaned <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a aria-label="2"></a>    <span class="fu">count</span>(country) <span class="sc">|&gt;</span> <span class="co"># count the number of participants each country</span></span>
+<span id="cb11-3"><a aria-label="3"></a>    <span class="fu">mutate</span>(<span class="at">proportion =</span> n<span class="sc">/</span><span class="fu">sum</span>(n)) <span class="co"># calculate proportion</span></span>
+<span id="cb11-4"><a aria-label="4"></a></span>
+<span id="cb11-5"><a aria-label="5"></a><span class="fu">print</span>(wvs_country_proportion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 3
+<pre><code># A tibble: 4 x 3
   country           n proportion
   &lt;fct&gt;         &lt;int&gt;      &lt;dbl&gt;
 1 Turkey         1216      0.238
@@ -538,6 +537,15 @@ Bella Ratmelia &amp; Wei Xia
 <h1>Bivariate Descriptive Stats + Visualization</h1>
 
 </section>
+<section id="recap-bivariate-descriptive-stats" class="slide level2">
+<h2>Recap: Bivariate Descriptive Stats</h2>
+<ul>
+<li>Contingency table / cross tab (for categorical data)</li>
+<li>Covariance - describe how two variables vary together</li>
+<li>Correlation - describe relationship strength and direction <strong>in a sample</strong>. (If we want to use this to infer about a population from a sample, it would fall under inferential stats)</li>
+<li>Visualizations e.g.&nbsp;Scatterplots, side-by-side boxplots, stacked bar charts, etc.</li>
+</ul>
+</section>
 <section id="three-combinations-in-bivariate-descriptive-stats" class="slide level2">
 <h2>Three Combinations in Bivariate Descriptive Stats</h2>
 <p>Bivariate descriptive statistics describe and summarize relationships between two variables in your dataset <strong>without making inferences about a larger population</strong>. They include numeric measures like correlation or covariance, and visualizations like scatterplots, side-by-side boxplots, or contingency tables.</p>
@@ -578,7 +586,7 @@ Bella Ratmelia &amp; Wei Xia
 <span id="cb17-3"><a aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span> <span class="co"># count the frequency of participants by age group and country </span></span>
 <span id="cb17-4"><a aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">prop =</span> n<span class="sc">/</span><span class="fu">sum</span>(n)) <span class="co"># calculate proportion</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 16 × 4
+<pre><code># A tibble: 16 x 4
 # Groups:   country [4]
    country       age_group     n   prop
    &lt;fct&gt;         &lt;chr&gt;     &lt;int&gt;  &lt;dbl&gt;
@@ -711,7 +719,7 @@ Bella Ratmelia &amp; Wei Xia
 <span id="cb25-6"><a aria-label="6"></a>    <span class="at">sd_secular =</span> <span class="fu">sd</span>(secular_values, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb25-7"><a aria-label="7"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 4
+<pre><code># A tibble: 4 x 4
   country       mean_secular median_secular sd_secular
   &lt;fct&gt;                &lt;dbl&gt;          &lt;dbl&gt;      &lt;dbl&gt;
 1 Turkey               0.270          0.248      0.158
