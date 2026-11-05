@@ -328,8 +328,8 @@ Bella Ratmelia &amp; Wei Xia
 <span id="cb3-3"><a aria-label="3"></a>wvs_data <span class="sc">|&gt;</span> <span class="fu">drop_na</span>(life_satisfaction) <span class="sc">|&gt;</span> <span class="fu">nrow</span>() <span class="co"># drop rows missing life_satisfaction only</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 5252
-[1] 5102
-[1] 5243</code></pre>
+[1] 5064
+[1] 5244</code></pre>
 </div>
 </div>
 <p><em>Why might dropping every incomplete row be a bad idea?</em></p>
@@ -358,7 +358,7 @@ Bella Ratmelia &amp; Wei Xia
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">dim</span>(wvs_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 5102   15</code></pre>
+<pre><code>[1] 5064   15</code></pre>
 </div>
 </div>
 </section>
@@ -412,23 +412,23 @@ Bella Ratmelia &amp; Wei Xia
 <p>Preview of the filtered data:</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>Rows: 5,102
+<pre><code>Rows: 5,064
 Columns: 15
-$ respondent_id          &lt;dbl&gt; 344070882, 344072005, 344071354, 344070282, 344…
-$ country                &lt;chr&gt; "Hong Kong SAR", "Hong Kong SAR", "Hong Kong SA…
-$ sex                    &lt;chr&gt; "Male", "Female", "Female", "Male", "Male", "Fe…
-$ age                    &lt;dbl&gt; 62, 29, 55, 62, 41, 69, 25, 28, 62, 66, 57, 69,…
-$ urban_rural            &lt;chr&gt; "Urban", "Urban", "Urban", "Urban", "Urban", "U…
-$ income_level           &lt;chr&gt; "Medium", "Low", "Medium", "Low", "Medium", "Me…
-$ marital_status         &lt;chr&gt; "Married", "Single", "Separated", "Married", "S…
-$ education              &lt;chr&gt; "Middle", "Middle", "Higher", "Lower", "Middle"…
-$ life_satisfaction      &lt;dbl&gt; 8, 2, 7, 7, 7, 5, 4, 6, 10, 5, 8, 7, 5, 6, 5, 8…
-$ freedom_of_choice      &lt;dbl&gt; 7, 3, 5, 8, 6, 6, 5, 6, 10, 5, 8, 6, 5, 5, 7, 1…
-$ financial_satisfaction &lt;dbl&gt; 7, 2, 6, 9, 6, 5, 4, 5, 8, 5, 8, 7, 5, 5, 5, 8,…
-$ trust_people           &lt;chr&gt; "Trusted", "Not trusted", "Trusted", "Not trust…
-$ importance_of_god      &lt;dbl&gt; 1, 1, 6, 3, 6, 5, 3, 7, 9, 3, 8, 5, 1, 5, 3, 10…
-$ emancipative_values    &lt;dbl&gt; 0.7133333, 0.8263889, 0.6137963, 0.4725926, 0.5…
-$ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444, 0.6…</code></pre>
+$ respondent_id          &lt;dbl&gt; 344000109, 344000036, 344000445, 344001032, 344~
+$ country                &lt;chr&gt; "Hong Kong SAR", "Hong Kong SAR", "Hong Kong SA~
+$ sex                    &lt;chr&gt; "Female", "Female", "Female", "Female", "Female~
+$ age                    &lt;dbl&gt; 28, 35, 52, 21, 30, 56, 46, 38, 25, 45, 55, 50,~
+$ urban_rural            &lt;chr&gt; "Urban", "Urban", "Urban", "Urban", "Urban", "U~
+$ income_level           &lt;chr&gt; "Medium", "Medium", "High", "Low", "Low", "Medi~
+$ marital_status         &lt;chr&gt; "Single", "Married", "Single", "Single", "Singl~
+$ education              &lt;chr&gt; "Middle", "Higher", "Higher", "Higher", "Middle~
+$ life_satisfaction      &lt;dbl&gt; 8, 7, 9, 3, 8, 8, 6, 7, 7, 8, 6, 8, 7, 7, 7, 7,~
+$ freedom_of_choice      &lt;dbl&gt; 8, 7, 8, 5, 8, 8, 6, 8, 7, 10, 6, 8, 7, 7, 7, 7~
+$ financial_satisfaction &lt;dbl&gt; 8, 5, 9, 3, 3, 8, 6, 1, 7, 8, 7, 6, 5, 5, 7, 6,~
+$ trust_people           &lt;chr&gt; "Trusted", "Not trusted", "Not trusted", "Not t~
+$ importance_of_god      &lt;dbl&gt; 6, 2, 9, 8, 1, 8, 8, 5, 1, 8, 1, 8, 10, 1, 8, 1~
+$ emancipative_values    &lt;dbl&gt; 0.6334, 0.4518, 0.5116, 0.6308, 0.3768, 0.3343,~
+$ secular_values         &lt;dbl&gt; 0.4046, 0.4742, 0.5538, 0.1280, 0.3842, 0.4358,~</code></pre>
 </div>
 </div>
 </section>
@@ -441,13 +441,13 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <span id="cb13-3"><a aria-label="3"></a>    <span class="fu">select</span>(respondent_id, satisfaction) <span class="sc">|&gt;</span></span>
 <span id="cb13-4"><a aria-label="4"></a>    <span class="fu">print</span>(<span class="at">n =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5,102 × 2
+<pre><code># A tibble: 5,064 x 2
   respondent_id satisfaction
           &lt;dbl&gt;        &lt;dbl&gt;
-1     344070882            8
-2     344072005            2
-3     344071354            7
-# ℹ 5,099 more rows</code></pre>
+1     344000109            8
+2     344000036            7
+3     344000445            9
+# i 5,061 more rows</code></pre>
 </div>
 </div>
 <p>(We’re not saving this result, so the column is still called <code>life_satisfaction</code>.)</p>
@@ -463,16 +463,16 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <p>Checking the structure:</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 15
+<pre><code># A tibble: 6 x 15
   respondent_id country      sex     age urban_rural income_level marital_status
           &lt;dbl&gt; &lt;chr&gt;        &lt;chr&gt; &lt;dbl&gt; &lt;chr&gt;       &lt;chr&gt;        &lt;chr&gt;         
-1     792070014 Turkey       Male     95 Urban       Medium       Single        
-2     344070043 Hong Kong S… Male     91 Urban       Low          Married       
-3     344070645 Hong Kong S… Male     89 Urban       Low          Widowed       
-4     344070124 Hong Kong S… Male     88 Urban       Medium       Widowed       
-5     344070040 Hong Kong S… Male     88 Urban       Low          Married       
-6     344070082 Hong Kong S… Male     88 Urban       Low          Married       
-# ℹ 8 more variables: education &lt;chr&gt;, life_satisfaction &lt;dbl&gt;,
+1     792000461 Turkey       Male     95 Urban       Medium       Married       
+2     792001320 Turkey       Male     95 Urban       Medium       Widowed       
+3     344001151 Hong Kong S~ Male     91 Urban       Low          Married       
+4     344000263 Hong Kong S~ Fema~    89 Urban       Medium       Living togeth~
+5     344000655 Hong Kong S~ Male     88 Urban       Medium       Divorced      
+6     344000022 Hong Kong S~ Male     88 Urban       Low          Divorced      
+# i 8 more variables: education &lt;chr&gt;, life_satisfaction &lt;dbl&gt;,
 #   freedom_of_choice &lt;dbl&gt;, financial_satisfaction &lt;dbl&gt;, trust_people &lt;chr&gt;,
 #   importance_of_god &lt;dbl&gt;, emancipative_values &lt;dbl&gt;, secular_values &lt;dbl&gt;</code></pre>
 </div>
@@ -487,7 +487,7 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <span id="cb17-3"><a aria-label="3"></a>    <span class="fu">filter</span>(country <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Indonesia"</span>, <span class="st">"Malaysia"</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb17-4"><a aria-label="4"></a>    <span class="fu">distinct</span>(country)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 2 × 1
+<pre><code># A tibble: 2 x 1
   country  
   &lt;chr&gt;    
 1 Indonesia
@@ -507,15 +507,15 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <p>Preview of the new column alongside the original ones:</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5,102 × 3
+<pre><code># A tibble: 5,064 x 3
   life_satisfaction financial_satisfaction avg_satisfaction
               &lt;dbl&gt;                  &lt;dbl&gt;            &lt;dbl&gt;
-1                 8                      5              6.5
-2                10                      2              6  
-3                 4                      5              4.5
-4                 1                      1              1  
-5                 9                      8              8.5
-# ℹ 5,097 more rows</code></pre>
+1                 7                      8              7.5
+2                 4                      4              4  
+3                 5                      5              5  
+4                 8                     10              9  
+5                 6                      7              6.5
+# i 5,059 more rows</code></pre>
 </div>
 </div>
 </section>
@@ -534,14 +534,14 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <p>Preview of age groups:</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5,102 × 2
+<pre><code># A tibble: 5,064 x 2
     age age_group
   &lt;dbl&gt; &lt;chr&gt;    
 1    95 61+      
-2    91 61+      
-3    89 61+      
-4    88 61+      
-# ℹ 5,098 more rows</code></pre>
+2    95 61+      
+3    91 61+      
+4    89 61+      
+# i 5,060 more rows</code></pre>
 </div>
 </div>
 </section>
@@ -588,24 +588,24 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 </section>
 <section id="prep-before-analysis-convert-to-factors-output" class="slide level2 output-location-slide"><h2>Prep before analysis: convert to factors</h2><div class="cell output-location-slide">
 <div class="cell-output cell-output-stdout">
-<pre><code>tibble [5,102 × 17] (S3: tbl_df/tbl/data.frame)
- $ respondent_id         : num [1:5102] 7.92e+08 3.44e+08 3.44e+08 3.44e+08 3.44e+08 ...
- $ country               : Factor w/ 4 levels "Turkey","Hong Kong SAR",..: 1 2 2 2 2 2 2 2 2 2 ...
- $ sex                   : Factor w/ 2 levels "Male","Female": 1 1 1 1 1 1 1 2 1 1 ...
- $ age                   : num [1:5102] 95 91 89 88 88 88 87 86 86 86 ...
+<pre><code>tibble [5,064 x 17] (S3: tbl_df/tbl/data.frame)
+ $ respondent_id         : num [1:5064] 7.92e+08 7.92e+08 3.44e+08 3.44e+08 3.44e+08 ...
+ $ country               : Factor w/ 4 levels "Turkey","Hong Kong SAR",..: 1 1 2 2 2 2 2 2 2 2 ...
+ $ sex                   : Factor w/ 2 levels "Male","Female": 1 1 1 2 1 1 1 1 1 1 ...
+ $ age                   : num [1:5064] 95 95 91 89 88 88 88 88 87 87 ...
  $ urban_rural           : Factor w/ 2 levels "Urban","Rural": 1 1 1 1 1 1 1 1 1 1 ...
- $ income_level          : Factor w/ 3 levels "Medium","Low",..: 1 2 2 1 2 2 2 1 1 2 ...
- $ marital_status        : Factor w/ 6 levels "Single","Married",..: 1 2 3 3 2 2 2 3 4 2 ...
- $ education             : Factor w/ 3 levels "Lower","Middle",..: 1 1 1 1 1 1 2 1 1 1 ...
- $ life_satisfaction     : num [1:5102] 8 10 4 1 9 10 8 5 8 5 ...
- $ freedom_of_choice     : num [1:5102] 1 1 5 9 10 9 5 1 8 5 ...
- $ financial_satisfaction: num [1:5102] 5 2 5 1 8 10 6 6 6 3 ...
- $ trust_people          : Factor w/ 2 levels "Not trusted",..: 1 1 1 1 1 1 1 1 2 1 ...
- $ importance_of_god     : num [1:5102] 10 6 9 1 6 10 1 1 2 1 ...
- $ emancipative_values   : num [1:5102] 0.25 0.339 0.464 0.657 0.471 ...
- $ secular_values        : num [1:5102] 0.151 0.345 0.401 0.597 0.313 ...
- $ avg_satisfaction      : num [1:5102] 6.5 6 4.5 1 8.5 10 7 5.5 7 4 ...
- $ age_group             : chr [1:5102] "61+" "61+" "61+" "61+" ...</code></pre>
+ $ income_level          : Factor w/ 3 levels "Medium","Low",..: 1 1 2 1 1 2 1 2 2 2 ...
+ $ marital_status        : Factor w/ 6 levels "Married","Widowed",..: 1 2 1 3 4 4 1 1 1 1 ...
+ $ education             : Factor w/ 3 levels "Lower","Higher",..: 1 1 1 1 2 3 2 1 1 3 ...
+ $ life_satisfaction     : num [1:5064] 7 4 5 8 6 6 6 5 6 8 ...
+ $ freedom_of_choice     : num [1:5064] 8 7 5 10 6 5 6 5 5 10 ...
+ $ financial_satisfaction: num [1:5064] 8 4 5 10 7 3 6 3 5 10 ...
+ $ trust_people          : Factor w/ 2 levels "Not trusted",..: 1 1 1 1 1 1 2 1 1 1 ...
+ $ importance_of_god     : num [1:5064] 10 10 10 7 3 1 8 1 10 1 ...
+ $ emancipative_values   : num [1:5064] 0.229 0.693 0.338 0.49 0.526 ...
+ $ secular_values        : num [1:5064] 0 0.153 0.495 0.503 0.433 ...
+ $ avg_satisfaction      : num [1:5064] 7.5 4 5 9 6.5 4.5 6 4 5.5 9 ...
+ $ age_group             : chr [1:5064] "61+" "61+" "61+" "61+" ...</code></pre>
 </div>
 </div></section><section id="prep-before-analysis-convert-to-factors-shortcut-ver." class="slide level2">
 <h2>Prep before analysis: convert to factors (shortcut ver.)</h2>
@@ -627,24 +627,24 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 </section>
 <section id="prep-before-analysis-convert-to-factors-shortcut-ver.-output" class="slide level2 output-location-slide"><h2>Prep before analysis: convert to factors (shortcut ver.)</h2><div class="cell output-location-slide">
 <div class="cell-output cell-output-stdout">
-<pre><code>tibble [5,102 × 17] (S3: tbl_df/tbl/data.frame)
- $ respondent_id         : num [1:5102] 7.92e+08 3.44e+08 3.44e+08 3.44e+08 3.44e+08 ...
- $ country               : Factor w/ 4 levels "Turkey","Hong Kong SAR",..: 1 2 2 2 2 2 2 2 2 2 ...
- $ sex                   : Factor w/ 2 levels "Male","Female": 1 1 1 1 1 1 1 2 1 1 ...
- $ age                   : num [1:5102] 95 91 89 88 88 88 87 86 86 86 ...
+<pre><code>tibble [5,064 x 17] (S3: tbl_df/tbl/data.frame)
+ $ respondent_id         : num [1:5064] 7.92e+08 7.92e+08 3.44e+08 3.44e+08 3.44e+08 ...
+ $ country               : Factor w/ 4 levels "Turkey","Hong Kong SAR",..: 1 1 2 2 2 2 2 2 2 2 ...
+ $ sex                   : Factor w/ 2 levels "Male","Female": 1 1 1 2 1 1 1 1 1 1 ...
+ $ age                   : num [1:5064] 95 95 91 89 88 88 88 88 87 87 ...
  $ urban_rural           : Factor w/ 2 levels "Urban","Rural": 1 1 1 1 1 1 1 1 1 1 ...
- $ income_level          : Factor w/ 3 levels "Medium","Low",..: 1 2 2 1 2 2 2 1 1 2 ...
- $ marital_status        : Factor w/ 6 levels "Single","Married",..: 1 2 3 3 2 2 2 3 4 2 ...
- $ education             : Factor w/ 3 levels "Lower","Middle",..: 1 1 1 1 1 1 2 1 1 1 ...
- $ life_satisfaction     : num [1:5102] 8 10 4 1 9 10 8 5 8 5 ...
- $ freedom_of_choice     : num [1:5102] 1 1 5 9 10 9 5 1 8 5 ...
- $ financial_satisfaction: num [1:5102] 5 2 5 1 8 10 6 6 6 3 ...
- $ trust_people          : Factor w/ 2 levels "Not trusted",..: 1 1 1 1 1 1 1 1 2 1 ...
- $ importance_of_god     : num [1:5102] 10 6 9 1 6 10 1 1 2 1 ...
- $ emancipative_values   : num [1:5102] 0.25 0.339 0.464 0.657 0.471 ...
- $ secular_values        : num [1:5102] 0.151 0.345 0.401 0.597 0.313 ...
- $ avg_satisfaction      : num [1:5102] 6.5 6 4.5 1 8.5 10 7 5.5 7 4 ...
- $ age_group             : chr [1:5102] "61+" "61+" "61+" "61+" ...</code></pre>
+ $ income_level          : Factor w/ 3 levels "Medium","Low",..: 1 1 2 1 1 2 1 2 2 2 ...
+ $ marital_status        : Factor w/ 6 levels "Married","Widowed",..: 1 2 1 3 4 4 1 1 1 1 ...
+ $ education             : Factor w/ 3 levels "Lower","Higher",..: 1 1 1 1 2 3 2 1 1 3 ...
+ $ life_satisfaction     : num [1:5064] 7 4 5 8 6 6 6 5 6 8 ...
+ $ freedom_of_choice     : num [1:5064] 8 7 5 10 6 5 6 5 5 10 ...
+ $ financial_satisfaction: num [1:5064] 8 4 5 10 7 3 6 3 5 10 ...
+ $ trust_people          : Factor w/ 2 levels "Not trusted",..: 1 1 1 1 1 1 2 1 1 1 ...
+ $ importance_of_god     : num [1:5064] 10 10 10 7 3 1 8 1 10 1 ...
+ $ emancipative_values   : num [1:5064] 0.229 0.693 0.338 0.49 0.526 ...
+ $ secular_values        : num [1:5064] 0 0.153 0.495 0.503 0.433 ...
+ $ avg_satisfaction      : num [1:5064] 7.5 4 5 9 6.5 4.5 6 4 5.5 9 ...
+ $ age_group             : chr [1:5064] "61+" "61+" "61+" "61+" ...</code></pre>
 </div>
 </div></section><section id="analysis-1---summary-stats-of-life_satisfaction-for-each-country" class="slide level2">
 <h2>Analysis 1 - summary stats of life_satisfaction for each country</h2>
@@ -679,13 +679,13 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 </section>
 <section id="analysis-1---summary-stats-of-life_satisfaction-for-each-country-output" class="slide level2 output-location-slide"><h2>Analysis 1 - summary stats of life_satisfaction for each country</h2><div class="cell output-location-slide">
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 5
+<pre><code># A tibble: 4 x 5
   country           n mean_satisfaction median_satisfaction sd_satisfaction
   &lt;fct&gt;         &lt;int&gt;             &lt;dbl&gt;               &lt;dbl&gt;           &lt;dbl&gt;
-1 Indonesia      1301              7.63                   8            2.39
-2 Malaysia       1313              6.99                   7            1.75
-3 Hong Kong SAR  1272              6.61                   7            1.80
-4 Turkey         1216              6.48                   7            1.85</code></pre>
+1 Indonesia      1297              7.53                   8            2.37
+2 Malaysia       1292              7.02                   7            1.73
+3 Hong Kong SAR  1265              6.55                   7            1.80
+4 Turkey         1210              6.51                   7            1.84</code></pre>
 </div>
 </div></section><section id="shortcut-counting-rows-with-count" class="slide level2">
 <h2>Shortcut: counting rows with <code>count()</code></h2>
@@ -694,13 +694,13 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a><span class="co"># same as: group_by(country) |&gt; summarise(n = n())</span></span>
 <span id="cb31-2"><a aria-label="2"></a>wvs_cleaned <span class="sc">|&gt;</span> <span class="fu">count</span>(country)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 2
+<pre><code># A tibble: 4 x 2
   country           n
   &lt;fct&gt;         &lt;int&gt;
-1 Turkey         1216
-2 Hong Kong SAR  1272
-3 Indonesia      1301
-4 Malaysia       1313</code></pre>
+1 Turkey         1210
+2 Hong Kong SAR  1265
+3 Indonesia      1297
+4 Malaysia       1292</code></pre>
 </div>
 </div>
 <p>You can count by more than one column too, e.g.&nbsp;<code>count(country, age_group)</code>.</p>
@@ -722,21 +722,21 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 </section>
 <section id="analysis-2---how-many-has-below-and-average-life_satisfaction-output" class="slide level2 output-location-slide"><h2>Analysis 2 - How many has below and average life_satisfaction?</h2><div class="cell output-location-slide">
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5,102 × 18
+<pre><code># A tibble: 5,064 x 18
    respondent_id country     sex     age urban_rural income_level marital_status
            &lt;dbl&gt; &lt;fct&gt;       &lt;fct&gt; &lt;dbl&gt; &lt;fct&gt;       &lt;fct&gt;        &lt;fct&gt;         
- 1     792070014 Turkey      Male     95 Urban       Medium       Single        
- 2     344070043 Hong Kong … Male     91 Urban       Low          Married       
- 3     344070645 Hong Kong … Male     89 Urban       Low          Widowed       
- 4     344070124 Hong Kong … Male     88 Urban       Medium       Widowed       
- 5     344070040 Hong Kong … Male     88 Urban       Low          Married       
- 6     344070082 Hong Kong … Male     88 Urban       Low          Married       
- 7     344070833 Hong Kong … Male     87 Urban       Low          Married       
- 8     344070437 Hong Kong … Fema…    86 Urban       Medium       Widowed       
- 9     344070274 Hong Kong … Male     86 Urban       Medium       Separated     
-10     344070159 Hong Kong … Male     86 Urban       Low          Married       
-# ℹ 5,092 more rows
-# ℹ 11 more variables: education &lt;fct&gt;, life_satisfaction &lt;dbl&gt;,
+ 1     792000461 Turkey      Male     95 Urban       Medium       Married       
+ 2     792001320 Turkey      Male     95 Urban       Medium       Widowed       
+ 3     344001151 Hong Kong ~ Male     91 Urban       Low          Married       
+ 4     344000263 Hong Kong ~ Fema~    89 Urban       Medium       Living togeth~
+ 5     344000655 Hong Kong ~ Male     88 Urban       Medium       Divorced      
+ 6     344000022 Hong Kong ~ Male     88 Urban       Low          Divorced      
+ 7     344001137 Hong Kong ~ Male     88 Urban       Medium       Married       
+ 8     344000104 Hong Kong ~ Male     88 Urban       Low          Married       
+ 9     344001233 Hong Kong ~ Male     87 Urban       Low          Married       
+10     344000164 Hong Kong ~ Male     87 Urban       Low          Married       
+# i 5,054 more rows
+# i 11 more variables: education &lt;fct&gt;, life_satisfaction &lt;dbl&gt;,
 #   freedom_of_choice &lt;dbl&gt;, financial_satisfaction &lt;dbl&gt;, trust_people &lt;fct&gt;,
 #   importance_of_god &lt;dbl&gt;, emancipative_values &lt;dbl&gt;, secular_values &lt;dbl&gt;,
 #   avg_satisfaction &lt;dbl&gt;, age_group &lt;chr&gt;, satisfaction_group &lt;chr&gt;</code></pre>
@@ -755,14 +755,14 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <span id="cb35-8"><a aria-label="8"></a>        <span class="at">values_from =</span> avg_satisfaction</span>
 <span id="cb35-9"><a aria-label="9"></a>    ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 5
+<pre><code># A tibble: 4 x 5
 # Groups:   country [4]
   country       `18-28` `29-44` `45-60` `61+`
   &lt;fct&gt;           &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt;
-1 Turkey           6.57    6.54    6.36  6.2 
-2 Hong Kong SAR    6.31    6.33    6.57  7.26
-3 Indonesia        7.90    7.53    7.57  7.55
-4 Malaysia         7.05    6.91    7.01  7.14</code></pre>
+1 Turkey           6.55    6.64    6.42  6   
+2 Hong Kong SAR    6.41    6.30    6.59  6.91
+3 Indonesia        7.50    7.69    7.41  7.15
+4 Malaysia         7.09    6.90    7.14  6.94</code></pre>
 </div>
 </div>
 </section>
@@ -806,42 +806,42 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <tr class="odd">
 <td style="text-align: left;">Indonesia</td>
 <td style="text-align: left;">18-28</td>
-<td style="text-align: right;">308</td>
+<td style="text-align: right;">324</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Indonesia</td>
 <td style="text-align: left;">29-44</td>
-<td style="text-align: right;">529</td>
+<td style="text-align: right;">537</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Indonesia</td>
 <td style="text-align: left;">45-60</td>
-<td style="text-align: right;">360</td>
+<td style="text-align: right;">329</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Indonesia</td>
 <td style="text-align: left;">61+</td>
-<td style="text-align: right;">104</td>
+<td style="text-align: right;">107</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Malaysia</td>
 <td style="text-align: left;">18-28</td>
-<td style="text-align: right;">379</td>
+<td style="text-align: right;">363</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Malaysia</td>
 <td style="text-align: left;">29-44</td>
-<td style="text-align: right;">511</td>
+<td style="text-align: right;">526</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Malaysia</td>
 <td style="text-align: left;">45-60</td>
-<td style="text-align: right;">349</td>
+<td style="text-align: right;">338</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Malaysia</td>
 <td style="text-align: left;">61+</td>
-<td style="text-align: right;">74</td>
+<td style="text-align: right;">65</td>
 </tr>
 </tbody>
 </table>
@@ -865,17 +865,17 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Indonesia</td>
-<td style="text-align: right;">308</td>
-<td style="text-align: right;">529</td>
-<td style="text-align: right;">360</td>
-<td style="text-align: right;">104</td>
+<td style="text-align: right;">324</td>
+<td style="text-align: right;">537</td>
+<td style="text-align: right;">329</td>
+<td style="text-align: right;">107</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Malaysia</td>
-<td style="text-align: right;">379</td>
-<td style="text-align: right;">511</td>
-<td style="text-align: right;">349</td>
-<td style="text-align: right;">74</td>
+<td style="text-align: right;">363</td>
+<td style="text-align: right;">526</td>
+<td style="text-align: right;">338</td>
+<td style="text-align: right;">65</td>
 </tr>
 </tbody>
 </table>
@@ -890,13 +890,13 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a>wvs_data <span class="ot">&lt;-</span> wvs_data <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">wrong_column =</span> <span class="st">"random values"</span>)</span>
 <span id="cb37-2"><a aria-label="2"></a>wvs_data <span class="sc">|&gt;</span> <span class="fu">select</span>(country, wrong_column) <span class="sc">|&gt;</span> <span class="fu">print</span>(<span class="at">n =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5,102 × 2
+<pre><code># A tibble: 5,064 x 2
   country       wrong_column 
   &lt;chr&gt;         &lt;chr&gt;        
 1 Turkey        random values
-2 Hong Kong SAR random values
+2 Turkey        random values
 3 Hong Kong SAR random values
-# ℹ 5,099 more rows</code></pre>
+# i 5,061 more rows</code></pre>
 </div>
 </div>
 </section>
@@ -908,13 +908,13 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 </div>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5,102 × 1
+<pre><code># A tibble: 5,064 x 1
   country      
   &lt;chr&gt;        
 1 Turkey       
-2 Hong Kong SAR
+2 Turkey       
 3 Hong Kong SAR
-# ℹ 5,099 more rows</code></pre>
+# i 5,061 more rows</code></pre>
 </div>
 </div>
 </section></section>
@@ -989,12 +989,12 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <span id="cb42-7"><a aria-label="7"></a>    <span class="fu">glimpse</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>Rows: 326
+<pre><code>Rows: 320
 Columns: 4
-$ respondent_id &lt;dbl&gt; 360070522, 360070490, 360072309, 360070795, 360071345, 3…
-$ country       &lt;chr&gt; "Indonesia", "Indonesia", "Indonesia", "Indonesia", "Ind…
-$ urban_rural   &lt;chr&gt; "Urban", "Urban", "Urban", "Urban", "Urban", "Urban", "U…
-$ age           &lt;dbl&gt; 76, 74, 71, 70, 68, 68, 67, 66, 66, 65, 65, 65, 65, 64, …</code></pre>
+$ respondent_id &lt;dbl&gt; 360000053, 360000530, 360000852, 360000535, 360001300, 3~
+$ country       &lt;chr&gt; "Indonesia", "Indonesia", "Indonesia", "Indonesia", "Ind~
+$ urban_rural   &lt;chr&gt; "Urban", "Urban", "Urban", "Urban", "Urban", "Urban", "U~
+$ age           &lt;dbl&gt; 80, 71, 70, 70, 70, 68, 68, 68, 67, 66, 66, 65, 65, 65, ~</code></pre>
 </div>
 </div>
 </section>
@@ -1017,18 +1017,18 @@ $ age           &lt;dbl&gt; 76, 74, 71, 70, 68, 68, 67, 66, 66, 65, 65, 65, 65, 
 
 </section><section id="to-try-at-home-exercise-2-output" class="slide level2 output-location-slide"><h2>To try at home: Exercise 2</h2><div class="cell output-location-slide">
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 8 × 8
+<pre><code># A tibble: 8 x 8
 # Groups:   country [4]
   country       sex    observation mean_age median_age oldest youngest std_dev
   &lt;chr&gt;         &lt;chr&gt;        &lt;int&gt;    &lt;dbl&gt;      &lt;dbl&gt;  &lt;dbl&gt;    &lt;dbl&gt;   &lt;dbl&gt;
-1 Hong Kong SAR Female         687     46.8         46     86       18    15.2
-2 Hong Kong SAR Male           585     47.3         47     91       18    16.9
-3 Indonesia     Female         713     38.3         37     78       18    12.8
-4 Indonesia     Male           588     41.4         41     80       18    13.9
-5 Malaysia      Female         656     37.7         35     80       18    12.8
-6 Malaysia      Male           657     39.0         36     79       18    13.6
-7 Turkey        Female         615     40.1         38     80       18    12.5
-8 Turkey        Male           601     38.2         36     95       18    12.8</code></pre>
+1 Hong Kong SAR Female         679     45.8         45     89       18    15.4
+2 Hong Kong SAR Male           586     48.2         48     91       18    16.9
+3 Indonesia     Female         719     37.2         35     74       18    12.6
+4 Indonesia     Male           578     41.1         40     80       18    14.3
+5 Malaysia      Female         633     38.0         35     80       18    12.7
+6 Malaysia      Male           659     38.4         35     79       18    12.9
+7 Turkey        Female         604     39.8         37     80       18    12.6
+8 Turkey        Male           606     38.7         36     95       18    13.3</code></pre>
 </div>
 </div></section></section>
 <section>
@@ -1049,14 +1049,14 @@ $ age           &lt;dbl&gt; 76, 74, 71, 70, 68, 68, 67, 66, 66, 65, 65, 65, 65, 
 <span id="cb46-7"><a aria-label="7"></a>                 <span class="at">values_to =</span> <span class="st">"count"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb46-8"><a aria-label="8"></a>    <span class="fu">print</span>(<span class="at">n =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 8 × 3
+<pre><code># A tibble: 8 x 3
   country   age_group count
   &lt;chr&gt;     &lt;chr&gt;     &lt;int&gt;
-1 Indonesia 18-28       308
-2 Indonesia 29-44       529
-3 Indonesia 45-60       360
-4 Indonesia 61+         104
-# ℹ 4 more rows</code></pre>
+1 Indonesia 18-28       324
+2 Indonesia 29-44       537
+3 Indonesia 45-60       329
+4 Indonesia 61+         107
+# i 4 more rows</code></pre>
 </div>
 </div>
 </section>
@@ -1192,7 +1192,7 @@ $ age           &lt;dbl&gt; 76, 74, 71, 70, 68, 68, 67, 66, 66, 65, 65, 65, 65, 
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a aria-label="1"></a>df <span class="ot">&lt;-</span> df <span class="sc">|&gt;</span> <span class="fu">separate_wider_delim</span>(<span class="st">"full_name"</span>, <span class="at">delim =</span> <span class="st">"_"</span>, <span class="at">names =</span> <span class="fu">c</span>(<span class="st">"first"</span>, <span class="st">"last"</span>))</span>
 <span id="cb67-2"><a aria-label="2"></a><span class="fu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 2 × 3
+<pre><code># A tibble: 2 x 3
   first last  full_address        
   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;               
 1 John  Doe   123 Main St, NYC, NY
@@ -1205,7 +1205,7 @@ $ age           &lt;dbl&gt; 76, 74, 71, 70, 68, 68, 67, 66, 66, 65, 65, 65, 65, 
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a aria-label="1"></a>df <span class="sc">|&gt;</span> <span class="fu">separate_longer_delim</span>(full_address, <span class="at">delim =</span> <span class="st">", "</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 3
+<pre><code># A tibble: 6 x 3
   first last  full_address
   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;       
 1 John  Doe   123 Main St 
