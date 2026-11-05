@@ -6,9 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Bella Ratmelia">
 
-<title>Sample Quarto Document – Introductory R for Social Sciences</title>
+<title>The World Values Survey Dataset – Introductory R for Social Sciences</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -27,80 +26,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../">
-<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/popper.min.js"></script>
-<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../site_libs/quarto-html/anchor.min.js"></script>
-<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-4813475e17735c40693ac30984169f89.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-4813475e17735c40693ac30984169f89.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -129,35 +74,6 @@ div.csl-indent {
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -168,7 +84,7 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="../index.html">
+    <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Introductory R for Social Sciences</span>
     </a>
   </div>
@@ -179,7 +95,7 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../index.html"> 
+    <a class="nav-link" href="./index.html"> 
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
@@ -188,33 +104,33 @@ window.Quarto = {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-sessions">    
         <li>
-    <a class="dropdown-item" href="../01-intro.html">
+    <a class="dropdown-item" href="./01-intro.html">
  <span class="dropdown-text">1. Introduction to R and RStudio</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../02-tidyverse.html">
+    <a class="dropdown-item" href="./02-tidyverse.html">
  <span class="dropdown-text">2. Data Wrangling with tidyverse</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../03-visualization.html">
+    <a class="dropdown-item" href="./03-visualization.html">
  <span class="dropdown-text">3. Data Visualization &amp; Descriptive Statistics</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../04-stats.html">
+    <a class="dropdown-item" href="./04-stats.html">
  <span class="dropdown-text">4. Basic Inferential Tests</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../05-more-stats.html">
+    <a class="dropdown-item" href="./05-more-stats.html">
  <span class="dropdown-text">5. Linear and Logistic Regressions</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="../dataset.html"> 
+    <a class="nav-link active" href="./dataset.html" aria-current="page"> 
 <span class="menu-text">Dataset</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../supp-files/concept-explainers.html"> 
+    <a class="nav-link" href="./supp-files/concept-explainers.html"> 
 <span class="menu-text">Concept explainers</span></a>
   </li>  
   <li class="nav-item dropdown ">
@@ -223,11 +139,11 @@ window.Quarto = {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
         <li>
-    <a class="dropdown-item" href="../supp-files/resources.html">
+    <a class="dropdown-item" href="./supp-files/resources.html">
  <span class="dropdown-text">Further Readings</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../supp-files/exercises.html">
+    <a class="dropdown-item" href="./supp-files/exercises.html">
  <span class="dropdown-text">Exercises for your own practice</span></a>
   </li>  
         <li>
@@ -256,12 +172,11 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#hello-quarto" id="toc-hello-quarto" class="nav-link active" data-scroll-target="#hello-quarto">Hello Quarto!</a>
-  <ul class="collapse">
-  <li><a href="#lets-visualize-the-diamonds-data" id="toc-lets-visualize-the-diamonds-data" class="nav-link" data-scroll-target="#lets-visualize-the-diamonds-data">Let’s visualize the diamonds data</a></li>
-  <li><a href="#text-with-formulas" id="toc-text-with-formulas" class="nav-link" data-scroll-target="#text-with-formulas">Text with formulas</a></li>
-  <li><a href="#text-with-citations" id="toc-text-with-citations" class="nav-link" data-scroll-target="#text-with-citations">Text with citations</a></li>
-  </ul></li>
+  <li><a href="#what-is-a-csv" id="toc-what-is-a-csv" class="nav-link active" data-scroll-target="#what-is-a-csv">What is a CSV?</a></li>
+  <li><a href="#download-the-dataset" id="toc-download-the-dataset" class="nav-link" data-scroll-target="#download-the-dataset">Download the Dataset</a></li>
+  <li><a href="#data-dictionary-for-wvs-dataset" id="toc-data-dictionary-for-wvs-dataset" class="nav-link" data-scroll-target="#data-dictionary-for-wvs-dataset">Data Dictionary for WVS dataset</a></li>
+  <li><a href="#how-the-synthetic-data-was-made" id="toc-how-the-synthetic-data-was-made" class="nav-link" data-scroll-target="#how-the-synthetic-data-was-made">How the synthetic data was made</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
     </div>
@@ -270,19 +185,13 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Sample Quarto Document</h1>
+<h1 class="title">The World Values Survey Dataset</h1>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>Bella Ratmelia </p>
-          </div>
-  </div>
     
   
     
@@ -293,80 +202,123 @@ window.Quarto = {
 </header>
 
 
-<section id="hello-quarto" class="level1">
-<h1>Hello Quarto!</h1>
-<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
-✔ dplyr     1.2.1     ✔ readr     2.2.0
-✔ forcats   1.0.1     ✔ stringr   1.6.0
-✔ ggplot2   4.0.3     ✔ tibble    3.3.1
-✔ lubridate 1.9.5     ✔ tidyr     1.3.2
-✔ purrr     1.2.2     
-── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
-✖ dplyr::filter() masks stats::filter()
-✖ dplyr::lag()    masks stats::lag()
-ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+<p>For this workshop, we will be using dataset stored in a CSV file called <code>wvs-4-countries.csv</code>.</p>
+<div class="callout callout-style-simple callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>diamonds <span class="ot">=</span> <span class="fu">as_tibble</span>(diamonds)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<section id="lets-visualize-the-diamonds-data" class="level2">
-<h2 class="anchored" data-anchor-id="lets-visualize-the-diamonds-data">Let’s visualize the diamonds data</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>diamonds <span class="sc">|&gt;</span> <span class="fu">print</span>(<span class="at">n =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 53,940 × 10
-   carat cut       color clarity depth table price     x     y     z
-   &lt;dbl&gt; &lt;ord&gt;     &lt;ord&gt; &lt;ord&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
- 1  0.23 Ideal     E     SI2      61.5    55   326  3.95  3.98  2.43
- 2  0.21 Premium   E     SI1      59.8    61   326  3.89  3.84  2.31
- 3  0.23 Good      E     VS1      56.9    65   327  4.05  4.07  2.31
- 4  0.29 Premium   I     VS2      62.4    58   334  4.2   4.23  2.63
- 5  0.31 Good      J     SI2      63.3    58   335  4.34  4.35  2.75
- 6  0.24 Very Good J     VVS2     62.8    57   336  3.94  3.96  2.48
- 7  0.24 Very Good I     VVS1     62.3    57   336  3.95  3.98  2.47
- 8  0.26 Very Good H     SI1      61.9    55   337  4.07  4.11  2.53
- 9  0.22 Fair      E     VS2      65.1    61   337  3.87  3.78  2.49
-10  0.23 Very Good H     VS1      59.4    61   338  4     4.05  2.39
-# ℹ 53,930 more rows</code></pre>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>This is synthetic data
 </div>
 </div>
-<p>Let’s create boxplots for carats for each cut quality:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>diamonds <span class="sc">|&gt;</span> <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> cut, <span class="at">y =</span> carat)) <span class="sc">+</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="sample-quarto_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
+<div class="callout-body-container callout-body">
+<p><code>wvs-4-countries.csv</code> is a <strong>synthetic</strong> dataset modelled on the World Values Survey (WVS) Wave 7. It has the same variables, value ranges and overall patterns as the real data, but <strong>every row is computer-generated: none of them is a real survey respondent</strong>. The original WVS microdata can’t be redistributed, so we use this stand-in for teaching.</p>
+<p>Results you get from this file will be close to, but not the same as, results from the real WVS. Please don’t cite findings from it in your own research; download the official data from the <a href="https://www.worldvaluessurvey.org/WVSDocumentationWV7.jsp">WVS website</a> instead.</p>
 </div>
 </div>
-</div>
+<section id="what-is-a-csv" class="level3">
+<h3 class="anchored" data-anchor-id="what-is-a-csv">What is a CSV?</h3>
+<p>A CSV (Comma-Separated Values) file is a type of file that stores data in a plain text format. Each line in the file represents a row of data, and within each row, individual pieces of data (like numbers or words) are separated by commas.</p>
+<p>This format is commonly used for storing and transferring data, especially in spreadsheets and databases. Because it is literally just plain text, it is an ideal format if you have large amount of data.</p>
+<p>You can open CSV files in Excel, Google Sheets, or even Notepad!</p>
 </section>
-<section id="text-with-formulas" class="level2">
-<h2 class="anchored" data-anchor-id="text-with-formulas">Text with formulas</h2>
-<p><span class="math display">\[
-E = mc^2
-\]</span></p>
+<section id="download-the-dataset" class="level3">
+<h3 class="anchored" data-anchor-id="download-the-dataset">Download the Dataset</h3>
+<section id="step-1" class="level4">
+<h4 class="anchored" data-anchor-id="step-1">Step 1</h4>
+<p>Click <a href="https://raw.githubusercontent.com/smu-libraries/r-socsci/refs/heads/main/data/wvs-4-countries.csv"><strong>this link</strong></a> to access the <code>wvs-4-countries.csv</code> file. You should see a plain page with a bunch of text.</p>
 </section>
-<section id="text-with-citations" class="level2">
-<h2 class="anchored" data-anchor-id="text-with-citations">Text with citations</h2>
-<p>A lot of people have been saying that R is pretty cool <span class="citation" data-cites="wickham">(<a href="#ref-wickham" role="doc-biblioref">Wickham et al. 2024</a>)</span>.</p>
-
-
-
+<section id="step-2" class="level4">
+<h4 class="anchored" data-anchor-id="step-2">Step 2</h4>
+<p>Right click anywhere in this page, and choose <code>Save As...</code> or <code>Save Page as...</code>.</p>
+</section>
+<section id="step-3" class="level4">
+<h4 class="anchored" data-anchor-id="step-3">Step 3</h4>
+<p>Save this file inside the <code>data</code> folder that we create together in Session 1, and you’re good to go!</p>
 </section>
 </section>
+<section id="data-dictionary-for-wvs-dataset" class="level3">
+<h3 class="anchored" data-anchor-id="data-dictionary-for-wvs-dataset">Data Dictionary for WVS dataset</h3>
+<p>The World Values Survey (&lt;www.worldvaluessurvey.org&gt;) is a global network of social scientists studying changing values and their impact on social and political life, led by an international team of scholars, with the WVS association and secretariat headquartered in Stockholm, Sweden.</p>
+<p>The actual questionnaire consists of over 200 questions with respondents from various countries. For the purpose of this workshop, our synthetic dataset mimics 15 variables/questions for four countries: Hong Kong SAR, Indonesia, Malaysia, and Turkey. Each country has 1,313 (synthetic) respondents, for a total of 5,252 rows. A small number of values are deliberately left missing, just like in real survey data. The 15 variables are:</p>
+<dl>
+<dt><code>country</code></dt>
+<dd>
+<p>Character variable indicating the respondent’s country: <code>Hong Kong SAR</code>, <code>Indonesia</code>, <code>Malaysia</code>, or <code>Turkey</code></p>
+</dd>
+<dt><code>respondent_id</code></dt>
+<dd>
+<p>Numeric identifier unique to each (synthetic) respondent. These IDs are made up and don’t match any real WVS respondent ID</p>
+</dd>
+<dt><code>age</code></dt>
+<dd>
+<p>Numeric variable indicating respondent’s age in years</p>
+</dd>
+<dt><code>urban_rural</code></dt>
+<dd>
+<p>Indicates the type of settlement where the respondent lives: <code>Urban</code> or <code>Rural</code></p>
+</dd>
+<dt><code>income_level</code></dt>
+<dd>
+<p>Indicates the respondent’s household income level (recoded into three groups): <code>Low</code>, <code>Medium</code>, or <code>High</code></p>
+</dd>
+<dt><code>sex</code></dt>
+<dd>
+<p>Indicates respondent’s gender: <code>Male</code> or <code>Female</code></p>
+</dd>
+<dt><code>marital_status</code></dt>
+<dd>
+<p>Indicates current marital status: <code>Married</code>, <code>Living together as married</code>, <code>Single</code>, <code>Divorced</code>, <code>Separated</code>, or <code>Widowed</code></p>
+</dd>
+<dt><code>education</code></dt>
+<dd>
+<p>Highest educational level attained by the respondent, recoded into three groups: <code>Lower</code>, <code>Middle</code>, or <code>Higher</code></p>
+</dd>
+<dt><code>life_satisfaction</code></dt>
+<dd>
+<p>Numeric scale from 1-10 measuring overall life satisfaction, where 1 indicates lowest satisfaction and 10 indicates highest satisfaction</p>
+</dd>
+<dt><code>freedom_of_choice</code></dt>
+<dd>
+<p>Numeric scale from 1-10 measuring perceived freedom of choice and control, where 1 indicates no freedom at all and 10 indicates a great deal</p>
+</dd>
+<dt><code>emancipative_values</code></dt>
+<dd>
+<p>Numeric index from 0-1 measuring emancipative values (Welzel), where higher values indicate stronger support for personal freedom, gender equality, and civic participation. Composed of four sub-indices: autonomy, equality, choice, and voice.</p>
+</dd>
+<dt><code>trust_people</code></dt>
+<dd>
+<p>Indicates general social trust: <code>Trusted</code> (most people can be trusted) or <code>Not trusted</code> (need to be very careful)</p>
+</dd>
+<dt><code>importance_of_god</code></dt>
+<dd>
+<p>Numeric scale from 1-10 measuring how important God is in the respondent’s life, where 1 indicates not at all important and 10 indicates very important</p>
+</dd>
+<dt><code>financial_satisfaction</code></dt>
+<dd>
+<p>Numeric scale from 1-10 measuring satisfaction with the household’s financial situation, where 1 indicates dissatisfied and 10 indicates satisfied</p>
+</dd>
+<dt><code>secular_values</code></dt>
+<dd>
+<p>Numeric index from 0-1 measuring overall secular values (Welzel), where higher values indicate more secular orientations. Composed of four sub-indices: defiance, disbelief, relativism, and scepticism.</p>
+</dd>
+</dl>
+</section>
+<section id="how-the-synthetic-data-was-made" class="level3">
+<h3 class="anchored" data-anchor-id="how-the-synthetic-data-was-made">How the synthetic data was made</h3>
+<p>We generated the dataset from the real WVS Wave 7 responses for these four countries using the <a href="https://www.synthpop.org.uk/"><code>synthpop</code></a> R package, which learns how the variables relate to each other and then generates brand-new records from that model. Each country was synthesised separately so that differences between countries are kept. We checked that no synthetic row is identical to a real respondent’s answers.</p>
+<p>If you’d like to find out more about the original survey, including the codebook and questionnaire, check out their homepage here: <a href="https://www.worldvaluessurvey.org/WVSDocumentationWV7.jsp" class="uri">https://www.worldvaluessurvey.org/WVSDocumentationWV7.jsp</a></p>
+</section>
+<section id="references" class="level3">
+<h3 class="anchored" data-anchor-id="references">References</h3>
+<p>The synthetic data is derived from:</p>
+<p>Haerpfer, C., Inglehart, R., Moreno, A., Welzel, C., Kizilova, K., Diez-Medrano, J., Lagos, M., Norris, P., Ponarin, E. &amp; Puranen B. (2022): World Values Survey Wave 7 (2017-2022) Cross-National Data-Set. Version: 4.0.0. World Values Survey Association. DOI: <a href="https://doi.org/10.14281/18241.18">doi.org/10.14281/18241.18</a></p>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-wickham" class="csl-entry" role="listitem">
-Wickham, Hadley, Mine Çetinkaya-Rundel, and Garrett Grolemund. 2024. <em>R for Data Science (2e)</em>. 2nd ed. <a href="https://r4ds.hadley.nz/">https://r4ds.hadley.nz/</a>.
-</div>
-</div></section></div></main> <!-- /main -->
+
+</section>
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -440,7 +392,7 @@ Wickham, Hadley, Mine Çetinkaya-Rundel, and Garrett Grolemund. 2024. <em>R for 
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/smu-libraries\.github\.io\/r-socsci\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -774,7 +726,7 @@ Wickham, Hadley, Mine Çetinkaya-Rundel, and Garrett Grolemund. 2024. <em>R for 
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Made with love and <a href="https://quarto.org/">Quarto</a> by <a href="https://bellaratmelia.github.io/">Bella Ratmelia</a> - <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. &nbsp;·&nbsp; <a href="supp-files/coc.qmd">CoC</a></p>
+<p>Made with love and <a href="https://quarto.org/">Quarto</a> by <a href="https://bellaratmelia.github.io/">Bella Ratmelia</a> - <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. &nbsp;·&nbsp; <a href="./supp-files/coc.html">CoC</a></p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

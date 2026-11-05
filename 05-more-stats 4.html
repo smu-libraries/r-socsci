@@ -374,18 +374,18 @@ lm(formula = life_satisfaction ~ secular_values, data = wvs_cleaned)
 
 Residuals:
     Min      1Q  Median      3Q     Max 
--6.7641 -1.1920  0.2271  1.3497  4.0281 
+-6.5836 -1.2459  0.1543  1.3440  3.9042 
 
 Coefficients:
                Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)     7.79792    0.06045     129   &lt;2e-16 ***
-secular_values -2.43734    0.15230     -16   &lt;2e-16 ***
+(Intercept)      7.6068     0.0604  125.94   &lt;2e-16 ***
+secular_values  -1.9527     0.1508  -12.95   &lt;2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-Residual standard error: 1.967 on 5100 degrees of freedom
-Multiple R-squared:  0.04782,   Adjusted R-squared:  0.04763 
-F-statistic: 256.1 on 1 and 5100 DF,  p-value: &lt; 2.2e-16</code></pre>
+Residual standard error: 1.965 on 5062 degrees of freedom
+Multiple R-squared:  0.03207,   Adjusted R-squared:  0.03188 
+F-statistic: 167.7 on 1 and 5062 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
 </section>
@@ -406,13 +406,13 @@ F-statistic: 256.1 on 1 and 5100 DF,  p-value: &lt; 2.2e-16</code></pre>
 <h2>Narrating the results</h2>
 <p>Here is one possible way to narrate your result:</p>
 <blockquote>
-<p>A linear regression analysis was conducted to assess the influence of secular values on life satisfaction in Hong Kong SAR, Indonesia, Malaysia, and Turkey. Secular values were a statistically significant, negative predictor of life satisfaction (B = -2.44, SE = 0.15, p &lt; 0.001).</p>
+<p>A linear regression analysis was conducted to assess the influence of secular values on life satisfaction in Hong Kong SAR, Indonesia, Malaysia, and Turkey. Secular values were a statistically significant, negative predictor of life satisfaction (B = -1.95, SE = 0.15, p &lt; 0.001).</p>
 </blockquote>
 <blockquote>
-<p>Because <code>secular_values</code> ranges from 0 to 1, the raw coefficient describes the change across the <em>entire</em> scale. It is easier to interpret in smaller steps: for each <strong>0.1 increase</strong> in secular values, life satisfaction decreases by about <strong>0.24 units</strong> (−2.44 × 0.1) — that is, more secular respondents reported slightly lower life satisfaction.</p>
+<p>Because <code>secular_values</code> ranges from 0 to 1, the raw coefficient describes the change across the <em>entire</em> scale. It is easier to interpret in smaller steps: for each <strong>0.1 increase</strong> in secular values, life satisfaction decreases by about <strong>0.20 units</strong> (−1.95 × 0.1) — that is, more secular respondents reported slightly lower life satisfaction.</p>
 </blockquote>
 <blockquote>
-<p>The model was statistically significant (F(1, 5100) = 256.13, p &lt; 0.001) but explained only about 4.8% of the variance in life satisfaction (R² = 0.048).</p>
+<p>The model was statistically significant (F(1, 5062) = 167.71, p &lt; 0.001) but explained only about 3.2% of the variance in life satisfaction (R² = 0.032).</p>
 </blockquote>
 </section>
 <section id="linear-regression-multiple-continuous-predictors" class="slide level2">
@@ -438,27 +438,27 @@ lm(formula = life_satisfaction ~ financial_satisfaction + secular_values,
 
 Residuals:
     Min      1Q  Median      3Q     Max 
--8.5036 -0.8939  0.0305  0.8466  5.9702 
+-8.2217 -0.9233  0.0318  0.8800  6.2066 
 
 Coefficients:
                        Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)             4.36997    0.08547   51.13   &lt;2e-16 ***
-financial_satisfaction  0.51588    0.01046   49.32   &lt;2e-16 ***
-secular_values         -1.81378    0.12596  -14.40   &lt;2e-16 ***
+(Intercept)             4.43205    0.08525   51.99   &lt;2e-16 ***
+financial_satisfaction  0.49095    0.01061   46.29   &lt;2e-16 ***
+secular_values         -1.51359    0.12675  -11.94   &lt;2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-Residual standard error: 1.619 on 5099 degrees of freedom
-Multiple R-squared:  0.3554,    Adjusted R-squared:  0.3551 
-F-statistic:  1405 on 2 and 5099 DF,  p-value: &lt; 2.2e-16</code></pre>
+Residual standard error: 1.647 on 5061 degrees of freedom
+Multiple R-squared:  0.3199,    Adjusted R-squared:  0.3197 
+F-statistic:  1191 on 2 and 5061 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div></section><section id="possible-way-to-explain-the-result" class="slide level2">
 <h2>Possible way to explain the result</h2>
 <blockquote>
-<p>A multiple regression analysis was conducted to examine how financial satisfaction and secular values predict life satisfaction. Financial satisfaction was a strong positive predictor (B = 0.52, SE = 0.01, p &lt; 0.001): for each one-unit increase in financial satisfaction (on the 1–10 scale), life satisfaction increased by about 0.52 units. Secular values were a significant negative predictor (B = -1.81, SE = 0.13, p &lt; 0.001); since this variable ranges 0–1, a 0.1 increase in secular values corresponds to about a 0.18-unit decrease in life satisfaction.</p>
+<p>A multiple regression analysis was conducted to examine how financial satisfaction and secular values predict life satisfaction. Financial satisfaction was a strong positive predictor (B = 0.49, SE = 0.01, p &lt; 0.001): for each one-unit increase in financial satisfaction (on the 1–10 scale), life satisfaction increased by about 0.49 units. Secular values were a significant negative predictor (B = -1.51, SE = 0.13, p &lt; 0.001); since this variable ranges 0–1, a 0.1 increase in secular values corresponds to about a 0.15-unit decrease in life satisfaction.</p>
 </blockquote>
 <blockquote>
-<p>The model was statistically significant (F(2, 5099) = 1405.49, p &lt; 0.001) and explained about 35.5% of the variance in life satisfaction (R² = 0.355).</p>
+<p>The model was statistically significant (F(2, 5061) = 1190.51, p &lt; 0.001) and explained about 32.0% of the variance in life satisfaction (R² = 0.320).</p>
 </blockquote>
 </section>
 <section id="reporting-result-a-sample-regression-table" class="slide level2">
@@ -507,23 +507,23 @@ F-statistic:  1405 on 2 and 5099 DF,  p-value: &lt; 2.2e-16</code></pre>
 </thead>
 <tbody>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">(Intercept)</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0.4pt 0pt 0pt 0pt;      font-weight: bold;">7.798 ***</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0.4pt 0pt 0pt 0pt;      font-weight: bold;">4.370 ***</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">(Intercept)</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0.4pt 0pt 0pt 0pt;      font-weight: bold;">7.607 ***</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0.4pt 0pt 0pt 0pt;      font-weight: bold;">4.432 ***</td></tr>
 <tr>
 <th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;"></th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: bold;">(0.060)&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: bold;">(0.085)&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">secular_values</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: bold;">-2.437 ***</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: bold;">-1.814 ***</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">secular_values</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: bold;">-1.953 ***</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: bold;">-1.514 ***</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;"></th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: bold;">(0.152)&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: bold;">(0.126)&nbsp;&nbsp;&nbsp;</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;"></th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: bold;">(0.151)&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: bold;">(0.127)&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">financial_satisfaction</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: bold;">0.516 ***</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">financial_satisfaction</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: bold;">0.491 ***</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;"></th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0.4pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0.4pt 0pt;      font-weight: bold;">(0.010)&nbsp;&nbsp;&nbsp;</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;"></th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0.4pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0.4pt 0pt;      font-weight: bold;">(0.011)&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">R squared</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0.4pt 0pt 0pt 0pt;">0.048&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0.4pt 0pt 0pt 0pt;">0.355&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">R squared</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0.4pt 0pt 0pt 0pt;">0.032&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0.4pt 0pt 0pt 0pt;">0.320&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">N</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">5102&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">5102&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">N</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">5064&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">5064&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">F</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">256.128&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">1405.492&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">F</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">167.712&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">1190.510&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
 <th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0.8pt 0pt;      font-weight: normal;">P value</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0.8pt 0pt;">0.000&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0.8pt 0pt;">0.000&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
@@ -544,7 +544,7 @@ F-statistic:  1405 on 2 and 5099 DF,  p-value: &lt; 2.2e-16</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>car<span class="sc">::</span><span class="fu">vif</span>(life_model2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>financial_satisfaction         secular_values 
-              1.010177               1.010177 </code></pre>
+              1.005633               1.005633 </code></pre>
 </div>
 </div>
 </section>
@@ -573,11 +573,11 @@ F-statistic:  1405 on 2 and 5099 DF,  p-value: &lt; 2.2e-16</code></pre>
 <span id="cb10-2"><a aria-label="2"></a><span class="co"># since it's a nominal (unordered) variable</span></span>
 <span id="cb10-3"><a aria-label="3"></a><span class="fu">str</span>(wvs_cleaned<span class="sc">$</span>life_satisfaction)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code> num [1:5102] 8 10 4 1 9 10 8 5 8 5 ...</code></pre>
+<pre><code> num [1:5064] 7 4 5 8 6 6 6 5 6 8 ...</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a><span class="fu">str</span>(wvs_cleaned<span class="sc">$</span>country)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code> Factor w/ 4 levels "Turkey","Hong Kong SAR",..: 1 2 2 2 2 2 2 2 2 2 ...</code></pre>
+<pre><code> Factor w/ 4 levels "Turkey","Hong Kong SAR",..: 1 1 2 2 2 2 2 2 2 2 ...</code></pre>
 </div>
 </div>
 </section>
@@ -593,21 +593,21 @@ Call:
 lm(formula = life_satisfaction ~ country, data = wvs_cleaned)
 
 Residuals:
-    Min      1Q  Median      3Q     Max 
--6.6311 -1.3544  0.3689  1.3876  3.5238 
+   Min     1Q Median     3Q    Max 
+-6.530 -1.514  0.453  1.453  3.486 
 
 Coefficients:
                      Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)           6.47615    0.05637 114.887  &lt; 2e-16 ***
-countryHong Kong SAR  0.13627    0.07884   1.729    0.084 .  
-countryIndonesia      1.15490    0.07841  14.730  &lt; 2e-16 ***
-countryMalaysia       0.51319    0.07823   6.560 5.92e-11 ***
+(Intercept)           6.51405    0.05618 115.949  &lt; 2e-16 ***
+countryHong Kong SAR  0.03299    0.07858   0.420    0.675    
+countryIndonesia      1.01563    0.07811  13.003  &lt; 2e-16 ***
+countryMalaysia       0.50453    0.07818   6.453  1.2e-10 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-Residual standard error: 1.966 on 5098 degrees of freedom
-Multiple R-squared:  0.04935,   Adjusted R-squared:  0.04879 
-F-statistic: 88.22 on 3 and 5098 DF,  p-value: &lt; 2.2e-16</code></pre>
+Residual standard error: 1.954 on 5060 degrees of freedom
+Multiple R-squared:  0.04306,   Adjusted R-squared:  0.0425 
+F-statistic:  75.9 on 3 and 5060 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
 <ul>
@@ -619,10 +619,10 @@ F-statistic: 88.22 on 3 and 5098 DF,  p-value: &lt; 2.2e-16</code></pre>
 <h2>Narrating the result</h2>
 <p>Here is one possible way to narrate your result:</p>
 <blockquote>
-<p>A linear regression analysis was conducted to examine how country predicts life satisfaction, with <strong>Turkey as the reference group</strong> (intercept = 6.48, SE = 0.06). Compared to Turkey, respondents in Indonesia reported significantly higher life satisfaction (B = 1.15, SE = 0.08, p &lt; 0.001), as did those in Malaysia (B = 0.51, SE = 0.08, p &lt; 0.001). Hong Kong SAR scored slightly higher, but the difference was not statistically significant (B = 0.14, SE = 0.08, p = 0.084).</p>
+<p>A linear regression analysis was conducted to examine how country predicts life satisfaction, with <strong>Turkey as the reference group</strong> (intercept = 6.51, SE = 0.06). Compared to Turkey, respondents in Indonesia reported significantly higher life satisfaction (B = 1.02, SE = 0.08, p &lt; 0.001), as did those in Malaysia (B = 0.50, SE = 0.08, p &lt; 0.001). Hong Kong SAR scored slightly higher, but the difference was not statistically significant (B = 0.03, SE = 0.08, p = 0.675).</p>
 </blockquote>
 <blockquote>
-<p>The model was statistically significant (F(3, 5098) = 88.22, p &lt; 0.001) but explained only about 4.9% of the variance in life satisfaction (R² = 0.049).</p>
+<p>The model was statistically significant (F(3, 5060) = 75.90, p &lt; 0.001) but explained only about 4.3% of the variance in life satisfaction (R² = 0.043).</p>
 </blockquote>
 </section>
 <section id="categorical-predictor-changing-the-reference" class="slide level2">
@@ -634,7 +634,7 @@ F-statistic: 88.22 on 3 and 5098 DF,  p-value: &lt; 2.2e-16</code></pre>
 <span id="cb16-3"><a aria-label="3"></a></span>
 <span id="cb16-4"><a aria-label="4"></a><span class="fu">str</span>(wvs_cleaned<span class="sc">$</span>country)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code> Factor w/ 4 levels "Malaysia","Turkey",..: 2 3 3 3 3 3 3 3 3 3 ...</code></pre>
+<pre><code> Factor w/ 4 levels "Malaysia","Turkey",..: 2 2 3 3 3 3 3 3 3 3 ...</code></pre>
 </div>
 </div>
 <p>Re-run the analysis with the new reference category</p>
@@ -651,21 +651,21 @@ Call:
 lm(formula = life_satisfaction ~ country, data = wvs_cleaned)
 
 Residuals:
-    Min      1Q  Median      3Q     Max 
--6.6311 -1.3544  0.3689  1.3876  3.5238 
+   Min     1Q Median     3Q    Max 
+-6.530 -1.514  0.453  1.453  3.486 
 
 Coefficients:
                      Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)           6.98934    0.05425 128.842  &lt; 2e-16 ***
-countryTurkey        -0.51319    0.07823  -6.560 5.92e-11 ***
-countryHong Kong SAR -0.37692    0.07733  -4.874 1.13e-06 ***
-countryIndonesia      0.64172    0.07689   8.345  &lt; 2e-16 ***
+(Intercept)           7.01858    0.05437 129.093  &lt; 2e-16 ***
+countryTurkey        -0.50453    0.07818  -6.453 1.20e-10 ***
+countryHong Kong SAR -0.47154    0.07730  -6.100 1.14e-09 ***
+countryIndonesia      0.51111    0.07681   6.654 3.16e-11 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-Residual standard error: 1.966 on 5098 degrees of freedom
-Multiple R-squared:  0.04935,   Adjusted R-squared:  0.04879 
-F-statistic: 88.22 on 3 and 5098 DF,  p-value: &lt; 2.2e-16</code></pre>
+Residual standard error: 1.954 on 5060 degrees of freedom
+Multiple R-squared:  0.04306,   Adjusted R-squared:  0.0425 
+F-statistic:  75.9 on 3 and 5060 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div></section><section id="changing-baseline-category-for-ordered-factor" class="slide level2">
 <h2>Changing baseline category for ordered factor</h2>
@@ -710,18 +710,18 @@ lm(formula = life_satisfaction ~ sex, data = wvs_cleaned)
 
 Residuals:
     Min      1Q  Median      3Q     Max 
--6.0416 -1.0416  0.1785  1.1785  3.1785 
+-5.9772 -0.9772  0.1606  1.1606  3.1606 
 
 Coefficients:
             Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)  6.82147    0.04082 167.110  &lt; 2e-16 ***
-sexFemale    0.22008    0.05642   3.901  9.7e-05 ***
+(Intercept)  6.83944    0.04050 168.866   &lt;2e-16 ***
+sexFemale    0.13779    0.05615   2.454   0.0142 *  
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-Residual standard error: 2.013 on 5100 degrees of freedom
-Multiple R-squared:  0.002975,  Adjusted R-squared:  0.00278 
-F-statistic: 15.22 on 1 and 5100 DF,  p-value: 9.701e-05</code></pre>
+Residual standard error: 1.996 on 5062 degrees of freedom
+Multiple R-squared:  0.001188,  Adjusted R-squared:  0.000991 
+F-statistic: 6.022 on 1 and 5062 DF,  p-value: 0.01416</code></pre>
 </div>
 </div>
 </section>
@@ -860,15 +860,15 @@ F-statistic: 15.22 on 1 and 5100 DF,  p-value: 9.701e-05</code></pre>
 </div>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5,102 × 2
+<pre><code># A tibble: 5,064 x 2
   life_satisfaction satisfied
               &lt;dbl&gt;     &lt;dbl&gt;
-1                 8         1
-2                10         1
-3                 4         0
-4                 1         0
-5                 9         1
-# ℹ 5,097 more rows</code></pre>
+1                 7         1
+2                 4         0
+3                 5         0
+4                 8         1
+5                 6         0
+# i 5,059 more rows</code></pre>
 </div>
 </div>
 </section>
@@ -889,18 +889,18 @@ glm(formula = satisfied ~ freedom_of_choice, family = binomial,
 
 Coefficients:
                   Estimate Std. Error z value Pr(&gt;|z|)    
-(Intercept)       -2.60780    0.12024  -21.69   &lt;2e-16 ***
-freedom_of_choice  0.45612    0.01714   26.62   &lt;2e-16 ***
+(Intercept)       -2.40014    0.11632  -20.63   &lt;2e-16 ***
+freedom_of_choice  0.42266    0.01657   25.51   &lt;2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 (Dispersion parameter for binomial family taken to be 1)
 
-    Null deviance: 6739.0  on 5101  degrees of freedom
-Residual deviance: 5832.1  on 5100  degrees of freedom
-AIC: 5836.1
+    Null deviance: 6722.4  on 5063  degrees of freedom
+Residual deviance: 5913.1  on 5062  degrees of freedom
+AIC: 5917.1
 
-Number of Fisher Scoring iterations: 3</code></pre>
+Number of Fisher Scoring iterations: 4</code></pre>
 </div>
 </div>
 </section>
@@ -911,7 +911,7 @@ Number of Fisher Scoring iterations: 3</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(life_model5))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      (Intercept) freedom_of_choice 
-       0.07369649        1.57793838 </code></pre>
+       0.09070555        1.52600921 </code></pre>
 </div>
 </div>
 <div class="callout callout-tip callout-style-simple">
@@ -935,7 +935,7 @@ Number of Fisher Scoring iterations: 3</code></pre>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>         G2  Nagelkerke 
-906.9076503   0.2221449 </code></pre>
+809.3114612   0.2009915 </code></pre>
 </div>
 </div></div>
 <div class="callout callout-note callout-style-simple">
@@ -954,10 +954,10 @@ Number of Fisher Scoring iterations: 3</code></pre>
 <p><strong>Possible interpretation:</strong></p>
 <p><em>(The intercept isn’t typically interpreted as an odds ratio, so we’ll ignore that for now)</em></p>
 <blockquote>
-<p>A logistic regression was performed to ascertain the effects of freedom of choice on the likelihood that individuals will be satisfied with life versus not satisfied. The logistic regression model was statistically significant, χ²(1, N = 5102) = 906.91, p &lt; .001.</p>
+<p>A logistic regression was performed to ascertain the effects of freedom of choice on the likelihood that individuals will be satisfied with life versus not satisfied. The logistic regression model was statistically significant, χ²(1, N = 5064) = 809.31, p &lt; .001.</p>
 </blockquote>
 <blockquote>
-<p>The model explained about 22.2% (Nagelkerke R²) of the variance in life satisfaction. Freedom of choice was associated with an <strong>increased</strong> likelihood of being satisfied with life (OR = 1.58, 95% CI [1.53, 1.63], p &lt; .001), indicating that for each one-unit increase in freedom of choice (1-10), the odds of being satisfied with life increased by about 58%.</p>
+<p>The model explained about 20.1% (Nagelkerke R²) of the variance in life satisfaction. Freedom of choice was associated with an <strong>increased</strong> likelihood of being satisfied with life (OR = 1.53, 95% CI [1.48, 1.58], p &lt; .001), indicating that for each one-unit increase in freedom of choice (1-10), the odds of being satisfied with life increased by about 53%.</p>
 </blockquote>
 
 <aside><div>
@@ -1009,27 +1009,27 @@ glm(formula = satisfied ~ marital_status, family = "binomial",
 
 Coefficients:
                                          Estimate Std. Error z value Pr(&gt;|z|)
-(Intercept)                               0.27975    0.05405   5.175 2.27e-07
-marital_statusMarried                     0.38281    0.06546   5.848 4.97e-09
-marital_statusWidowed                     0.16494    0.15749   1.047    0.295
-marital_statusSeparated                  -0.27975    0.50291  -0.556    0.578
-marital_statusDivorced                   -0.09743    0.16543  -0.589    0.556
-marital_statusLiving together as married -0.21723    0.25590  -0.849    0.396
+(Intercept)                               0.25880    0.05407   4.786 1.70e-06
+marital_statusMarried                     0.35681    0.06533   5.462 4.72e-08
+marital_statusWidowed                     0.22303    0.16912   1.319    0.187
+marital_statusLiving together as married  0.08747    0.24859   0.352    0.725
+marital_statusDivorced                   -0.07648    0.17063  -0.448    0.654
+marital_statusSeparated                   0.09787    0.49576   0.197    0.844
                                             
 (Intercept)                              ***
 marital_statusMarried                    ***
 marital_statusWidowed                       
-marital_statusSeparated                     
-marital_statusDivorced                      
 marital_statusLiving together as married    
+marital_statusDivorced                      
+marital_statusSeparated                     
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 (Dispersion parameter for binomial family taken to be 1)
 
-    Null deviance: 6739.0  on 5101  degrees of freedom
-Residual deviance: 6695.1  on 5096  degrees of freedom
-AIC: 6707.1
+    Null deviance: 6722.4  on 5063  degrees of freedom
+Residual deviance: 6688.5  on 5058  degrees of freedom
+AIC: 6700.5
 
 Number of Fisher Scoring iterations: 4</code></pre>
 </div>
@@ -1039,17 +1039,17 @@ Number of Fisher Scoring iterations: 4</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(life_model6))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                             (Intercept) 
-                               1.3227953 
+                               1.2953795 
                    marital_statusMarried 
-                               1.4664008 
+                               1.4287591 
                    marital_statusWidowed 
-                               1.1793208 
-                 marital_statusSeparated 
-                               0.7559748 
-                  marital_statusDivorced 
-                               0.9071698 
+                               1.2498635 
 marital_statusLiving together as married 
-                               0.8047474 </code></pre>
+                               1.0914123 
+                  marital_statusDivorced 
+                               0.9263694 
+                 marital_statusSeparated 
+                               1.1028207 </code></pre>
 </div>
 </div>
 </section>
@@ -1060,8 +1060,8 @@ marital_statusLiving together as married
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>DescTools<span class="sc">::</span><span class="fu">PseudoR2</span>(life_model6,</span>
 <span id="cb35-2"><a aria-label="2"></a>                    <span class="at">which =</span> <span class="fu">c</span>(<span class="st">"G2"</span>, <span class="st">"Nagelkerke"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>         G2  Nagelkerke 
-43.84588476  0.01167253 </code></pre>
+<pre><code>          G2   Nagelkerke 
+33.924491030  0.009085799 </code></pre>
 </div>
 </div>
 </section>
@@ -1070,10 +1070,10 @@ marital_statusLiving together as married
 <p><strong>Possible interpretation:</strong></p>
 <p><em>(The intercept isn’t typically interpreted as an odds ratio, so we’ll ignore that for now)</em></p>
 <blockquote>
-<p>A logistic regression was performed to ascertain the effects of marital status on the likelihood that individuals will be satisfied with life versus not satisfied. The logistic regression model was statistically significant, χ²(5, N = 5102) = 43.8, p &lt; .001.</p>
+<p>A logistic regression was performed to ascertain the effects of marital status on the likelihood that individuals will be satisfied with life versus not satisfied. The logistic regression model was statistically significant, χ²(5, N = 5064) = 33.9, p &lt; .001.</p>
 </blockquote>
 <blockquote>
-<p>The model explained about 1.2% of the variance in life satisfaction (Nagelkerke R² ≈ 0.012 — read it off the <code>PseudoR2()</code> output). Compared to <strong>single</strong> respondents (the reference group), <strong>married</strong> respondents had significantly higher odds of being satisfied with life (OR = 1.47, 95% CI [1.29, 1.67], p &lt; .001) — roughly 47% higher odds. None of the other categories (widowed, divorced, separated, or living together) differed significantly from single respondents (all p &gt; .05).</p>
+<p>The model explained about 0.9% of the variance in life satisfaction (Nagelkerke R² ≈ 0.009 — read it off the <code>PseudoR2()</code> output). Compared to <strong>single</strong> respondents (the reference group), <strong>married</strong> respondents had significantly higher odds of being satisfied with life (OR = 1.43, 95% CI [1.26, 1.62], p &lt; .001) — roughly 43% higher odds. None of the other categories (widowed, divorced, separated, or living together) differed significantly from single respondents (all p &gt; .05).</p>
 </blockquote>
 
 <aside><div>
@@ -1106,39 +1106,39 @@ marital_statusLiving together as married
 </thead>
 <tbody>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">(Intercept)</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0.4pt 0pt 0pt 0pt;">-2.608 ***</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0.4pt 0pt 0pt 0pt;">0.280 ***</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">(Intercept)</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0.4pt 0pt 0pt 0pt;">-2.400 ***</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0.4pt 0pt 0pt 0pt;">0.259 ***</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;"></th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">(0.120)&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">(0.054)&nbsp;&nbsp;&nbsp;</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;"></th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">(0.116)&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">(0.054)&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">freedom_of_choice</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">0.456 ***</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">freedom_of_choice</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">0.423 ***</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
 <th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;"></th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">(0.017)&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">marital_statusMarried</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">0.383 ***</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">marital_statusMarried</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">0.357 ***</td></tr>
 <tr>
 <th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;"></th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">(0.065)&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">marital_statusWidowed</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">0.165&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">marital_statusWidowed</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">0.223&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;"></th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">(0.157)&nbsp;&nbsp;&nbsp;</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;"></th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">(0.169)&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">marital_statusSeparated</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">-0.280&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">marital_statusLiving together as married</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">0.087&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;"></th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">(0.503)&nbsp;&nbsp;&nbsp;</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;"></th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">(0.249)&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">marital_statusDivorced</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">-0.097&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">marital_statusDivorced</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">-0.076&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;"></th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">(0.165)&nbsp;&nbsp;&nbsp;</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;"></th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">(0.171)&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">marital_statusLiving together as married</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">-0.217&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">marital_statusSeparated</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">0.098&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;"></th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0.4pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0.4pt 0pt;">(0.256)&nbsp;&nbsp;&nbsp;</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;"></th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0.4pt 0pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0.4pt 0pt;">(0.496)&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">N</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0.4pt 0pt 0pt 0pt;">5102&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0.4pt 0pt 0pt 0pt;">5102&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">N</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0.4pt 0pt 0pt 0pt;">5064&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0.4pt 0pt 0pt 0pt;">5064&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">logLik</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">-2916.042&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">-3347.573&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;      font-weight: normal;">logLik</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">-2956.535&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0pt 0pt;">-3344.229&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
-<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0.8pt 0pt;      font-weight: normal;">AIC</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0.8pt 0pt;">5836.084&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0.8pt 0pt;">6707.146&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
+<th class="huxtable-cell huxtable-header" style="border-style: solid solid solid solid; border-width: 0pt 0pt 0.8pt 0pt;      font-weight: normal;">AIC</th><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0.8pt 0pt;">5917.070&nbsp;&nbsp;&nbsp;&nbsp;</td><td class="huxtable-cell" style="text-align: right;  border-style: solid solid solid solid; border-width: 0pt 0pt 0.8pt 0pt;">6700.457&nbsp;&nbsp;&nbsp;&nbsp;</td></tr>
 <tr>
 <th class="huxtable-cell huxtable-header" colspan="3" style="border-style: solid solid solid solid; border-width: 0.8pt 0pt 0pt 0pt;      font-weight: normal;">*** p &lt; 0.001; ** p &lt; 0.01; * p &lt; 0.05.</th></tr>
 </tbody>
@@ -1354,11 +1354,11 @@ marital_statusLiving together as married
 <span id="cb43-2"><a aria-label="2"></a>                    <span class="at">which =</span> <span class="st">"all"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       McFadden     McFaddenAdj        CoxSnell      Nagelkerke   AldrichNelson 
-      0.1345762       0.1339826       0.1628528       0.2221449       0.1509272 
+      0.1203906       0.1197956       0.1476999       0.2009915       0.1377947 
 VeallZimmermann           Efron McKelveyZavoina            Tjur             AIC 
-      0.2651922       0.1844291       0.2233348       0.1772867    5836.0841311 
+      0.2415961       0.1642833       0.2000327       0.1589189    5917.0701717 
             BIC          logLik         logLik0              G2 
-   5849.1589069   -2916.0420655   -3369.4958907     906.9076503 </code></pre>
+   5930.1299956   -2956.5350859   -3361.1908165     809.3114612 </code></pre>
 </div>
 </div>
 </section>

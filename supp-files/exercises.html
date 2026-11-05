@@ -317,7 +317,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>duncan <span class="ot">&lt;-</span> <span class="fu">as_tibble</span>(Duncan)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(duncan)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 45 × 4
+<pre><code># A tibble: 45 x 4
    type  income education prestige
    &lt;fct&gt;  &lt;int&gt;     &lt;int&gt;    &lt;int&gt;
  1 prof      62        86       82
@@ -330,7 +330,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  8 prof      80       100       90
  9 wc        67        87       52
 10 prof      72        86       88
-# ℹ 35 more rows</code></pre>
+# i 35 more rows</code></pre>
 </div>
 </div>
 <p>The code below will load and print the first few rows of the <code>WVS</code> dataset. To find out more about this dataset, type <code>?WVS</code> in your RStudio console to open the vignette.</p>
@@ -338,7 +338,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>wvs <span class="ot">&lt;-</span> <span class="fu">as_tibble</span>(WVS)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(wvs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5,381 × 6
+<pre><code># A tibble: 5,381 x 6
    poverty     religion degree country   age gender
    &lt;ord&gt;       &lt;fct&gt;    &lt;fct&gt;  &lt;fct&gt;   &lt;int&gt; &lt;fct&gt; 
  1 Too Little  yes      no     USA        44 male  
@@ -351,7 +351,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  8 Too Little  yes      no     USA        32 male  
  9 Too Little  yes      no     USA        74 female
 10 Too Little  yes      no     USA        30 male  
-# ℹ 5,371 more rows</code></pre>
+# i 5,371 more rows</code></pre>
 </div>
 </div>
 </section>
@@ -369,7 +369,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(wvs_filtered)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4,228 × 4
+<pre><code># A tibble: 4,228 x 4
      age degree religion poverty    
    &lt;int&gt; &lt;fct&gt;  &lt;fct&gt;    &lt;ord&gt;      
  1    44 no     yes      Too Little 
@@ -382,7 +382,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  8    74 no     yes      Too Little 
  9    30 no     yes      Too Little 
 10    32 yes    yes      Too Little 
-# ℹ 4,218 more rows</code></pre>
+# i 4,218 more rows</code></pre>
 </div>
 </div>
 </section>
@@ -398,7 +398,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(wvs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5,381 × 7
+<pre><code># A tibble: 5,381 x 7
    poverty     religion degree country   age gender gender_coded
    &lt;ord&gt;       &lt;fct&gt;    &lt;fct&gt;  &lt;fct&gt;   &lt;int&gt; &lt;fct&gt;         &lt;dbl&gt;
  1 Too Little  yes      no     USA        44 male              0
@@ -411,7 +411,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  8 Too Little  yes      no     USA        32 male              0
  9 Too Little  yes      no     USA        74 female            1
 10 Too Little  yes      no     USA        30 male              0
-# ℹ 5,371 more rows</code></pre>
+# i 5,371 more rows</code></pre>
 </div>
 </div>
 </section>
@@ -425,7 +425,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">count</span>(country) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 2
+<pre><code># A tibble: 4 x 2
   country       n
   &lt;fct&gt;     &lt;int&gt;
 1 Australia  1874
@@ -447,14 +447,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </details>
 <div class="cell-output cell-output-stderr">
 <pre><code>`summarise()` has regrouped the output.
-ℹ Summaries were computed grouped by gender and degree.
-ℹ Output is grouped by gender.
-ℹ Use `summarise(.groups = "drop_last")` to silence this message.
-ℹ Use `summarise(.by = c(gender, degree))` for per-operation grouping
+i Summaries were computed grouped by gender and degree.
+i Output is grouped by gender.
+i Use `summarise(.groups = "drop_last")` to silence this message.
+i Use `summarise(.by = c(gender, degree))` for per-operation grouping
   (`?dplyr::dplyr_by`) instead.</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 3
+<pre><code># A tibble: 4 x 3
 # Groups:   gender [2]
   gender degree avg_age
   &lt;fct&gt;  &lt;fct&gt;    &lt;dbl&gt;
@@ -481,14 +481,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </details>
 <div class="cell-output cell-output-stderr">
 <pre><code>`summarise()` has regrouped the output.
-ℹ Summaries were computed grouped by country and religion.
-ℹ Output is grouped by country.
-ℹ Use `summarise(.groups = "drop_last")` to silence this message.
-ℹ Use `summarise(.by = c(country, religion))` for per-operation grouping
+i Summaries were computed grouped by country and religion.
+i Output is grouped by country.
+i Use `summarise(.groups = "drop_last")` to silence this message.
+i Use `summarise(.by = c(country, religion))` for per-operation grouping
   (`?dplyr::dplyr_by`) instead.</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 8 × 5
+<pre><code># A tibble: 8 x 5
 # Groups:   country [4]
   country   religion avg_age median_age n_observations
   &lt;fct&gt;     &lt;fct&gt;      &lt;dbl&gt;      &lt;dbl&gt;          &lt;int&gt;
@@ -515,7 +515,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slice</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 10 × 7
+<pre><code># A tibble: 10 x 7
    poverty     religion degree country   age gender gender_coded
    &lt;ord&gt;       &lt;fct&gt;    &lt;fct&gt;  &lt;fct&gt;   &lt;int&gt; &lt;fct&gt;         &lt;dbl&gt;
  1 Too Much    no       no     USA        91 male              0
@@ -556,7 +556,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(wvs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5,381 × 8
+<pre><code># A tibble: 5,381 x 8
    poverty     religion degree country   age gender gender_coded age_category
    &lt;ord&gt;       &lt;fct&gt;    &lt;fct&gt;  &lt;fct&gt;   &lt;int&gt; &lt;fct&gt;         &lt;dbl&gt; &lt;chr&gt;       
  1 Too Little  yes      no     USA        44 male              0 adult       
@@ -569,7 +569,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  8 Too Little  yes      no     USA        32 male              0 young adult 
  9 Too Little  yes      no     USA        74 female            1 elderly     
 10 Too Little  yes      no     USA        30 male              0 young adult 
-# ℹ 5,371 more rows</code></pre>
+# i 5,371 more rows</code></pre>
 </div>
 </div>
 </section>

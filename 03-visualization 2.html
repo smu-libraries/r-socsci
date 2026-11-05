@@ -306,14 +306,14 @@ Bella Ratmelia &amp; Wei Xia
 <span id="cb2-6"><a aria-label="6"></a>              <span class="at">min =</span> <span class="fu">min</span>(age, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
 <span id="cb2-7"><a aria-label="7"></a>              <span class="at">max =</span> <span class="fu">max</span>(age, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 6
+<pre><code># A tibble: 1 x 6
    mean median    sd   iqr   min   max
   &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
-1  41.1     39  14.3    23    18    95</code></pre>
+1  40.8     38  14.4    23    18    95</code></pre>
 </div>
 </div>
 <p>How we can report this:</p>
-<p><em>“Respondents’ ages range from 18 to 95 (M = 41.05, SD = 14.32). The median of 39 is slightly below the mean, hinting at a mild right skew. The middle 50% of respondents are aged roughly 29 to 52 (IQR = 23).”</em></p>
+<p><em>“Respondents’ ages range from 18 to 95 (M = 40.82, SD = 14.37). The median of 38 is slightly below the mean, hinting at a mild right skew. The middle 50% of respondents are aged roughly 29 to 52 (IQR = 23).”</em></p>
 
 <aside><div>
 <p>Want each measure explained step by step, plus how to get the mode? See the Appendix.</p>
@@ -354,16 +354,16 @@ Bella Ratmelia &amp; Wei Xia
 <span id="cb5-4"><a aria-label="4"></a></span>
 <span id="cb5-5"><a aria-label="5"></a><span class="fu">skewness</span>(wvs_cleaned<span class="sc">$</span>age, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.4270082</code></pre>
+<pre><code>[1] 0.4732324</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">kurtosis</span>(wvs_cleaned<span class="sc">$</span>age, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 2.492457</code></pre>
+<pre><code>[1] 2.55642</code></pre>
 </div>
 </div>
 <ul>
-<li><strong>Skewness ≈ 0.43</strong>: a mild right skew, i.e.&nbsp;a few older respondents pull the mean above the median. Close to 0 means roughly symmetric.</li>
-<li><strong>Kurtosis ≈ 2.49</strong>: a bit below 3 (the normal distribution), so ages are spread fairly evenly rather than sharply peaked.</li>
+<li><strong>Skewness ≈ 0.47</strong>: a mild right skew, i.e.&nbsp;a few older respondents pull the mean above the median. Close to 0 means roughly symmetric.</li>
+<li><strong>Kurtosis ≈ 2.56</strong>: a bit below 3 (the normal distribution), so ages are spread fairly evenly rather than sharply peaked.</li>
 </ul>
 </section>
 <section id="anatomy-of-ggplot-code" class="slide level2">
@@ -468,20 +468,19 @@ Bella Ratmelia &amp; Wei Xia
 <p>When we want to show proportion (i.e.&nbsp;in terms of “parts of whole”), we must first quickly calculate the proportion with <code>count()</code></p>
 <p>Let’s create a new dataframe called <code>wvs_country_proportion</code> to hold this data.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>wvs_country_proportion <span class="ot">&lt;-</span> wvs_cleaned <span class="sc">|&gt;</span> </span>
-<span id="cb11-2"><a aria-label="2"></a>    <span class="fu">group_by</span>(country) <span class="sc">|&gt;</span></span>
-<span id="cb11-3"><a aria-label="3"></a>    <span class="fu">summarize</span>(<span class="at">n =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span> <span class="co"># count the number of participants each country</span></span>
-<span id="cb11-4"><a aria-label="4"></a>    <span class="fu">mutate</span>(<span class="at">proportion =</span> n<span class="sc">/</span><span class="fu">sum</span>(n)) <span class="co"># calculate proportion</span></span>
-<span id="cb11-5"><a aria-label="5"></a></span>
-<span id="cb11-6"><a aria-label="6"></a><span class="fu">print</span>(wvs_country_proportion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>wvs_country_proportion <span class="ot">&lt;-</span> wvs_cleaned <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a aria-label="2"></a>    <span class="fu">count</span>(country) <span class="sc">|&gt;</span> <span class="co"># count the number of participants each country</span></span>
+<span id="cb11-3"><a aria-label="3"></a>    <span class="fu">mutate</span>(<span class="at">proportion =</span> n<span class="sc">/</span><span class="fu">sum</span>(n)) <span class="co"># calculate proportion</span></span>
+<span id="cb11-4"><a aria-label="4"></a></span>
+<span id="cb11-5"><a aria-label="5"></a><span class="fu">print</span>(wvs_country_proportion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 3
+<pre><code># A tibble: 4 x 3
   country           n proportion
   &lt;fct&gt;         &lt;int&gt;      &lt;dbl&gt;
-1 Turkey         1216      0.238
-2 Hong Kong SAR  1272      0.249
-3 Indonesia      1301      0.255
-4 Malaysia       1313      0.257</code></pre>
+1 Turkey         1210      0.239
+2 Hong Kong SAR  1265      0.250
+3 Indonesia      1297      0.256
+4 Malaysia       1292      0.255</code></pre>
 </div>
 </div>
 </section>
@@ -571,10 +570,10 @@ Bella Ratmelia &amp; Wei Xia
 <div class="cell-output cell-output-stdout">
 <pre><code>       
         Turkey Hong Kong SAR Indonesia Malaysia
-  18-28    329           191       308      379
-  29-44    427           384       529      511
-  45-60    430           412       360      349
-  61+       30           285       104       74</code></pre>
+  18-28    336           193       324      363
+  29-44    405           389       537      526
+  45-60    431           396       329      338
+  61+       38           287       107       65</code></pre>
 </div>
 </div>
 </section>
@@ -587,26 +586,26 @@ Bella Ratmelia &amp; Wei Xia
 <span id="cb17-3"><a aria-label="3"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span> <span class="co"># count the frequency of participants by age group and country </span></span>
 <span id="cb17-4"><a aria-label="4"></a>  <span class="fu">mutate</span>(<span class="at">prop =</span> n<span class="sc">/</span><span class="fu">sum</span>(n)) <span class="co"># calculate proportion</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 16 × 4
+<pre><code># A tibble: 16 x 4
 # Groups:   country [4]
    country       age_group     n   prop
    &lt;fct&gt;         &lt;chr&gt;     &lt;int&gt;  &lt;dbl&gt;
- 1 Turkey        18-28       329 0.271 
- 2 Turkey        29-44       427 0.351 
- 3 Turkey        45-60       430 0.354 
- 4 Turkey        61+          30 0.0247
- 5 Hong Kong SAR 18-28       191 0.150 
- 6 Hong Kong SAR 29-44       384 0.302 
- 7 Hong Kong SAR 45-60       412 0.324 
- 8 Hong Kong SAR 61+         285 0.224 
- 9 Indonesia     18-28       308 0.237 
-10 Indonesia     29-44       529 0.407 
-11 Indonesia     45-60       360 0.277 
-12 Indonesia     61+         104 0.0799
-13 Malaysia      18-28       379 0.289 
-14 Malaysia      29-44       511 0.389 
-15 Malaysia      45-60       349 0.266 
-16 Malaysia      61+          74 0.0564</code></pre>
+ 1 Turkey        18-28       336 0.278 
+ 2 Turkey        29-44       405 0.335 
+ 3 Turkey        45-60       431 0.356 
+ 4 Turkey        61+          38 0.0314
+ 5 Hong Kong SAR 18-28       193 0.153 
+ 6 Hong Kong SAR 29-44       389 0.308 
+ 7 Hong Kong SAR 45-60       396 0.313 
+ 8 Hong Kong SAR 61+         287 0.227 
+ 9 Indonesia     18-28       324 0.250 
+10 Indonesia     29-44       537 0.414 
+11 Indonesia     45-60       329 0.254 
+12 Indonesia     61+         107 0.0825
+13 Malaysia      18-28       363 0.281 
+14 Malaysia      29-44       526 0.407 
+15 Malaysia      45-60       338 0.262 
+16 Malaysia      61+          65 0.0503</code></pre>
 </div>
 </div>
 </section>
@@ -679,7 +678,7 @@ Bella Ratmelia &amp; Wei Xia
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a><span class="fu">cor</span>(wvs_cleaned<span class="sc">$</span>emancipative_values, wvs_cleaned<span class="sc">$</span>secular_values)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.4577163</code></pre>
+<pre><code>[1] 0.4554719</code></pre>
 </div>
 </div>
 </section>
@@ -720,13 +719,13 @@ Bella Ratmelia &amp; Wei Xia
 <span id="cb25-6"><a aria-label="6"></a>    <span class="at">sd_secular =</span> <span class="fu">sd</span>(secular_values, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb25-7"><a aria-label="7"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 4
+<pre><code># A tibble: 4 x 4
   country       mean_secular median_secular sd_secular
   &lt;fct&gt;                &lt;dbl&gt;          &lt;dbl&gt;      &lt;dbl&gt;
-1 Turkey               0.270          0.248      0.158
-2 Hong Kong SAR        0.503          0.485      0.159
-3 Indonesia            0.256          0.249      0.123
-4 Malaysia             0.382          0.388      0.162</code></pre>
+1 Turkey               0.270          0.242      0.163
+2 Hong Kong SAR        0.508          0.495      0.157
+3 Indonesia            0.257          0.246      0.124
+4 Malaysia             0.388          0.394      0.163</code></pre>
 </div>
 </div>
 </section>
@@ -975,11 +974,11 @@ Bella Ratmelia &amp; Wei Xia
 <span id="cb35-10"><a aria-label="10"></a><span class="co"># Print results</span></span>
 <span id="cb35-11"><a aria-label="11"></a><span class="fu">cat</span>(<span class="st">"Mean age:"</span>, mean_age, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>) <span class="co"># cat stands for concatenate</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Mean age: 41.05292 </code></pre>
+<pre><code>Mean age: 40.82267 </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a><span class="fu">cat</span>(<span class="st">"Median age:"</span>, median_age, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Median age: 39 </code></pre>
+<pre><code>Median age: 38 </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a><span class="fu">cat</span>(<span class="st">"Most frequently occuring age:"</span>, mode_age, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>) <span class="co"># this is here just for demo purposes</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -993,7 +992,7 @@ Bella Ratmelia &amp; Wei Xia
 <section class="slide level2">
 
 <p>How we can interpret / report this:</p>
-<p><em>“The average age of respondents in this sample is 41.05 years (mean), with a median of 39 years. The mean being slightly higher than the median suggests a mild right skew in the age distribution, i.e.&nbsp;there are some older respondents pulling the average upward. The most frequently occurring age is 55 years, indicating a notable cluster of participants in their mid-50s.”</em></p>
+<p><em>“The average age of respondents in this sample is 40.82 years (mean), with a median of 38 years. The mean being slightly higher than the median suggests a mild right skew in the age distribution, i.e.&nbsp;there are some older respondents pulling the average upward. The most frequently occurring age is 55 years, indicating a notable cluster of participants in their mid-50s.”</em></p>
 </section>
 <section id="detailed-measures-of-variability-or-dispersion" class="slide level2">
 <h2>Detailed: Measures of Variability or Dispersion</h2>
@@ -1005,11 +1004,11 @@ Bella Ratmelia &amp; Wei Xia
 <span id="cb41-5"><a aria-label="5"></a></span>
 <span id="cb41-6"><a aria-label="6"></a><span class="fu">cat</span>(<span class="st">"Variance of age:"</span>, var_age, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Variance of age: 205.059 </code></pre>
+<pre><code>Variance of age: 206.4497 </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a><span class="fu">cat</span>(<span class="st">"Standard deviation of age:"</span>, sd_age, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Standard deviation of age: 14.31988 </code></pre>
+<pre><code>Standard deviation of age: 14.36836 </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a><span class="fu">cat</span>(<span class="st">"Range of age:"</span>, range_age[<span class="dv">1</span>], <span class="st">"to"</span>, range_age[<span class="dv">2</span>], <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1028,12 +1027,12 @@ Bella Ratmelia &amp; Wei Xia
 <section class="slide level2">
 
 <p>How we can interpret / report this:</p>
-<p><em>“The age distribution of this sample is fairly wide spread. With a standard deviation of 14.31988, suggesting that most individuals’ ages deviate from the mean by approximately 14.32 years. The range of ages spans from 18 to 95 years, which covers a wide range of age groups within the sample. The IQR, which represents the middle 50% of respondents, fall within a 23-year band (roughly ages 29 to 52)”</em></p>
+<p><em>“The age distribution of this sample is fairly wide spread. With a standard deviation of 14.36836, suggesting that most individuals’ ages deviate from the mean by approximately 14.37 years. The range of ages spans from 18 to 95 years, which covers a wide range of age groups within the sample. The IQR, which represents the middle 50% of respondents, fall within a 23-year band (roughly ages 29 to 52)”</em></p>
 </section>
 <section id="detailed-distribution-shape" class="slide level2">
 <h2>Detailed: Distribution Shape</h2>
 <p>How we can interpret / report the skewness and kurtosis of <code>age</code>:</p>
-<p><em>“The age distribution shows a mild positive skew (skewness = 0.43), indicating a slight lean toward younger ages with some older respondents pulling the mean (41.05 years) above the median (39 years). The skew is modest enough to be considered approximately symmetric. The kurtosis of 2.49 is slightly below the normal distribution benchmark of 3, indicating a platykurtic distribution, i.e.&nbsp;ages are somewhat more evenly spread rather than sharply peaked around the mean.”</em></p>
+<p><em>“The age distribution shows a mild positive skew (skewness = 0.47), indicating a slight lean toward younger ages with some older respondents pulling the mean (40.82 years) above the median (38 years). The skew is modest enough to be considered approximately symmetric. The kurtosis of 2.56 is slightly below the normal distribution benchmark of 3, indicating a platykurtic distribution, i.e.&nbsp;ages are somewhat more evenly spread rather than sharply peaked around the mean.”</em></p>
 
 
 </section></section>
@@ -1361,7 +1360,7 @@ Bella Ratmelia &amp; Wei Xia
         }
           var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
           var mailtoRegex = new RegExp(/^mailto:/);
-            var filterRegex = new RegExp('/' + window.location.host + '/');
+            var filterRegex = new RegExp("https:\/\/smu-libraries\.github\.io\/r-socsci\/");
           var isInternal = (href) => {
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
