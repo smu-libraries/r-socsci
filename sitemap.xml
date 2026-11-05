@@ -1,51 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://smu-libraries.github.io/r-socsci/supp-files/sample-quarto.html</loc>
-    <lastmod>2026-09-06T08:15:38.000Z</lastmod>
+    <loc>https://smu-libraries.github.io/r-socsci/supp-files/resources.html</loc>
+    <lastmod>2026-09-06T08:25:36.178Z</lastmod>
   </url>
   <url>
-    <loc>https://smu-libraries.github.io/r-socsci/supp-files/exercises.html</loc>
-    <lastmod>2026-06-18T05:40:53.650Z</lastmod>
+    <loc>https://smu-libraries.github.io/r-socsci/supp-files/sample-quarto.html</loc>
+    <lastmod>2026-09-06T08:25:36.178Z</lastmod>
   </url>
   <url>
     <loc>https://smu-libraries.github.io/r-socsci/supp-files/coc.html</loc>
-    <lastmod>2026-06-18T05:40:53.636Z</lastmod>
-  </url>
-  <url>
-    <loc>https://smu-libraries.github.io/r-socsci/dataset.html</loc>
-    <lastmod>2026-07-07T09:05:57.780Z</lastmod>
-  </url>
-  <url>
-    <loc>https://smu-libraries.github.io/r-socsci/04-stats.html</loc>
-    <lastmod>2026-09-09T06:57:07.752Z</lastmod>
-  </url>
-  <url>
-    <loc>https://smu-libraries.github.io/r-socsci/02-tidyverse.html</loc>
-    <lastmod>2026-08-13T06:26:38.438Z</lastmod>
-  </url>
-  <url>
-    <loc>https://smu-libraries.github.io/r-socsci/01-intro.html</loc>
-    <lastmod>2026-08-13T06:26:38.436Z</lastmod>
-  </url>
-  <url>
-    <loc>https://smu-libraries.github.io/r-socsci/03-visualization.html</loc>
-    <lastmod>2026-08-13T06:26:38.438Z</lastmod>
+    <lastmod>2026-09-06T08:25:36.178Z</lastmod>
   </url>
   <url>
     <loc>https://smu-libraries.github.io/r-socsci/05-more-stats.html</loc>
-    <lastmod>2026-09-18T06:23:11.559Z</lastmod>
+    <lastmod>2026-11-05T04:07:57.171Z</lastmod>
   </url>
   <url>
     <loc>https://smu-libraries.github.io/r-socsci/index.html</loc>
-    <lastmod>2026-09-17T06:42:34.000Z</lastmod>
+    <lastmod>2026-11-05T05:24:02.413Z</lastmod>
+  </url>
+  <url>
+    <loc>https://smu-libraries.github.io/r-socsci/dataset.html</loc>
+    <lastmod>2026-09-06T08:25:36.165Z</lastmod>
+  </url>
+  <url>
+    <loc>https://smu-libraries.github.io/r-socsci/03-visualization.html</loc>
+    <lastmod>2026-11-05T06:00:36.226Z</lastmod>
+  </url>
+  <url>
+    <loc>https://smu-libraries.github.io/r-socsci/01-intro.html</loc>
+    <lastmod>2026-11-05T06:15:16.189Z</lastmod>
+  </url>
+  <url>
+    <loc>https://smu-libraries.github.io/r-socsci/04-stats.html</loc>
+    <lastmod>2026-11-05T04:07:57.171Z</lastmod>
+  </url>
+  <url>
+    <loc>https://smu-libraries.github.io/r-socsci/02-tidyverse.html</loc>
+    <lastmod>2026-11-05T05:52:21.847Z</lastmod>
   </url>
   <url>
     <loc>https://smu-libraries.github.io/r-socsci/supp-files/concept-explainers.html</loc>
-    <lastmod>2026-09-09T05:59:19.889Z</lastmod>
+    <lastmod>2026-09-06T13:37:18.020Z</lastmod>
   </url>
   <url>
-    <loc>https://smu-libraries.github.io/r-socsci/supp-files/resources.html</loc>
-    <lastmod>2026-09-06T08:15:37.000Z</lastmod>
+    <loc>https://smu-libraries.github.io/r-socsci/supp-files/exercises.html</loc>
+    <lastmod>2026-09-06T08:25:36.178Z</lastmod>
   </url>
 </urlset>

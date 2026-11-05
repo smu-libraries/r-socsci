@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Introductory R for Social Sciences</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -32,15 +38,14 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-88c09a5c98750c728470a4e8ea4f5140.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4813475e17735c40693ac30984169f89.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -79,8 +84,6 @@ ul.task-list li input[type="checkbox"] {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Introductory R for Social Sciences</span>
     </a>
@@ -189,7 +192,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Introductory R for Social Sciences</h1>
-<p class="subtitle lead">Academic Year 26/27 Term 1 (Aug-Sep)</p>
+<p class="subtitle lead">Academic Year 26/27 Term 2 (Jan-Feb)</p>
 </div>
 
 
@@ -216,16 +219,16 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li>Wei Xia, Instruction and Learning Services, SMU Libraries</li>
 <li>Bella Ratmelia, Research &amp; Data Services, SMU Libraries</li>
+<li>Camille Ong, Instruction and Learning Services, SMU Libraries</li>
 </ul>
 <p>Teaching Assistants:</p>
 <ul>
-<li>Camille Ong, Instruction and Learning Services, SMU Libraries</li>
 <li>Lain Shae Goh, School of Social Sciences</li>
 </ul>
 </section>
 <section id="schedule" class="level2">
 <h2 class="anchored" data-anchor-id="schedule">Schedule</h2>
-<p><strong>Venue</strong> : YPHSL Seminar Room 3.2</p>
+<p><strong>Venue</strong> : TBA</p>
 <p><strong>Time</strong> : Fridays, 3:30 - 5:30 PM (All sessions)</p>
 <p><em>Click on the link under “Topic” to access the slides. Slides will be progressively made available throughout the sessions.</em></p>
 <div class="table-schedule">
@@ -248,31 +251,31 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td>1</td>
 <td>21 Aug 2026</td>
-<td><a href="01-intro.html"><strong>Introduction to R and RStudio</strong></a></td>
+<td><strong>Introduction to R and RStudio</strong></td>
 <td>Learn about setting up RStudio, basic data types and structures in R, and importing data files.</td>
 </tr>
 <tr class="odd">
 <td>2</td>
 <td>28 Aug 2026</td>
-<td><a href="02-tidyverse.html"><strong>Data wrangling with tidyverse</strong></a></td>
+<td><strong>Data wrangling with tidyverse</strong></td>
 <td>Learn about manipulating data with tidyverse, including filtering, selecting, mutating, and grouping data.</td>
 </tr>
 <tr class="even">
 <td>3</td>
 <td>4 Sep 2026</td>
-<td><a href="03-visualization.html"><strong>Data visualization and Descriptive Statistics</strong></a></td>
+<td><strong>Data visualization and Descriptive Statistics</strong></td>
 <td>Learn about creating visualizations with ggplot2 and calculating descriptive statistics like mean, median, etc.</td>
 </tr>
 <tr class="odd">
 <td>4</td>
 <td>11 Sep 2026</td>
-<td><a href="04-stats.html"><strong>Basic Inferential Tests</strong></a></td>
+<td><strong>Basic Inferential Tests</strong></td>
 <td>Learn about conducting t-tests, chi-square tests, ANOVA, and interpreting statistical results in R.</td>
 </tr>
 <tr class="even">
 <td>5</td>
 <td>18 Sep 2026</td>
-<td><a href="05-more-stats.html"><strong>Regression and Presenting Your Result</strong></a></td>
+<td><strong>Regression and Presenting Your Result</strong></td>
 <td>Learn about regression and various useful packages to generate your result table.</td>
 </tr>
 <tr class="odd">
@@ -356,7 +359,7 @@ Note
 </section>
 <section id="step-4-complete-the-pre-workshop-survey" class="level3">
 <h3 class="anchored" data-anchor-id="step-4-complete-the-pre-workshop-survey">Step 4: Complete the pre-workshop survey</h3>
-<p><a href="https://smusg.asia.qualtrics.com/jfe/form/SV_blTI4QJAwGLDfsG"><strong>Please complete the pre-workshop survey here</strong></a> to share your goals and current knowledge. Your input will help to tailor the workshop contents and pace.</p>
+<p><a href="#"><strong>Please complete the pre-workshop survey here</strong></a> to share your goals and current knowledge. Your input will help to tailor the workshop contents and pace.</p>
 
 
 </section>

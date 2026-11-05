@@ -6,8 +6,8 @@
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.25">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.18">
 
   <meta name="author" content="Bella Ratmelia &amp; Wei Xia">
   <title>Introductory R for Social Sciences – Session 2: Data Wrangling with Tidyverse</title>
@@ -17,10 +17,16 @@
   <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -95,7 +101,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-49bde94825fa39fb910dd92406f11d8e.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-db9fb2c476e95c10b06df965ef225302.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -188,9 +194,7 @@
     }
   </style>
   <script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
-
   <link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
-
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -202,7 +206,7 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Bella Ratmelia &amp; Wei Xia 
+Bella Ratmelia &amp; Wei Xia
 </div>
 </div>
 </div>
@@ -236,35 +240,15 @@ Bella Ratmelia &amp; Wei Xia
 <h2>Refresher: Loading from CSV into a dataframe</h2>
 <p>Use <code>read_csv</code> from <code>readr</code> package (part of <code>tidyverse</code>) to load our World Values Survey data. More information about the data can be found under the <code>Dataset</code> tab in the course website.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a><span class="co"># import tidyverse library</span></span>
-<span id="cb1-2"><a></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-3"><a></a></span>
-<span id="cb1-4"><a></a><span class="co"># read the CSV and save into a dataframe called wvs_data</span></span>
-<span id="cb1-5"><a></a>wvs_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/wvs-4-countries.csv"</span>)</span>
-<span id="cb1-6"><a></a></span>
-<span id="cb1-7"><a></a><span class="co"># "peek" at the data, pay attention to the data types!</span></span>
-<span id="cb1-8"><a></a><span class="fu">glimpse</span>(wvs_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co"># import tidyverse library</span></span>
+<span id="cb1-2"><a aria-label="2"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-3"><a aria-label="3"></a></span>
+<span id="cb1-4"><a aria-label="4"></a><span class="co"># read the CSV and save into a dataframe called wvs_data</span></span>
+<span id="cb1-5"><a aria-label="5"></a>wvs_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/wvs-4-countries.csv"</span>)</span>
+<span id="cb1-6"><a aria-label="6"></a></span>
+<span id="cb1-7"><a aria-label="7"></a><span class="co"># "peek" at the data, pay attention to the data types!</span></span>
+<span id="cb1-8"><a aria-label="8"></a><span class="fu">glimpse</span>(wvs_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section>
-<section id="why-do-we-need-to-clean-our-data" class="slide level2">
-<h2>Why do we need to clean our data?</h2>
-<ul>
-<li class="fragment">Researchers spend 60-80% of their time on data preparation - investing in proper wrangling upfront saves hours of debugging and rework later.</li>
-<li class="fragment">Poor data quality costs projects or organizations millions annually(!), and even one misclassified data point can skew entire analyses.</li>
-<li class="fragment">Clean data improves the workflow for statistical tests and can reveal hidden patterns that aren’t visible in messy datasets</li>
-<li class="fragment">Well-documented data cleaning makes research transparent and reproducible, benefiting both future-you and collaborators.</li>
-</ul>
-</section>
-<section id="why-do-it-in-r-cant-i-do-this-on-excel" class="slide level2">
-<h2>Why do it in R? Can’t I do this on excel?</h2>
-<ul>
-<li class="fragment">R code creates a permanent record of exactly what you did - Excel clicks and manual edits are hard to track and reproduce (unless you note down what you did).</li>
-<li class="fragment">R handles dates, times, text, and mixed data types much more reliably than Excel.</li>
-<li class="fragment">Excel can automatically “correct” your data in unwanted ways (like converting your dates from DDMMYY to MMDDYY)</li>
-<li class="fragment">Write the cleaning code once, apply it to multiple datasets or when data updates. Whereas Excel requires manual repetition of the same steps each time.</li>
-<li class="fragment">Complex joins, reshaping, and conditional operations that would take many Excel steps can be done in a few lines of R code.</li>
-<li class="fragment">R scripts can be easily shared, version controlled, and integrated into reproducible workflows</li>
-</ul>
 </section>
 <section id="what-do-i-need-to-know-before-we-begin" class="slide level2">
 <h2>What do I need to know before we begin?</h2>
@@ -316,13 +300,13 @@ Bella Ratmelia &amp; Wei Xia
 <li>Tidyverse gives clearer, more helpful error messages</li>
 </ul>
 <p>Example:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a></a><span class="co"># Base R</span></span>
-<span id="cb2-2"><a></a>subset_data <span class="ot">&lt;-</span> data[data<span class="sc">$</span>age <span class="sc">&gt;</span> <span class="dv">18</span> <span class="sc">&amp;</span> data<span class="sc">$</span>income <span class="sc">&gt;</span> <span class="dv">50000</span>, <span class="fu">c</span>(<span class="st">"name"</span>, <span class="st">"age"</span>, <span class="st">"salary"</span>)]</span>
-<span id="cb2-3"><a></a></span>
-<span id="cb2-4"><a></a><span class="co"># Tidyverse  </span></span>
-<span id="cb2-5"><a></a>subset_data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span> </span>
-<span id="cb2-6"><a></a>  <span class="fu">filter</span>(age <span class="sc">&gt;</span> <span class="dv">18</span> <span class="sc">&amp;</span> income <span class="sc">&gt;</span> <span class="dv">50000</span>)  <span class="sc">|&gt;</span> </span>
-<span id="cb2-7"><a></a>  <span class="fu">select</span>(name, age, salary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># Base R</span></span>
+<span id="cb2-2"><a aria-label="2"></a>subset_data <span class="ot">&lt;-</span> data[data<span class="sc">$</span>age <span class="sc">&gt;</span> <span class="dv">18</span> <span class="sc">&amp;</span> data<span class="sc">$</span>income <span class="sc">&gt;</span> <span class="dv">50000</span>, <span class="fu">c</span>(<span class="st">"name"</span>, <span class="st">"age"</span>, <span class="st">"salary"</span>)]</span>
+<span id="cb2-3"><a aria-label="3"></a></span>
+<span id="cb2-4"><a aria-label="4"></a><span class="co"># Tidyverse  </span></span>
+<span id="cb2-5"><a aria-label="5"></a>subset_data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span> </span>
+<span id="cb2-6"><a aria-label="6"></a>  <span class="fu">filter</span>(age <span class="sc">&gt;</span> <span class="dv">18</span> <span class="sc">&amp;</span> income <span class="sc">&gt;</span> <span class="dv">50000</span>)  <span class="sc">|&gt;</span> </span>
+<span id="cb2-7"><a aria-label="7"></a>  <span class="fu">select</span>(name, age, salary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="scenario-data-wrangling-activities-with-wvs-data" class="slide level2 smaller">
 <h2>Scenario: Data wrangling activities with WVS data</h2>
@@ -355,12 +339,12 @@ Bella Ratmelia &amp; Wei Xia
 </blockquote>
 <p>Remove all rows with empty values (NA) with <code>drop_na()</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a></a>wvs_data <span class="ot">&lt;-</span> wvs_data <span class="sc">|&gt;</span> </span>
-<span id="cb3-2"><a></a>  <span class="fu">drop_na</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>wvs_data <span class="ot">&lt;-</span> wvs_data <span class="sc">|&gt;</span> </span>
+<span id="cb3-2"><a aria-label="2"></a>  <span class="fu">drop_na</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The number of observations after removing NAs:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a></a><span class="fu">dim</span>(wvs_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">dim</span>(wvs_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 5102   15</code></pre>
 </div>
@@ -379,16 +363,16 @@ Bella Ratmelia &amp; Wei Xia
 <div class="tab-content">
 <div id="tabset-1-1">
 <p>Notice that we have to create a “temp” dataframe called <code>wvs_data_clean</code> in this method.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a></a>wvs_data <span class="ot">&lt;-</span> <span class="fu">drop_na</span>(wvs_data)</span>
-<span id="cb6-2"><a></a>wvs_data_clean <span class="ot">&lt;-</span> <span class="fu">arrange</span>(wvs_data, <span class="fu">desc</span>(age))</span>
-<span id="cb6-3"><a></a><span class="fu">write_csv</span>(wvs_data_clean, <span class="st">"data-output/wvs-clean.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>wvs_data <span class="ot">&lt;-</span> <span class="fu">drop_na</span>(wvs_data)</span>
+<span id="cb6-2"><a aria-label="2"></a>wvs_data_clean <span class="ot">&lt;-</span> <span class="fu">arrange</span>(wvs_data, <span class="fu">desc</span>(age))</span>
+<span id="cb6-3"><a aria-label="3"></a><span class="fu">write_csv</span>(wvs_data_clean, <span class="st">"data-output/wvs-clean.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="tabset-1-2">
 <p>No “temporary” dataframe needed here! :D</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-code-overflow="overflow"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a></a>wvs_data <span class="sc">|&gt;</span></span>
-<span id="cb7-2"><a></a>    <span class="fu">drop_na</span>() <span class="sc">|&gt;</span></span>
-<span id="cb7-3"><a></a>    <span class="fu">distinct</span>(respondent_id, <span class="at">.keep_all =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb7-4"><a></a>    <span class="fu">write_csv</span>(<span class="st">"data-output/wvs-clean.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-code-overflow="overflow"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>wvs_data <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a aria-label="2"></a>    <span class="fu">drop_na</span>() <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a aria-label="3"></a>    <span class="fu">distinct</span>(respondent_id, <span class="at">.keep_all =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a aria-label="4"></a>    <span class="fu">write_csv</span>(<span class="st">"data-output/wvs-clean.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -397,8 +381,8 @@ Bella Ratmelia &amp; Wei Xia
 <h2>Step #2</h2>
 <p>Check for duplicates with <code>distinct()</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a></a>wvs_data <span class="ot">&lt;-</span> wvs_data <span class="sc">|&gt;</span></span>
-<span id="cb8-2"><a></a>  <span class="fu">distinct</span>(respondent_id, <span class="at">.keep_all =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>wvs_data <span class="ot">&lt;-</span> wvs_data <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a aria-label="2"></a>  <span class="fu">distinct</span>(respondent_id, <span class="at">.keep_all =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>(Our data has no duplicates, but this is still a good practice to do, especially if we were combining data from multipe sources)</p>
 </section>
@@ -407,32 +391,32 @@ Bella Ratmelia &amp; Wei Xia
 <p>Select only the relevant columns: <code>respondent_id</code>, demographic columns, and attitudinal columns.</p>
 <p>We can achieve this with <code>select()</code>!</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a></a>wvs_data <span class="ot">&lt;-</span> wvs_data <span class="sc">|&gt;</span></span>
-<span id="cb9-2"><a></a>    <span class="fu">select</span>(respondent_id, country, sex, age, urban_rural, income_level,</span>
-<span id="cb9-3"><a></a>           marital_status, education, life_satisfaction, freedom_of_choice,</span>
-<span id="cb9-4"><a></a>           financial_satisfaction, trust_people, importance_of_god,</span>
-<span id="cb9-5"><a></a>           emancipative_values, secular_values)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>wvs_data <span class="ot">&lt;-</span> wvs_data <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a aria-label="2"></a>    <span class="fu">select</span>(respondent_id, country, sex, age, urban_rural, income_level,</span>
+<span id="cb9-3"><a aria-label="3"></a>           marital_status, education, life_satisfaction, freedom_of_choice,</span>
+<span id="cb9-4"><a aria-label="4"></a>           financial_satisfaction, trust_people, importance_of_god,</span>
+<span id="cb9-5"><a aria-label="5"></a>           emancipative_values, secular_values)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Preview of the filtered data:</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code>Rows: 5,102
 Columns: 15
-$ respondent_id          &lt;dbl&gt; 344070882, 344072005, 344071354, 344070282, 344…
-$ country                &lt;chr&gt; "Hong Kong SAR", "Hong Kong SAR", "Hong Kong SA…
-$ sex                    &lt;chr&gt; "Male", "Female", "Female", "Male", "Male", "Fe…
-$ age                    &lt;dbl&gt; 62, 29, 55, 62, 41, 69, 25, 28, 62, 66, 57, 69,…
-$ urban_rural            &lt;chr&gt; "Urban", "Urban", "Urban", "Urban", "Urban", "U…
-$ income_level           &lt;chr&gt; "Medium", "Low", "Medium", "Low", "Medium", "Me…
-$ marital_status         &lt;chr&gt; "Married", "Single", "Separated", "Married", "S…
-$ education              &lt;chr&gt; "Middle", "Middle", "Higher", "Lower", "Middle"…
-$ life_satisfaction      &lt;dbl&gt; 8, 2, 7, 7, 7, 5, 4, 6, 10, 5, 8, 7, 5, 6, 5, 8…
-$ freedom_of_choice      &lt;dbl&gt; 7, 3, 5, 8, 6, 6, 5, 6, 10, 5, 8, 6, 5, 5, 7, 1…
-$ financial_satisfaction &lt;dbl&gt; 7, 2, 6, 9, 6, 5, 4, 5, 8, 5, 8, 7, 5, 5, 5, 8,…
-$ trust_people           &lt;chr&gt; "Trusted", "Not trusted", "Trusted", "Not trust…
-$ importance_of_god      &lt;dbl&gt; 1, 1, 6, 3, 6, 5, 3, 7, 9, 3, 8, 5, 1, 5, 3, 10…
-$ emancipative_values    &lt;dbl&gt; 0.7133333, 0.8263889, 0.6137963, 0.4725926, 0.5…
-$ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444, 0.6…</code></pre>
+$ respondent_id          &lt;dbl&gt; 344070882, 344072005, 344071354, 344070282, 344~
+$ country                &lt;chr&gt; "Hong Kong SAR", "Hong Kong SAR", "Hong Kong SA~
+$ sex                    &lt;chr&gt; "Male", "Female", "Female", "Male", "Male", "Fe~
+$ age                    &lt;dbl&gt; 62, 29, 55, 62, 41, 69, 25, 28, 62, 66, 57, 69,~
+$ urban_rural            &lt;chr&gt; "Urban", "Urban", "Urban", "Urban", "Urban", "U~
+$ income_level           &lt;chr&gt; "Medium", "Low", "Medium", "Low", "Medium", "Me~
+$ marital_status         &lt;chr&gt; "Married", "Single", "Separated", "Married", "S~
+$ education              &lt;chr&gt; "Middle", "Middle", "Higher", "Lower", "Middle"~
+$ life_satisfaction      &lt;dbl&gt; 8, 2, 7, 7, 7, 5, 4, 6, 10, 5, 8, 7, 5, 6, 5, 8~
+$ freedom_of_choice      &lt;dbl&gt; 7, 3, 5, 8, 6, 6, 5, 6, 10, 5, 8, 6, 5, 5, 7, 1~
+$ financial_satisfaction &lt;dbl&gt; 7, 2, 6, 9, 6, 5, 4, 5, 8, 5, 8, 7, 5, 5, 5, 8,~
+$ trust_people           &lt;chr&gt; "Trusted", "Not trusted", "Trusted", "Not trust~
+$ importance_of_god      &lt;dbl&gt; 1, 1, 6, 3, 6, 5, 3, 7, 9, 3, 8, 5, 1, 5, 3, 10~
+$ emancipative_values    &lt;dbl&gt; 0.7133333, 0.8263889, 0.6137963, 0.4725926, 0.5~
+$ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444, 0.6~</code></pre>
 </div>
 </div>
 </section>
@@ -440,23 +424,23 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <h2>Step #4:</h2>
 <p>Filter for respondents aged 18 or older. Optionally, we can then arrange the dataset by age (oldest to youngest)</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a></a>wvs_data <span class="ot">&lt;-</span> wvs_data <span class="sc">|&gt;</span> </span>
-<span id="cb11-2"><a></a>    <span class="fu">filter</span>(age <span class="sc">&gt;=</span> <span class="dv">18</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb11-3"><a></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(age))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>wvs_data <span class="ot">&lt;-</span> wvs_data <span class="sc">|&gt;</span> </span>
+<span id="cb11-2"><a aria-label="2"></a>    <span class="fu">filter</span>(age <span class="sc">&gt;=</span> <span class="dv">18</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb11-3"><a aria-label="3"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(age))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Checking the structure:</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 15
+<pre><code># A tibble: 6 x 15
   respondent_id country      sex     age urban_rural income_level marital_status
           &lt;dbl&gt; &lt;chr&gt;        &lt;chr&gt; &lt;dbl&gt; &lt;chr&gt;       &lt;chr&gt;        &lt;chr&gt;         
 1     792070014 Turkey       Male     95 Urban       Medium       Single        
-2     344070043 Hong Kong S… Male     91 Urban       Low          Married       
-3     344070645 Hong Kong S… Male     89 Urban       Low          Widowed       
-4     344070124 Hong Kong S… Male     88 Urban       Medium       Widowed       
-5     344070040 Hong Kong S… Male     88 Urban       Low          Married       
-6     344070082 Hong Kong S… Male     88 Urban       Low          Married       
-# ℹ 8 more variables: education &lt;chr&gt;, life_satisfaction &lt;dbl&gt;,
+2     344070043 Hong Kong S~ Male     91 Urban       Low          Married       
+3     344070645 Hong Kong S~ Male     89 Urban       Low          Widowed       
+4     344070124 Hong Kong S~ Male     88 Urban       Medium       Widowed       
+5     344070040 Hong Kong S~ Male     88 Urban       Low          Married       
+6     344070082 Hong Kong S~ Male     88 Urban       Low          Married       
+# i 8 more variables: education &lt;chr&gt;, life_satisfaction &lt;dbl&gt;,
 #   freedom_of_choice &lt;dbl&gt;, financial_satisfaction &lt;dbl&gt;, trust_people &lt;chr&gt;,
 #   importance_of_god &lt;dbl&gt;, emancipative_values &lt;dbl&gt;, secular_values &lt;dbl&gt;</code></pre>
 </div>
@@ -467,13 +451,13 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <p>Create a new column <code>avg_satisfaction</code> that averages <code>life_satisfaction</code> and <code>financial_satisfaction</code> as a combined wellbeing indicator.</p>
 <p>We can achieve this with <code>mutate()</code>! (mutate() is to change or add new columns.)</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a></a>wvs_data <span class="ot">&lt;-</span> wvs_data <span class="sc">|&gt;</span></span>
-<span id="cb13-2"><a></a>    <span class="fu">mutate</span>(<span class="at">avg_satisfaction =</span> (life_satisfaction <span class="sc">+</span> financial_satisfaction) <span class="sc">/</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>wvs_data <span class="ot">&lt;-</span> wvs_data <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a aria-label="2"></a>    <span class="fu">mutate</span>(<span class="at">avg_satisfaction =</span> (life_satisfaction <span class="sc">+</span> financial_satisfaction) <span class="sc">/</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Preview of the new column alongside the original ones:</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5,102 × 3
+<pre><code># A tibble: 5,102 x 3
   life_satisfaction financial_satisfaction avg_satisfaction
               &lt;dbl&gt;                  &lt;dbl&gt;            &lt;dbl&gt;
 1                 8                      5              6.5
@@ -481,7 +465,7 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 3                 4                      5              4.5
 4                 1                      1              1  
 5                 9                      8              8.5
-# ℹ 5,097 more rows</code></pre>
+# i 5,097 more rows</code></pre>
 </div>
 </div>
 </section>
@@ -489,25 +473,25 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <h2>Step #6</h2>
 <p>Create age groups for each generation: “18-28”, “29-44”, “45-60”, “61+”</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a></a>wvs_data <span class="ot">&lt;-</span> wvs_data <span class="sc">|&gt;</span></span>
-<span id="cb15-2"><a></a>    <span class="fu">mutate</span>(<span class="at">age_group =</span> <span class="fu">case_when</span>(</span>
-<span id="cb15-3"><a></a>        age <span class="sc">&lt;=</span> <span class="dv">28</span> <span class="sc">~</span> <span class="st">"18-28"</span>,</span>
-<span id="cb15-4"><a></a>        age <span class="sc">&lt;=</span> <span class="dv">44</span> <span class="sc">~</span> <span class="st">"29-44"</span>,</span>
-<span id="cb15-5"><a></a>        age <span class="sc">&lt;=</span> <span class="dv">60</span> <span class="sc">~</span> <span class="st">"45-60"</span>,</span>
-<span id="cb15-6"><a></a>        <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">"61+"</span></span>
-<span id="cb15-7"><a></a>    ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>wvs_data <span class="ot">&lt;-</span> wvs_data <span class="sc">|&gt;</span></span>
+<span id="cb15-2"><a aria-label="2"></a>    <span class="fu">mutate</span>(<span class="at">age_group =</span> <span class="fu">case_when</span>(</span>
+<span id="cb15-3"><a aria-label="3"></a>        age <span class="sc">&lt;=</span> <span class="dv">28</span> <span class="sc">~</span> <span class="st">"18-28"</span>,</span>
+<span id="cb15-4"><a aria-label="4"></a>        age <span class="sc">&lt;=</span> <span class="dv">44</span> <span class="sc">~</span> <span class="st">"29-44"</span>,</span>
+<span id="cb15-5"><a aria-label="5"></a>        age <span class="sc">&lt;=</span> <span class="dv">60</span> <span class="sc">~</span> <span class="st">"45-60"</span>,</span>
+<span id="cb15-6"><a aria-label="6"></a>        <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">"61+"</span></span>
+<span id="cb15-7"><a aria-label="7"></a>    ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Preview of age groups:</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5,102 × 2
+<pre><code># A tibble: 5,102 x 2
     age age_group
   &lt;dbl&gt; &lt;chr&gt;    
 1    95 61+      
 2    91 61+      
 3    89 61+      
 4    88 61+      
-# ℹ 5,098 more rows</code></pre>
+# i 5,098 more rows</code></pre>
 </div>
 </div>
 </section>
@@ -515,7 +499,7 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <h2>Checkpoint 1 - saving our hard work into a CSV file</h2>
 <p>We have done some cleaning! Let’s save this cleaned data into a separate CSV file called “wvs_cleaned_v1.csv”</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a></a>wvs_data <span class="sc">|&gt;</span> <span class="fu">write_csv</span>(<span class="st">"data-output/wvs_cleaned_v1.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>wvs_data <span class="sc">|&gt;</span> <span class="fu">write_csv</span>(<span class="st">"data-output/wvs_cleaned_v1.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Check the data output folder to make sure the CSV is created!</p>
 </section>
@@ -535,27 +519,27 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <p>Identify which columns can be converted to categorial data (factor). Convert the appropriate categorical variables (country, sex, marital_status, urban_rural, income_level, education, trust_people) to <strong>Factor</strong>.</p>
 <p>We can do this with <code>mutate()</code> and <code>as_factor()</code> from forcats, another sub-package within tidyverse.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a></a>wvs_cleaned <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-output/wvs_cleaned_v1.csv"</span>)</span>
-<span id="cb18-2"><a></a>wvs_cleaned <span class="ot">&lt;-</span> wvs_cleaned <span class="sc">|&gt;</span></span>
-<span id="cb18-3"><a></a>    <span class="fu">mutate</span>(</span>
-<span id="cb18-4"><a></a>        <span class="at">country =</span> <span class="fu">as_factor</span>(country),</span>
-<span id="cb18-5"><a></a>        <span class="at">sex =</span> <span class="fu">as_factor</span>(sex),</span>
-<span id="cb18-6"><a></a>        <span class="at">marital_status =</span> <span class="fu">as_factor</span>(marital_status),</span>
-<span id="cb18-7"><a></a>        <span class="at">urban_rural =</span> <span class="fu">as_factor</span>(urban_rural),</span>
-<span id="cb18-8"><a></a>        <span class="at">income_level =</span> <span class="fu">as_factor</span>(income_level),</span>
-<span id="cb18-9"><a></a>        <span class="at">education =</span> <span class="fu">as_factor</span>(education),</span>
-<span id="cb18-10"><a></a>        <span class="at">trust_people =</span> <span class="fu">as_factor</span>(trust_people)</span>
-<span id="cb18-11"><a></a>    )</span>
-<span id="cb18-12"><a></a></span>
-<span id="cb18-13"><a></a><span class="co"># check conversion result</span></span>
-<span id="cb18-14"><a></a><span class="fu">str</span>(wvs_cleaned)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>wvs_cleaned <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-output/wvs_cleaned_v1.csv"</span>)</span>
+<span id="cb18-2"><a aria-label="2"></a>wvs_cleaned <span class="ot">&lt;-</span> wvs_cleaned <span class="sc">|&gt;</span></span>
+<span id="cb18-3"><a aria-label="3"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb18-4"><a aria-label="4"></a>        <span class="at">country =</span> <span class="fu">as_factor</span>(country),</span>
+<span id="cb18-5"><a aria-label="5"></a>        <span class="at">sex =</span> <span class="fu">as_factor</span>(sex),</span>
+<span id="cb18-6"><a aria-label="6"></a>        <span class="at">marital_status =</span> <span class="fu">as_factor</span>(marital_status),</span>
+<span id="cb18-7"><a aria-label="7"></a>        <span class="at">urban_rural =</span> <span class="fu">as_factor</span>(urban_rural),</span>
+<span id="cb18-8"><a aria-label="8"></a>        <span class="at">income_level =</span> <span class="fu">as_factor</span>(income_level),</span>
+<span id="cb18-9"><a aria-label="9"></a>        <span class="at">education =</span> <span class="fu">as_factor</span>(education),</span>
+<span id="cb18-10"><a aria-label="10"></a>        <span class="at">trust_people =</span> <span class="fu">as_factor</span>(trust_people)</span>
+<span id="cb18-11"><a aria-label="11"></a>    )</span>
+<span id="cb18-12"><a aria-label="12"></a></span>
+<span id="cb18-13"><a aria-label="13"></a><span class="co"># check conversion result</span></span>
+<span id="cb18-14"><a aria-label="14"></a><span class="fu">str</span>(wvs_cleaned)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 <p>Rstudio may auto-suggest <code>as.factor()</code> from base R. You can use this as well, but <code>as_factor()</code> is preferred since we are using tidyverse approach.</p>
 </section>
 <section id="prep-before-analysis-convert-to-factors-output" class="slide level2 output-location-slide"><h2>Prep before analysis: convert to factors</h2><div class="cell output-location-slide">
 <div class="cell-output cell-output-stdout">
-<pre><code>tibble [5,102 × 17] (S3: tbl_df/tbl/data.frame)
+<pre><code>tibble [5,102 x 17] (S3: tbl_df/tbl/data.frame)
  $ respondent_id         : num [1:5102] 7.92e+08 3.44e+08 3.44e+08 3.44e+08 3.44e+08 ...
  $ country               : Factor w/ 4 levels "Turkey","Hong Kong SAR",..: 1 2 2 2 2 2 2 2 2 2 ...
  $ sex                   : Factor w/ 2 levels "Male","Female": 1 1 1 1 1 1 1 2 1 1 ...
@@ -579,22 +563,22 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <p>If we have a lot of columns to convert, that might be troublesome to type! This is where <code>across()</code> can come in handy. across(column selection, function) is to apply the same function or a set of functions to multiple columns in a single mutate () or summarize () function.</p>
 <p>Let’s first define a character vector that contains the names of columns we plan to convert.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a></a>columns_to_convert <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"country"</span>, <span class="st">"sex"</span>, <span class="st">"marital_status"</span>, <span class="st">"urban_rural"</span>, <span class="st">"income_level"</span>, <span class="st">"education"</span>, <span class="st">"trust_people"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>columns_to_convert <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"country"</span>, <span class="st">"sex"</span>, <span class="st">"marital_status"</span>, <span class="st">"urban_rural"</span>, <span class="st">"income_level"</span>, <span class="st">"education"</span>, <span class="st">"trust_people"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>We will use this vector with <code>mutate()</code> and <code>across()</code>. We tell tidyverse to convert all of the columns with the help of <code>all_of()</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a></a>wvs_cleaned <span class="ot">&lt;-</span> wvs_cleaned <span class="sc">|&gt;</span> </span>
-<span id="cb21-2"><a></a>    <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">all_of</span>(columns_to_convert), as_factor))</span>
-<span id="cb21-3"><a></a></span>
-<span id="cb21-4"><a></a><span class="co"># check conversion result</span></span>
-<span id="cb21-5"><a></a><span class="fu">str</span>(wvs_cleaned)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>wvs_cleaned <span class="ot">&lt;-</span> wvs_cleaned <span class="sc">|&gt;</span> </span>
+<span id="cb21-2"><a aria-label="2"></a>    <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">all_of</span>(columns_to_convert), as_factor))</span>
+<span id="cb21-3"><a aria-label="3"></a></span>
+<span id="cb21-4"><a aria-label="4"></a><span class="co"># check conversion result</span></span>
+<span id="cb21-5"><a aria-label="5"></a><span class="fu">str</span>(wvs_cleaned)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 <p><code>across()</code> is used for applying the same function to multiple columns in a single <code>mutate()</code> or <code>summarise()</code> operation.</p>
 </section>
 <section id="prep-before-analysis-convert-to-factors-shortcut-ver.-output" class="slide level2 output-location-slide"><h2>Prep before analysis: convert to factors (shortcut ver.)</h2><div class="cell output-location-slide">
 <div class="cell-output cell-output-stdout">
-<pre><code>tibble [5,102 × 17] (S3: tbl_df/tbl/data.frame)
+<pre><code>tibble [5,102 x 17] (S3: tbl_df/tbl/data.frame)
  $ respondent_id         : num [1:5102] 7.92e+08 3.44e+08 3.44e+08 3.44e+08 3.44e+08 ...
  $ country               : Factor w/ 4 levels "Turkey","Hong Kong SAR",..: 1 2 2 2 2 2 2 2 2 2 ...
  $ sex                   : Factor w/ 2 levels "Male","Female": 1 1 1 1 1 1 1 2 1 1 ...
@@ -618,22 +602,22 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <p>Generate summary statistics such as count (n), mean, median, and standard deviation of <code>life_satisfaction</code> grouped by country.</p>
 <p>We can achieve this with <code>group_by()</code> and <code>summarise()</code>. It will contain one column for each grouping variable and one column for each of the summary statistics that you have specified.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a></a>wvs_data <span class="sc">|&gt;</span></span>
-<span id="cb23-2"><a></a>    <span class="fu">group_by</span>(country) <span class="sc">|&gt;</span></span>
-<span id="cb23-3"><a></a>    <span class="fu">summarise</span>(</span>
-<span id="cb23-4"><a></a>        <span class="at">n =</span> <span class="fu">n</span>(),</span>
-<span id="cb23-5"><a></a>        <span class="at">mean_satisfaction =</span> <span class="fu">mean</span>(life_satisfaction),</span>
-<span id="cb23-6"><a></a>        <span class="at">median_satisfaction =</span> <span class="fu">median</span>(life_satisfaction),</span>
-<span id="cb23-7"><a></a>        <span class="at">sd_satisfaction =</span> <span class="fu">sd</span>(life_satisfaction)</span>
-<span id="cb23-8"><a></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb23-9"><a></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(mean_satisfaction))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>wvs_data <span class="sc">|&gt;</span></span>
+<span id="cb23-2"><a aria-label="2"></a>    <span class="fu">group_by</span>(country) <span class="sc">|&gt;</span></span>
+<span id="cb23-3"><a aria-label="3"></a>    <span class="fu">summarise</span>(</span>
+<span id="cb23-4"><a aria-label="4"></a>        <span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb23-5"><a aria-label="5"></a>        <span class="at">mean_satisfaction =</span> <span class="fu">mean</span>(life_satisfaction),</span>
+<span id="cb23-6"><a aria-label="6"></a>        <span class="at">median_satisfaction =</span> <span class="fu">median</span>(life_satisfaction),</span>
+<span id="cb23-7"><a aria-label="7"></a>        <span class="at">sd_satisfaction =</span> <span class="fu">sd</span>(life_satisfaction)</span>
+<span id="cb23-8"><a aria-label="8"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb23-9"><a aria-label="9"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(mean_satisfaction))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 <p><em>What if we want to save this into a CSV? What if we also want to group by country AND age_group?</em></p>
 </section>
 <section id="analysis-1---summary-stats-of-life_satisfaction-for-each-country-output" class="slide level2 output-location-slide"><h2>Analysis 1 - summary stats of life_satisfaction for each country</h2><div class="cell output-location-slide">
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 5
+<pre><code># A tibble: 4 x 5
   country           n mean_satisfaction median_satisfaction sd_satisfaction
   &lt;chr&gt;         &lt;int&gt;             &lt;dbl&gt;               &lt;dbl&gt;           &lt;dbl&gt;
 1 Indonesia      1301              7.63                   8            2.39
@@ -645,34 +629,34 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <h2>Analysis 2 - How many has below and average life_satisfaction?</h2>
 <p>Create a new column called <code>satisfaction_group</code> that indicate whether each respondent has higher or lower than average <code>life_satisfaction</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a></a>mean_satisfaction <span class="ot">&lt;-</span> <span class="fu">mean</span>(wvs_data<span class="sc">$</span>life_satisfaction, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb25-2"><a></a></span>
-<span id="cb25-3"><a></a>wvs_data <span class="sc">|&gt;</span></span>
-<span id="cb25-4"><a></a>    <span class="fu">mutate</span>(<span class="at">satisfaction_group =</span> <span class="fu">if_else</span>(</span>
-<span id="cb25-5"><a></a>        life_satisfaction <span class="sc">&gt;</span> mean_satisfaction, <span class="co"># the condition to evaluate</span></span>
-<span id="cb25-6"><a></a>        <span class="st">"higher"</span>, <span class="co"># if condition is fulfilled, do this</span></span>
-<span id="cb25-7"><a></a>        <span class="st">"lower"</span> <span class="co"># otherwise, do this</span></span>
-<span id="cb25-8"><a></a>    )) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>mean_satisfaction <span class="ot">&lt;-</span> <span class="fu">mean</span>(wvs_data<span class="sc">$</span>life_satisfaction, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb25-2"><a aria-label="2"></a></span>
+<span id="cb25-3"><a aria-label="3"></a>wvs_data <span class="sc">|&gt;</span></span>
+<span id="cb25-4"><a aria-label="4"></a>    <span class="fu">mutate</span>(<span class="at">satisfaction_group =</span> <span class="fu">if_else</span>(</span>
+<span id="cb25-5"><a aria-label="5"></a>        life_satisfaction <span class="sc">&gt;</span> mean_satisfaction, <span class="co"># the condition to evaluate</span></span>
+<span id="cb25-6"><a aria-label="6"></a>        <span class="st">"higher"</span>, <span class="co"># if condition is fulfilled, do this</span></span>
+<span id="cb25-7"><a aria-label="7"></a>        <span class="st">"lower"</span> <span class="co"># otherwise, do this</span></span>
+<span id="cb25-8"><a aria-label="8"></a>    )) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 </section>
 <section id="analysis-2---how-many-has-below-and-average-life_satisfaction-output" class="slide level2 output-location-slide"><h2>Analysis 2 - How many has below and average life_satisfaction?</h2><div class="cell output-location-slide">
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5,102 × 18
+<pre><code># A tibble: 5,102 x 18
    respondent_id country     sex     age urban_rural income_level marital_status
            &lt;dbl&gt; &lt;chr&gt;       &lt;chr&gt; &lt;dbl&gt; &lt;chr&gt;       &lt;chr&gt;        &lt;chr&gt;         
  1     792070014 Turkey      Male     95 Urban       Medium       Single        
- 2     344070043 Hong Kong … Male     91 Urban       Low          Married       
- 3     344070645 Hong Kong … Male     89 Urban       Low          Widowed       
- 4     344070124 Hong Kong … Male     88 Urban       Medium       Widowed       
- 5     344070040 Hong Kong … Male     88 Urban       Low          Married       
- 6     344070082 Hong Kong … Male     88 Urban       Low          Married       
- 7     344070833 Hong Kong … Male     87 Urban       Low          Married       
- 8     344070437 Hong Kong … Fema…    86 Urban       Medium       Widowed       
- 9     344070274 Hong Kong … Male     86 Urban       Medium       Separated     
-10     344070159 Hong Kong … Male     86 Urban       Low          Married       
-# ℹ 5,092 more rows
-# ℹ 11 more variables: education &lt;chr&gt;, life_satisfaction &lt;dbl&gt;,
+ 2     344070043 Hong Kong ~ Male     91 Urban       Low          Married       
+ 3     344070645 Hong Kong ~ Male     89 Urban       Low          Widowed       
+ 4     344070124 Hong Kong ~ Male     88 Urban       Medium       Widowed       
+ 5     344070040 Hong Kong ~ Male     88 Urban       Low          Married       
+ 6     344070082 Hong Kong ~ Male     88 Urban       Low          Married       
+ 7     344070833 Hong Kong ~ Male     87 Urban       Low          Married       
+ 8     344070437 Hong Kong ~ Fema~    86 Urban       Medium       Widowed       
+ 9     344070274 Hong Kong ~ Male     86 Urban       Medium       Separated     
+10     344070159 Hong Kong ~ Male     86 Urban       Low          Married       
+# i 5,092 more rows
+# i 11 more variables: education &lt;chr&gt;, life_satisfaction &lt;dbl&gt;,
 #   freedom_of_choice &lt;dbl&gt;, financial_satisfaction &lt;dbl&gt;, trust_people &lt;chr&gt;,
 #   importance_of_god &lt;dbl&gt;, emancipative_values &lt;dbl&gt;, secular_values &lt;dbl&gt;,
 #   avg_satisfaction &lt;dbl&gt;, age_group &lt;chr&gt;, satisfaction_group &lt;chr&gt;</code></pre>
@@ -681,17 +665,17 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <h2>Analysis 3 - What’s the average satisfaction scores for each country and age group?</h2>
 <p>Show the average satisfaction scores by country and age group in wide data format</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a></a>wvs_data <span class="sc">|&gt;</span></span>
-<span id="cb27-2"><a></a>    <span class="fu">group_by</span>(country, age_group) <span class="sc">|&gt;</span></span>
-<span id="cb27-3"><a></a>    <span class="fu">summarise</span>(</span>
-<span id="cb27-4"><a></a>        <span class="at">avg_satisfaction =</span> <span class="fu">mean</span>(life_satisfaction, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb27-5"><a></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb27-6"><a></a>    <span class="fu">pivot_wider</span>(</span>
-<span id="cb27-7"><a></a>        <span class="at">names_from =</span> age_group,</span>
-<span id="cb27-8"><a></a>        <span class="at">values_from =</span> avg_satisfaction</span>
-<span id="cb27-9"><a></a>    ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>wvs_data <span class="sc">|&gt;</span></span>
+<span id="cb27-2"><a aria-label="2"></a>    <span class="fu">group_by</span>(country, age_group) <span class="sc">|&gt;</span></span>
+<span id="cb27-3"><a aria-label="3"></a>    <span class="fu">summarise</span>(</span>
+<span id="cb27-4"><a aria-label="4"></a>        <span class="at">avg_satisfaction =</span> <span class="fu">mean</span>(life_satisfaction, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb27-5"><a aria-label="5"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb27-6"><a aria-label="6"></a>    <span class="fu">pivot_wider</span>(</span>
+<span id="cb27-7"><a aria-label="7"></a>        <span class="at">names_from =</span> age_group,</span>
+<span id="cb27-8"><a aria-label="8"></a>        <span class="at">values_from =</span> avg_satisfaction</span>
+<span id="cb27-9"><a aria-label="9"></a>    ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 5
+<pre><code># A tibble: 4 x 5
 # Groups:   country [4]
   country       `18-28` `29-44` `45-60` `61+`
   &lt;chr&gt;           &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt;
@@ -877,34 +861,34 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <h2>Bonus: Deleting columns from dataframe</h2>
 <p>Let’s say I have this column called <code>wrong_column</code> that I want to remove:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a></a>wvs_data <span class="ot">&lt;-</span> wvs_data <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">wrong_column =</span> <span class="st">"random values"</span>)</span>
-<span id="cb29-2"><a></a>wvs_data <span class="sc">|&gt;</span> <span class="fu">select</span>(country, wrong_column) <span class="sc">|&gt;</span> <span class="fu">print</span>(<span class="at">n =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>wvs_data <span class="ot">&lt;-</span> wvs_data <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">wrong_column =</span> <span class="st">"random values"</span>)</span>
+<span id="cb29-2"><a aria-label="2"></a>wvs_data <span class="sc">|&gt;</span> <span class="fu">select</span>(country, wrong_column) <span class="sc">|&gt;</span> <span class="fu">print</span>(<span class="at">n =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5,102 × 2
+<pre><code># A tibble: 5,102 x 2
   country       wrong_column 
   &lt;chr&gt;         &lt;chr&gt;        
 1 Turkey        random values
 2 Hong Kong SAR random values
 3 Hong Kong SAR random values
-# ℹ 5,099 more rows</code></pre>
+# i 5,099 more rows</code></pre>
 </div>
 </div>
 </section>
 <section id="remove-the-wrong-column-with-subset--" class="slide level2">
 <h2>Remove the wrong column with subset <code>-</code>:</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a></a>wvs_data <span class="ot">&lt;-</span> wvs_data <span class="sc">|&gt;</span> </span>
-<span id="cb31-2"><a></a>    <span class="fu">select</span>(<span class="sc">-</span>wrong_column)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a>wvs_data <span class="ot">&lt;-</span> wvs_data <span class="sc">|&gt;</span> </span>
+<span id="cb31-2"><a aria-label="2"></a>    <span class="fu">select</span>(<span class="sc">-</span>wrong_column)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5,102 × 1
+<pre><code># A tibble: 5,102 x 1
   country      
   &lt;chr&gt;        
 1 Turkey       
 2 Hong Kong SAR
 3 Hong Kong SAR
-# ℹ 5,099 more rows</code></pre>
+# i 5,099 more rows</code></pre>
 </div>
 </div>
 </section></section>
@@ -947,8 +931,8 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <div class="cell">
 <details class="code-fold">
 <summary>Show answer</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb33-2"><a></a>wvs_cleaned <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-output/wvs_cleaned_v1.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb33-2"><a aria-label="2"></a>wvs_cleaned <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-output/wvs_cleaned_v1.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -958,21 +942,21 @@ $ secular_values         &lt;dbl&gt; 0.5250000, 0.6941667, 0.4838889, 0.6794444,
 <div class="cell">
 <details class="code-fold">
 <summary>Show answer</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb34-2"><a></a>wvs_cleaned <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-output/wvs_cleaned_v1.csv"</span>)</span>
-<span id="cb34-3"><a></a></span>
-<span id="cb34-4"><a></a>wvs_cleaned <span class="sc">|&gt;</span></span>
-<span id="cb34-5"><a></a>    <span class="fu">filter</span>(country <span class="sc">==</span> <span class="st">"Indonesia"</span> <span class="sc">&amp;</span> urban_rural <span class="sc">==</span> <span class="st">"Urban"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb34-6"><a></a>    <span class="fu">select</span>(respondent_id, country, urban_rural, age) <span class="sc">|&gt;</span></span>
-<span id="cb34-7"><a></a>    <span class="fu">glimpse</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb34-2"><a aria-label="2"></a>wvs_cleaned <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-output/wvs_cleaned_v1.csv"</span>)</span>
+<span id="cb34-3"><a aria-label="3"></a></span>
+<span id="cb34-4"><a aria-label="4"></a>wvs_cleaned <span class="sc">|&gt;</span></span>
+<span id="cb34-5"><a aria-label="5"></a>    <span class="fu">filter</span>(country <span class="sc">==</span> <span class="st">"Indonesia"</span> <span class="sc">&amp;</span> urban_rural <span class="sc">==</span> <span class="st">"Urban"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb34-6"><a aria-label="6"></a>    <span class="fu">select</span>(respondent_id, country, urban_rural, age) <span class="sc">|&gt;</span></span>
+<span id="cb34-7"><a aria-label="7"></a>    <span class="fu">glimpse</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Rows: 326
 Columns: 4
-$ respondent_id &lt;dbl&gt; 360070522, 360070490, 360072309, 360070795, 360071345, 3…
-$ country       &lt;chr&gt; "Indonesia", "Indonesia", "Indonesia", "Indonesia", "Ind…
-$ urban_rural   &lt;chr&gt; "Urban", "Urban", "Urban", "Urban", "Urban", "Urban", "U…
-$ age           &lt;dbl&gt; 76, 74, 71, 70, 68, 68, 67, 66, 66, 65, 65, 65, 65, 64, …</code></pre>
+$ respondent_id &lt;dbl&gt; 360070522, 360070490, 360072309, 360070795, 360071345, 3~
+$ country       &lt;chr&gt; "Indonesia", "Indonesia", "Indonesia", "Indonesia", "Ind~
+$ urban_rural   &lt;chr&gt; "Urban", "Urban", "Urban", "Urban", "Urban", "Urban", "U~
+$ age           &lt;dbl&gt; 76, 74, 71, 70, 68, 68, 67, 66, 66, 65, 65, 65, 65, 64, ~</code></pre>
 </div>
 </div>
 </section>
@@ -982,20 +966,20 @@ $ age           &lt;dbl&gt; 76, 74, 71, 70, 68, 68, 67, 66, 66, 65, 65, 65, 65, 
 <div class="cell">
 <details class="code-fold">
 <summary>Show answer</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a></a>wvs_data <span class="sc">|&gt;</span> </span>
-<span id="cb36-2"><a></a>    <span class="fu">group_by</span>(country, sex) <span class="sc">|&gt;</span> </span>
-<span id="cb36-3"><a></a>    <span class="fu">summarise</span>(<span class="at">observation =</span> <span class="fu">n</span>(), </span>
-<span id="cb36-4"><a></a>              <span class="at">mean_age =</span> <span class="fu">mean</span>(age, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb36-5"><a></a>              <span class="at">median_age =</span> <span class="fu">median</span>(age, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), </span>
-<span id="cb36-6"><a></a>              <span class="at">oldest =</span> <span class="fu">max</span>(age, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb36-7"><a></a>              <span class="at">youngest =</span> <span class="fu">min</span>(age, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb36-8"><a></a>              <span class="at">std_dev =</span> <span class="fu">sd</span>(age, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>wvs_data <span class="sc">|&gt;</span> </span>
+<span id="cb36-2"><a aria-label="2"></a>    <span class="fu">group_by</span>(country, sex) <span class="sc">|&gt;</span> </span>
+<span id="cb36-3"><a aria-label="3"></a>    <span class="fu">summarise</span>(<span class="at">observation =</span> <span class="fu">n</span>(), </span>
+<span id="cb36-4"><a aria-label="4"></a>              <span class="at">mean_age =</span> <span class="fu">mean</span>(age, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb36-5"><a aria-label="5"></a>              <span class="at">median_age =</span> <span class="fu">median</span>(age, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), </span>
+<span id="cb36-6"><a aria-label="6"></a>              <span class="at">oldest =</span> <span class="fu">max</span>(age, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb36-7"><a aria-label="7"></a>              <span class="at">youngest =</span> <span class="fu">min</span>(age, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb36-8"><a aria-label="8"></a>              <span class="at">std_dev =</span> <span class="fu">sd</span>(age, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 
 </section><section id="to-try-at-home-exercise-2-output" class="slide level2 output-location-slide"><h2>To try at home: Exercise 2</h2><div class="cell output-location-slide">
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 8 × 8
+<pre><code># A tibble: 8 x 8
 # Groups:   country [4]
   country       sex    observation mean_age median_age oldest youngest std_dev
   &lt;chr&gt;         &lt;chr&gt;        &lt;int&gt;    &lt;dbl&gt;      &lt;dbl&gt;  &lt;dbl&gt;    &lt;dbl&gt;   &lt;dbl&gt;
@@ -1045,7 +1029,7 @@ $ age           &lt;dbl&gt; 76, 74, 71, 70, 68, 68, 67, 66, 66, 65, 65, 65, 65, 
 <section id="left_join-to-keep-all-rows-from-the-left-table-i.e.-customers" class="slide level2">
 <h2>left_join() to keep all rows from the left table i.e.&nbsp;customers</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a></a>customers <span class="sc">|&gt;</span> <span class="fu">left_join</span>(orders, <span class="at">by =</span> <span class="st">"id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a>customers <span class="sc">|&gt;</span> <span class="fu">left_join</span>(orders, <span class="at">by =</span> <span class="st">"id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  id  name amount
 1  1 Alice    100
@@ -1057,7 +1041,7 @@ $ age           &lt;dbl&gt; 76, 74, 71, 70, 68, 68, 67, 66, 66, 65, 65, 65, 65, 
 <section id="right_join-to-keep-all-rows-from-the-right-table-i.e.-orders" class="slide level2">
 <h2>right_join() to keep all rows from the right table i.e.&nbsp;orders</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a></a>customers <span class="sc">|&gt;</span> <span class="fu">right_join</span>(orders, <span class="at">by =</span> <span class="st">"id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a>customers <span class="sc">|&gt;</span> <span class="fu">right_join</span>(orders, <span class="at">by =</span> <span class="st">"id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  id  name amount
 1  1 Alice    100
@@ -1069,7 +1053,7 @@ $ age           &lt;dbl&gt; 76, 74, 71, 70, 68, 68, 67, 66, 66, 65, 65, 65, 65, 
 <section id="inner_join-to-keep-only-matching-rows" class="slide level2">
 <h2>inner_join() to keep only matching rows</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a></a>customers <span class="sc">|&gt;</span> <span class="fu">inner_join</span>(orders, <span class="at">by =</span> <span class="st">"id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a>customers <span class="sc">|&gt;</span> <span class="fu">inner_join</span>(orders, <span class="at">by =</span> <span class="st">"id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  id  name amount
 1  1 Alice    100
@@ -1080,7 +1064,7 @@ $ age           &lt;dbl&gt; 76, 74, 71, 70, 68, 68, 67, 66, 66, 65, 65, 65, 65, 
 <section id="full_join-to-keep-all-rows-from-both-tables" class="slide level2">
 <h2>full_join() to keep all rows from both tables</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a></a>customers <span class="sc">|&gt;</span> <span class="fu">full_join</span>(orders, <span class="at">by =</span> <span class="st">"id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a>customers <span class="sc">|&gt;</span> <span class="fu">full_join</span>(orders, <span class="at">by =</span> <span class="st">"id"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  id  name amount
 1  1 Alice    100
@@ -1094,14 +1078,14 @@ $ age           &lt;dbl&gt; 76, 74, 71, 70, 68, 68, 67, 66, 66, 65, 65, 65, 65, 
 <h2>bind_rows() to stack rows from two different dataframes</h2>
 <p>Let’s say we have the following dataframes</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a></a><span class="fu">print</span>(df1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-label="1"></a><span class="fu">print</span>(df1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   name age
 1 Alice  25</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a></a><span class="fu">print</span>(df2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-label="1"></a><span class="fu">print</span>(df2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  name age
 1  Bob  30</code></pre>
@@ -1109,7 +1093,7 @@ $ age           &lt;dbl&gt; 76, 74, 71, 70, 68, 68, 67, 66, 66, 65, 65, 65, 65, 
 </div>
 <p>Stack them together:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a></a>df1 <span class="sc">|&gt;</span> <span class="fu">bind_rows</span>(df2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a aria-label="1"></a>df1 <span class="sc">|&gt;</span> <span class="fu">bind_rows</span>(df2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   name age
 1 Alice  25
@@ -1131,8 +1115,8 @@ $ age           &lt;dbl&gt; 76, 74, 71, 70, 68, 68, 67, 66, 66, 65, 65, 65, 65, 
 <section id="combine-first-and-last-name-columns-into-one" class="slide level2">
 <h2>Combine first and last name columns into one</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a></a>df <span class="ot">&lt;-</span> df <span class="sc">|&gt;</span> <span class="fu">unite</span>(<span class="st">"full_name"</span>, <span class="st">"first"</span>, <span class="st">"last"</span>, <span class="at">sep =</span> <span class="st">"_"</span>)</span>
-<span id="cb55-2"><a></a><span class="fu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a aria-label="1"></a>df <span class="ot">&lt;-</span> df <span class="sc">|&gt;</span> <span class="fu">unite</span>(<span class="st">"full_name"</span>, <span class="st">"first"</span>, <span class="st">"last"</span>, <span class="at">sep =</span> <span class="st">"_"</span>)</span>
+<span id="cb55-2"><a aria-label="2"></a><span class="fu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   full_name         full_address
 1   John_Doe 123 Main St, NYC, NY
@@ -1143,10 +1127,10 @@ $ age           &lt;dbl&gt; 76, 74, 71, 70, 68, 68, 67, 66, 66, 65, 65, 65, 65, 
 <section id="split-the-full-name-column-into-multiple-by-delimiter" class="slide level2">
 <h2>Split the full name column into multiple (by delimiter)</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a></a>df <span class="ot">&lt;-</span> df <span class="sc">|&gt;</span> <span class="fu">separate_wider_delim</span>(<span class="st">"full_name"</span>, <span class="at">delim =</span> <span class="st">"_"</span>, <span class="at">names =</span> <span class="fu">c</span>(<span class="st">"first"</span>, <span class="st">"last"</span>))</span>
-<span id="cb57-2"><a></a><span class="fu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a aria-label="1"></a>df <span class="ot">&lt;-</span> df <span class="sc">|&gt;</span> <span class="fu">separate_wider_delim</span>(<span class="st">"full_name"</span>, <span class="at">delim =</span> <span class="st">"_"</span>, <span class="at">names =</span> <span class="fu">c</span>(<span class="st">"first"</span>, <span class="st">"last"</span>))</span>
+<span id="cb57-2"><a aria-label="2"></a><span class="fu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 2 × 3
+<pre><code># A tibble: 2 x 3
   first last  full_address        
   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;               
 1 John  Doe   123 Main St, NYC, NY
@@ -1157,9 +1141,9 @@ $ age           &lt;dbl&gt; 76, 74, 71, 70, 68, 68, 67, 66, 66, 65, 65, 65, 65, 
 <section id="split-one-column-into-multiple-rows-long-format" class="slide level2">
 <h2>Split one column into multiple rows (long format)</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a></a>df <span class="sc">|&gt;</span> <span class="fu">separate_longer_delim</span>(full_address, <span class="at">delim =</span> <span class="st">", "</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a aria-label="1"></a>df <span class="sc">|&gt;</span> <span class="fu">separate_longer_delim</span>(full_address, <span class="at">delim =</span> <span class="st">", "</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 3
+<pre><code># A tibble: 6 x 3
   first last  full_address
   &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;       
 1 John  Doe   123 Main St 
@@ -1390,80 +1374,42 @@ $ age           &lt;dbl&gt; 76, 74, 71, 70, 68, 68, 67, 66, 66, 65, 65, 65, 65, 
       });
     </script>
     
-
     <script>
-
       // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-
       // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-
       // slide changes (different for each slide format).
-
       (function () {
-
         // dispatch for htmlwidgets
-
         function fireSlideEnter() {
-
           const event = window.document.createEvent("Event");
-
           event.initEvent("slideenter", true, true);
-
           window.document.dispatchEvent(event);
-
         }
-
-    
 
         function fireSlideChanged(previousSlide, currentSlide) {
-
           fireSlideEnter();
 
-    
-
           // dispatch for shiny
-
           if (window.jQuery) {
-
             if (previousSlide) {
-
               window.jQuery(previousSlide).trigger("hidden");
-
             }
-
             if (currentSlide) {
-
               window.jQuery(currentSlide).trigger("shown");
-
             }
-
           }
-
         }
-
-    
 
         // hookup for slidy
-
         if (window.w3c_slidy) {
-
           window.w3c_slidy.add_observer(function (slide_num) {
-
             // slide_num starts at position 1
-
             fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-
           });
-
         }
 
-    
-
       })();
-
     </script>
-
-    
 
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
