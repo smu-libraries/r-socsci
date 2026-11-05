@@ -59,27 +59,12 @@ glimpse(wvs_data)
 
 ## The tools we're going to use: dplyr and tidyr from tidyverse
 
-- Packages from `tidyverse`. ([click here to go to the tidyverse homepage](https://www.tidyverse.org/))
-
-- Posit have created cheatsheets here! (you can have this open in another tab for reference for this session!)
-
-  - [dplyr cheatsheet](https://rstudio.github.io/cheatsheets/html/data-transformation.html) \| [pdf version](https://rstudio.github.io/cheatsheets/data-transformation.pdf) (I personally prefer this PDF version since it's more visual)
-
-  - [tidyr cheatsheet](https://rstudio.github.io/cheatsheets/html/tidyr.html) \| [pdf version](https://rstudio.github.io/cheatsheets/tidyr.pdf)
-
-- Most of the time, these are the ones that you will use quite often:
-
-  - `drop_na()` - remove rows with null values
-
-  - `select()` - to select column(s) from a dataframe
-
-  - `filter()` - to filter rows based on criteria
-
-  - `mutate()` - to compute new columns or edit existing ones
-
-  - `if_else()` and `case_when()` - to be used with mutate when we want to compute/edit columns based on multiple criteria
-
-  - `group_by()` and `summarize()` - group data and summarize each group
+- `drop_na()` - remove rows with missing values
+- `select()` - pick columns
+- `filter()` - pick rows based on criteria
+- `mutate()` - create or edit columns
+- `if_else()` / `case_when()` - used inside `mutate()` to set values based on conditions
+- `group_by()` + `summarize()` - group data and summarize each group
 
 ## More advanced ones which is not covered in the workshop (see appendix for examples)
 
@@ -113,46 +98,49 @@ subset_data <- data |>
   select(name, age, salary)
 ```
 
-## Scenario: Data wrangling activities with WVS data {.smaller}
+## Scenario: Data wrangling activities with WVS data
 
-**Scenario**: We are research assistants analyzing patterns in values, wellbeing, and demographics across four Asian countries: Hong Kong SAR, Indonesia, Malaysia, and Turkey.
-
-Our team has been assigned to prepare and explore this dataset to understand how key factors (education, income level, urban/rural context, and emancipative/secular values) relate to life satisfaction and personal freedom across different generations.
-
-To ensure analysis quality, we were instructed to discard incomplete data and prepare the dataset for statistical analyses in later sessions.
-
-We can break down the steps as such:
+We're research assistants preparing WVS data from 4 countries (Hong Kong SAR, Indonesia, Malaysia, Turkey) for analysis.
 
 ::: incremental
 1.  Remove all rows with missing values (NA)
-
 2.  Check for duplicates
-
-3.  Select only the relevant columns.
-
-    - Though in our example, the columns in the sample dataset is 'relevant', i.e. will be used. To recap, the columns are `respondent_id`, demographic columns (`age`, `country`, `sex`, `urban_rural`, `income_level`, `marital_status`, `education`), and the attitudinal columns (`life_satisfaction`, `freedom_of_choice`, `financial_satisfaction`, `trust_people`, `importance_of_god`, `emancipative_values`, `secular_values`)
-
-4.  Filter for respondents aged 18 or older. Optionally, we can then arrange the dataset by age (oldest to youngest)
-
-5.  Create a new column `avg_satisfaction` that averages `life_satisfaction` and `financial_satisfaction` as a combined well-being indicator
-
+3.  Select only the relevant columns
+4.  Filter for respondents aged 18 or older, and sort by age
+5.  Create `avg_satisfaction`: the average of `life_satisfaction` and `financial_satisfaction`
 6.  Create age groups for each generation: "18-28", "29-44", "45-60", "61+"
 :::
-
-Once we did all of the wrangling above, we can save this "wrangled" version into another CSV as a "checkpoint".
 
 # Let's wrangle our data!
 
 ## Step #1
 
-> **A strategy I'd like to recommend:** briefly read over the `dplyr` + `tidyr` documentation, either the PDF or HTML version, and have them open on a separate tab so that you can refer to it quickly.
+> **A strategy I'd like to recommend:** briefly read over the [dplyr cheatsheet](https://rstudio.github.io/cheatsheets/data-transformation.pdf) and [tidyr cheatsheet](https://rstudio.github.io/cheatsheets/tidyr.pdf), and have them open on a separate tab so that you can refer to them quickly.
 
-Remove all rows with empty values (NA) with `drop_na()`
+Remove rows with empty values (NA) with `drop_na()`. But first, how many rows would we lose?
+
+```{r}
+#| echo: true
+#| results: hold
+nrow(wvs_data) # before
+wvs_data |> drop_na() |> nrow() # drop rows missing ANY column
+wvs_data |> drop_na(life_satisfaction) |> nrow() # drop rows missing life_satisfaction only
+```
+
+*Why might dropping every incomplete row be a bad idea?*
+
+::: notes
+Pause here and wait for answers (count to 7 before giving hints). Point: survey rows missing one unrelated answer still carry useful data.
+:::
+
+------------------------------------------------------------------------
+
+For this workshop, we'll keep things simple and drop all incomplete rows:
 
 ```{r}
 #| echo: true
 #| output: false
-wvs_data <- wvs_data |> 
+wvs_data <- wvs_data |>
   drop_na()
 ```
 
@@ -232,6 +220,21 @@ Preview of the filtered data:
 wvs_data |> glimpse()
 ```
 
+## Renaming columns with `rename()`
+
+Real survey exports often have long or messy column names. `rename()` uses the pattern `new_name = old_name`:
+
+```{r}
+#| echo: true
+
+wvs_data |>
+    rename(satisfaction = life_satisfaction) |>
+    select(respondent_id, satisfaction) |>
+    print(n = 3)
+```
+
+(We're not saving this result, so the column is still called `life_satisfaction`.)
+
 ## Step #4:
 
 Filter for respondents aged 18 or older. Optionally, we can then arrange the dataset by age (oldest to youngest)
@@ -249,6 +252,21 @@ Checking the structure:
 ```{r}
 head(wvs_data)
 ```
+
+## Filtering for several values with `%in%`
+
+To keep rows that match any value in a list, use `%in%` inside `filter()`. It's much easier to read than chaining `|`:
+
+```{r}
+#| echo: true
+
+# same as: filter(country == "Indonesia" | country == "Malaysia")
+wvs_data |>
+    filter(country %in% c("Indonesia", "Malaysia")) |>
+    distinct(country)
+```
+
+(We're not saving this result, so `wvs_data` still has all four countries.)
 
 ## Step #5
 
@@ -326,8 +344,6 @@ Once we are done with the wrangling part, we can proceed with simple descriptive
 
 Let's use the `wvs_cleaned` dataframe for this task.
 
-Identify which columns can be converted to categorial data (factor). Convert the appropriate categorical variables (country, sex, marital_status, urban_rural, income_level, education, trust_people) to **Factor**.
-
 We can do this with `mutate()` and `as_factor()` from forcats, another sub-package within tidyverse.
 
 ```{r}
@@ -391,7 +407,7 @@ We can achieve this with `group_by()` and `summarise()`. It will contain one col
 #| echo: true
 #| output-location: slide
 
-wvs_data |>
+wvs_cleaned |>
     group_by(country) |>
     summarise(
         n = n(),
@@ -405,6 +421,23 @@ wvs_data |>
 
 *What if we want to save this into a CSV? What if we also want to group by country AND age_group?*
 
+::: notes
+Pause here and wait for answers (count to 7 before giving hints).
+:::
+
+## Shortcut: counting rows with `count()`
+
+Counting rows per group is so common that tidyverse has a shortcut for it:
+
+```{r}
+#| echo: true
+
+# same as: group_by(country) |> summarise(n = n())
+wvs_cleaned |> count(country)
+```
+
+You can count by more than one column too, e.g. `count(country, age_group)`.
+
 ## Analysis 2 - How many has below and average life_satisfaction?
 
 Create a new column called `satisfaction_group` that indicate whether each respondent has higher or lower than average `life_satisfaction`
@@ -413,9 +446,9 @@ Create a new column called `satisfaction_group` that indicate whether each respo
 #| echo: true
 #| output-location: slide
 
-mean_satisfaction <- mean(wvs_data$life_satisfaction, na.rm = TRUE)
+mean_satisfaction <- mean(wvs_cleaned$life_satisfaction, na.rm = TRUE)
 
-wvs_data |>
+wvs_cleaned |>
     mutate(satisfaction_group = if_else(
         life_satisfaction > mean_satisfaction, # the condition to evaluate
         "higher", # if condition is fulfilled, do this
@@ -429,7 +462,7 @@ Show the average satisfaction scores by country and age group in wide data forma
 
 ```{r}
 #| echo: true
-wvs_data |>
+wvs_cleaned |>
     group_by(country, age_group) |>
     summarise(
         avg_satisfaction = mean(life_satisfaction, na.rm = TRUE),
@@ -477,10 +510,11 @@ wvs_data |>
 
 library(kableExtra)
 
-# Creating the wide data frame
+# Creating the long data frame (two countries only, so the table fits)
 long_data <- wvs_data |>
+    filter(country %in% c("Indonesia", "Malaysia")) |>
     group_by(country, age_group) |>
-    summarise(count = n()) 
+    summarise(count = n(), .groups = "drop")
 
 long_data |> 
     kbl(caption = "Observations (Long)")  |> 
@@ -528,21 +562,29 @@ wvs_data |> select(country) |> print(n = 3)
 
 # Recap
 
-::: incremental
-- Import and read data into RStudio: Load external data files (like CSV or Excel) into R using functions such as `read_csv()` to make the data available for analysis.
+::::: columns
+::: {.column width="50%"}
+**Clean** (the six steps)
 
-- Data wrangling with dplyr and tidyr (part of the tidyverse package): Use tidyverse functions to tidy and reshape datasets and perform tasks like selecting, filtering, and summarizing data.
-
-- Remove all rows with missing values (NA) and check for duplicates: Delete rows containing missing data using `drop_na()` and identify or remove duplicate rows with functions like `distinct()`.
-
-- Select only the relevant columns: Use `select()` to keep only the columns needed for the analysis, focusing on important variables.
-
-- Filter data based on criterion and arrange data: Apply `filter()` to keep rows meeting specific conditions and use `arrange()` to sort data by one or more columns.
-
-- Convert categorical variables to Factor data: Use `mutate()` and `as_factor`.
-
-- Create new columns: Generate or modify columns using `mutate()`, often by transforming or combining existing columns.
+1.  Missing values: `drop_na()`
+2.  Duplicates: `distinct()`
+3.  Columns: `select()`, `rename()`
+4.  Rows: `filter()`, `arrange()`
+5.  New columns: `mutate()`
+6.  Categories: `case_when()`
 :::
+
+::: {.column width="50%"}
+**Analyse**
+
+- Factors: `as_factor()` + `across()`
+- Summaries by group: `group_by()` + `summarise()`, or `count()`
+- Two-way labels: `if_else()`
+- Long to wide: `pivot_wider()`
+:::
+:::::
+
+Load with `read_csv()`, save checkpoints with `write_csv()`.
 
 # End of Session 2!
 
@@ -612,6 +654,23 @@ wvs_data |>
 # Appendix
 
 Advanced tidyr and dplyr features you may need in the future.
+
+## Wide back to long with `pivot_longer()`
+
+`pivot_wider()` has an opposite: `pivot_longer()`. Let's take the wide table from the Long vs Wide Data examples and turn it back into long data (which `ggplot` prefers):
+
+```{r}
+#| echo: true
+
+wide_data <- long_data |>
+    pivot_wider(names_from = age_group, values_from = count)
+
+wide_data |>
+    pivot_longer(cols = -country, # every column except country
+                 names_to = "age_group",
+                 values_to = "count") |>
+    print(n = 4)
+```
 
 ## Joining DataFrames by column
 

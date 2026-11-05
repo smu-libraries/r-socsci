@@ -126,13 +126,9 @@ Create the following three folders:
 
 # Let's Code!
 
-Create a new R script - `File` \> `New File` \> `R script`.
-
-RStudio allows you to execute commands directly from the script editor by using the Ctrl + Enter shortcut (on Mac, Cmd + Return will work).
-
-You can type commands directly into the console and press Enter to execute those commands, but they will be forgotten when you close the session. It is better to type the commands in the script editor and save the script. This way, there is a complete record and can easily replicate the results.
-
-**Note: RStudio does not autosave your progress, so remember to save from time to time!**
+- New script: `File` \> `New File` \> `R script`
+- Run a line: `Ctrl` + `Enter` (Windows) or `Cmd` + `Enter` (Mac)
+- **Save often!** RStudio does not autosave
 
 ## R Objects and Values
 
@@ -152,15 +148,7 @@ country_name <- "Singapore"
   - You can also use `=`, but generally in R, `<-` is the convention.
   - Keyboard shortcut: `Alt` + `-` in Windows (`Option` + `-` in Mac)
 
-- Object name rules:
-
-  - Can’t start with numbers
-
-  - Case sensitive
-
-  - No spaces
-
-  - Some reserved words (like some function names in R)
+- Object names: no leading numbers, no spaces, case-sensitive
 
 ## Refresher: Data Types
 
@@ -332,21 +320,22 @@ print(rounded_pi)
 
 ## Functions with Arguments in R
 
-- Following the recipe analogy, arguments are the ingredients you provide to a function. function_name(arguments/parameters)
+Arguments are the ingredients you give a function. Some are **required**, others are **optional** (they have default values).
 
-- Some arguments are required, while others are optional (they have default values).
+Think of a bubble tea order as a function:
 
-- Each argument tells the function what to use or how to perform the task.
+``` r
+# not a real R function, just an analogy!
+bubble_tea(tea = "oolong", milk = TRUE, topping = "pearls")
 
-- Example: Think of a bubble tea order as a function. The possible arguments/ingredients here are:
+bubble_tea(tea = "oolong") # milk and pearls are included by default
+```
 
-  - Tea - required ingredient
+**What happens if I leave out `tea`?**
 
-  - Milk - optional, the default is to include
+------------------------------------------------------------------------
 
-  - Toppings - optional, the default choice is "pearls"
-
-In R:
+`round()` works the same way:
 
 ```{r}
 #| echo: true
@@ -544,6 +533,8 @@ More ways to explore a dataframe and retrieve values are in the Appendix.
 
 - Can only contain a predefined set of values, known as `levels`. By default, R sorts levels in alphabetical order (but we can specify a custom order, as we'll see shortly)
 
+- Heads-up: `factor()` sorts levels alphabetically, while `as_factor()` (which we'll use in Session 2) keeps them in the order they first appear.
+
 - Can be ordered (ordinal) or unordered (nominal).
 
 - May look like a normal vector at first glance, so use `str()` to check.
@@ -653,15 +644,14 @@ Converting `country` and `education` into factors was our first taste of **data 
 ## Why do it in R? Can't I do this on excel?
 
 ::: incremental
-- R code creates a permanent record of exactly what you did - Excel clicks and manual edits are hard to track and reproduce (unless you note down what you did).
-- R handles dates, times, text, and mixed data types much more reliably than Excel.
-- Excel can automatically "correct" your data in unwanted ways (like converting your dates from DDMMYY to MMDDYY)
-- Write the cleaning code once, apply it to multiple datasets or when data updates. Whereas Excel requires manual repetition of the same steps each time.
-- Complex joins, reshaping, and conditional operations that would take many Excel steps can be done in a few lines of R code.
-- R scripts can be easily shared, version controlled, and integrated into reproducible workflows
+- **Reproducible record:** your script shows exactly what you did; Excel clicks are hard to track
+- **No silent auto-"corrections":** Excel can quietly change your data (like flipping dates from DDMMYY to MMDDYY)
+- **Rerun on new data:** write the cleaning code once, apply it again when the data updates
 :::
 
 # End of Session 1!
+
+Remember our goal: enough fundamentals that ChatGPT can't bluff you so easily. You can now read R code that creates objects, calls functions, and works with vectors, dataframes and factors.
 
 Next Session: Data wrangling with `dplyr` and `tidyr` packages - we'll learn how to:
 

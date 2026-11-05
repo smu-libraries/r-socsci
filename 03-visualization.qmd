@@ -11,11 +11,20 @@ format: revealjs
     - for categorical variable (frequency or proportion)
 2.  Bivariate (two variables) descriptive stats and visualization
     - both categorical
-    - both continuous (+ correlation plot)
+    - both continuous
     - one categorical, one continuous
 3.  Using Facets
 4.  Best practices
 5.  Recap + Quiz!
+
+## Today's strategy for picking a chart
+
+1.  Have the ggplot documentation/cheatsheet open
+2.  How many variables are involved? One, two, or more?
+3.  Are they categorical or continuous? (With two: both categorical, both continuous, or one of each?)
+4.  Look up that combination in the cheatsheet to find a chart that makes sense
+
+We'll use this all session, and come back to it at the end.
 
 ## Checklist when you start RStudio
 
@@ -60,19 +69,11 @@ glimpse(wvs_cleaned)
 
 ## Recap: Descriptive Statistics
 
-- Univariate (i.e. single variable) Descriptive Stats
+Describing a single variable:
 
-  - Central tendency: `mean()`, `median()` (R has no built-in mode function)
-  - Variability: `min()`, `max()`, `range()`, `IQR()`, `sd()` (standard deviation), `var()` (variance)
-  - Distribution shape: `skewness()` and `kurtosis()` from the `moments` package. Easiest to see with a histogram
-  - `summary()` gives a quick overview of all columns at once
-
-- Bivariate (i.e. two variables) Descriptive Stats
-
-  - Contingency table / cross tab (for categorical data)
-  - Covariance - describe how two variables vary together
-  - Correlation - describe relationship strength and direction **in a sample**. (If we want to use this to infer about a population from a sample, it would fall under inferential stats)
-  - Visualizations e.g. Scatterplots, side-by-side boxplots, stacked bar charts, etc.
+- **Centre:** `mean()`, `median()`
+- **Spread:** `sd()`, `IQR()`, `range()`
+- **Shape:** `skewness()`, `kurtosis()` (from the `moments` package)
 
 ## Recap: Long vs Wide Data
 
@@ -199,7 +200,7 @@ wvs_cleaned |>
 
 ## Categorical Data - Bar chart for frequency distribution
 
-- The `age` variable is a numerical / continuous data. We can't apply `mean()`, `median()` and other central tendency measures to categorical data such as `age_group` or `employment_status`. We can, however, visualize them.
+- The `age` variable is a numerical / continuous data. We can't apply `mean()`, `median()` and other central tendency measures to categorical data such as `age_group` or `education`. We can, however, visualize them.
 
 - When dealing with categorical data, first take note on whether you want to visualize the **proportion** or the **frequency distribution**.
 
@@ -227,9 +228,8 @@ Let's create a new dataframe called `wvs_country_proportion` to hold this data.
 ```{r}
 #| echo: true
 
-wvs_country_proportion <- wvs_cleaned |> 
-    group_by(country) |>
-    summarize(n = n()) |> # count the number of participants each country
+wvs_country_proportion <- wvs_cleaned |>
+    count(country) |> # count the number of participants each country
     mutate(proportion = n/sum(n)) # calculate proportion
 
 print(wvs_country_proportion)
@@ -278,6 +278,13 @@ wvs_cleaned |> ggplot(aes(x = financial_satisfaction)) +
 ```
 
 # Bivariate Descriptive Stats + Visualization
+
+## Recap: Bivariate Descriptive Stats
+
+- Contingency table / cross tab (for categorical data)
+- Covariance - describe how two variables vary together
+- Correlation - describe relationship strength and direction **in a sample**. (If we want to use this to infer about a population from a sample, it would fall under inferential stats)
+- Visualizations e.g. Scatterplots, side-by-side boxplots, stacked bar charts, etc.
 
 ## Three Combinations in Bivariate Descriptive Stats
 
