@@ -60,12 +60,12 @@ glimpse(wvs_cleaned)
 
 ## Recap: Descriptive Statistics
 
-::: incremental
 - Univariate (i.e. single variable) Descriptive Stats
 
-  - Measures of central tendency: `mean()`, `median()`, `Mode()`
-  - Measures of Variability: `min()`, `max()`, `range()`, `IQR()`, `sd()` (standard deviation), `var()` (variance)
-  - Distribution shape: `skewness()` and `kurtosis()` from `moments` library. This is easier to see with histogram
+  - Central tendency: `mean()`, `median()` (R has no built-in mode function)
+  - Variability: `min()`, `max()`, `range()`, `IQR()`, `sd()` (standard deviation), `var()` (variance)
+  - Distribution shape: `skewness()` and `kurtosis()` from the `moments` package. Easiest to see with a histogram
+  - `summary()` gives a quick overview of all columns at once
 
 - Bivariate (i.e. two variables) Descriptive Stats
 
@@ -73,169 +73,38 @@ glimpse(wvs_cleaned)
   - Covariance - describe how two variables vary together
   - Correlation - describe relationship strength and direction **in a sample**. (If we want to use this to infer about a population from a sample, it would fall under inferential stats)
   - Visualizations e.g. Scatterplots, side-by-side boxplots, stacked bar charts, etc.
-:::
-
-## Recap: Basic R Functions for Descriptive Stats
-
-Last week, we explored some basic R functions for descriptive statistics.
-
-- `mean()`: arithmetic average
-- `median()`: middle value
-- `sd()`: standard deviation
-- `var()`: variance
-- `range()`: range of values
-- `IQR()`: interquartile range
-- `summary()`: provides a summary of descriptive statistics
-- `Mode()` function from `DescTools` package: the most frequently occuring value [^1]
-
-[^1]: R doesn't have built-in functions for mode, so we need `DescTools` package to get this function
 
 ## Recap: Long vs Wide Data
 
-::::: columns
-::: {.column width="50%"}
-**Long data:**
+Remember from last week: **long** data has one row per observation (best for R and `ggplot`), **wide** data spreads values across columns (easier for humans to read). Pay attention to the columns of the data.
 
-- Each row is a unique observation.
-
-- There is a separate column indicating the variable or type of measurements
-
-- This format is more "understandable" by R, more suitable for visualizations (which we'll explore more next week!)
-:::
-
-::: {.column width="50%"}
-**Wide data:**
-
-- Each row is a value in variables.
-
-- Each column is a value in variables --\> the more values you have, the "wider" is the data
-
-- This format is more intuitive for humans!
-:::
-:::::
-
-## Long vs Wide Data: Examples
-
-::::: columns
-::: {.column width="50%"}
-**Long data:**
-
-```{r}
-#| echo: false
-
-library(kableExtra)
-
-# Creating the wide data frame
-long_data <- wvs_cleaned |>
-    group_by(country, age_group) |>
-    summarise(count = n()) 
-
-long_data |> 
-    kbl(caption = "Observations (Long)")  |> 
-    kable_styling(bootstrap_options = c("striped", "bordered"), font_size = "85%")
-
-```
-:::
-
-::: {.column width="50%"}
-**Wide data:**
-
-```{r}
-#| echo: false
-
-long_data |>
-    pivot_wider(names_from = "age_group", values_from = "count") |> 
-    kbl(caption = "Observations (Wide)") |> 
-    kable_styling(bootstrap_options = c("striped", "bordered"), font_size = "85%")
-```
-:::
-:::::
-
-## Long vs Wide Data: One way to spot
-
-Pay attention to the columns of the data. ![](images/wide-vs-long-data.jpg)
+![](images/wide-vs-long-data.jpg)
 
 # Univariate Descriptive Stats + Visualization
 
-## Measures of Central Tendency
+## Summary stats for `age`
 
-Let's start by examining the `age` variable in our dataset.
-
-```{r}
-#| echo: true
-
-library(DescTools)
-# if you get an error, install the library first with this code:
-# install.packages("DescTools")
-
-# Basic statistics
-mean_age <- mean(wvs_cleaned$age, na.rm = TRUE)
-median_age <- median(wvs_cleaned$age, na.rm = TRUE)
-mode_age <- DescTools::Mode(wvs_cleaned$age, na.rm = TRUE)
-
-# Print results
-cat("Mean age:", mean_age, "\n") # cat stands for concatenate
-cat("Median age:", median_age, "\n")
-cat("Most frequently occuring age:", mode_age, "\n") # this is here just for demo purposes
-
-```
-
-------------------------------------------------------------------------
-
-How we can interpret / report this:
-
-*"The average age of respondents in this sample is 41.05 years (mean), with a median of 39 years. The mean being slightly higher than the median suggests a mild right skew in the age distribution, i.e. there are some older respondents pulling the average upward. The most frequently occurring age is 55 years, indicating a notable cluster of participants in their mid-50s."*
-
-## Measures of Variability or Dispersion
+Let's start by examining the `age` variable. We can get the central tendency and variability in one go with `summarise()` from last week:
 
 ```{r}
 #| echo: true
 
-
-var_age <- var(wvs_cleaned$age, na.rm = TRUE)
-sd_age <- sd(wvs_cleaned$age, na.rm = TRUE)
-range_age <- range(wvs_cleaned$age, na.rm = TRUE)
-iqr_age <- IQR(wvs_cleaned$age, na.rm = TRUE)
-
-cat("Variance of age:", var_age, "\n")
-cat("Standard deviation of age:", sd_age, "\n")
-cat("Range of age:", range_age[1], "to", range_age[2], "\n")
-cat("Interquartile range of age:", iqr_age, "\n")
-cat("between: ", quantile(wvs_cleaned$age, probs = c(0.25, 0.75)))
-
+wvs_cleaned |>
+    summarise(mean = mean(age, na.rm = TRUE),
+              median = median(age, na.rm = TRUE),
+              sd = sd(age, na.rm = TRUE),
+              iqr = IQR(age, na.rm = TRUE),
+              min = min(age, na.rm = TRUE),
+              max = max(age, na.rm = TRUE))
 ```
 
-------------------------------------------------------------------------
+How we can report this:
 
-How we can interpret / report this:
+*"Respondents' ages range from 18 to 95 (M = 41.05, SD = 14.32). The median of 39 is slightly below the mean, hinting at a mild right skew. The middle 50% of respondents are aged roughly 29 to 52 (IQR = 23)."*
 
-*"The age distribution of this sample is fairly wide spread. With a standard deviation of 14.31988, suggesting that most individuals' ages deviate from the mean by approximately 14.32 years. The range of ages spans from 18 to 95 years, which covers a wide range of age groups within the sample. The IQR, which represents the middle 50% of respondents, fall within a 23-year band (roughly ages 29 to 52)"*
-
-## Distribution Shape
-
-The function `skewness()` and `kurtosis()` is available through R package called `moments`. You may need to install it first before calling the library and its functions like in this code below.
-
-```{r}
-#| echo: true
-
-
-library(moments)
-# if you get an error, install the library first with this code:
-# install.packages("moments")
-
-skew_age <- skewness(wvs_cleaned$age, na.rm = TRUE)
-kurtosis_age <- kurtosis(wvs_cleaned$age, na.rm = TRUE)
-
-cat("Skewness of age:", skew_age, "\n")
-cat("Kurtosis of age:", kurtosis_age, "\n")
-
-```
-
-------------------------------------------------------------------------
-
-How we can interpret / report this:
-
-*"The age distribution shows a mild positive skew (skewness = 0.43), indicating a slight lean toward younger ages with some older respondents pulling the mean (41.05 years) above the median (39 years). The skew is modest enough to be considered approximately symmetric. The kurtosis of 2.49 is slightly below the normal distribution benchmark of 3, indicating a platykurtic distribution, i.e. ages are somewhat more evenly spread rather than sharply peaked around the mean."*
+::: aside
+Want each measure explained step by step, plus how to get the mode? See the Appendix.
+:::
 
 ## Visualizing with ggplot - Histogram
 
@@ -257,6 +126,24 @@ wvs_cleaned |>
          y = "Count") +
     theme_minimal()
 ```
+
+## Reading the shape from the histogram
+
+See the longer tail on the right? That's skew. We can put numbers on what we see with `skewness()` and `kurtosis()` from the `moments` package:
+
+```{r}
+#| echo: true
+
+library(moments)
+# if you get an error, install the library first with this code:
+# install.packages("moments")
+
+skewness(wvs_cleaned$age, na.rm = TRUE)
+kurtosis(wvs_cleaned$age, na.rm = TRUE)
+```
+
+- **Skewness ≈ 0.43**: a mild right skew, i.e. a few older respondents pull the mean above the median. Close to 0 means roughly symmetric.
+- **Kurtosis ≈ 2.49**: a bit below 3 (the normal distribution), so ages are spread fairly evenly rather than sharply peaked.
 
 ## Anatomy of ggplot code
 
@@ -735,3 +622,67 @@ wvs_cleaned |>
 **Refresher:**
 
 Notice that we don't have to pass the column names to `cor()` and `corrplot()` function. This is because the maggritr pipe `|>`, acts as a "conveyor belt" that take output from one step and then immediately feed it to the next step.
+
+## Detailed: Measures of Central Tendency
+
+Each measure computed separately for `age`, including the mode.
+
+```{r}
+#| echo: true
+
+library(DescTools)
+# if you get an error, install the library first with this code:
+# install.packages("DescTools")
+
+# Basic statistics
+mean_age <- mean(wvs_cleaned$age, na.rm = TRUE)
+median_age <- median(wvs_cleaned$age, na.rm = TRUE)
+mode_age <- DescTools::Mode(wvs_cleaned$age, na.rm = TRUE)
+
+# Print results
+cat("Mean age:", mean_age, "\n") # cat stands for concatenate
+cat("Median age:", median_age, "\n")
+cat("Most frequently occuring age:", mode_age, "\n") # this is here just for demo purposes
+
+```
+
+::: aside
+R doesn't have a built-in function for mode, so we need the `DescTools` package to get `Mode()`.
+:::
+
+------------------------------------------------------------------------
+
+How we can interpret / report this:
+
+*"The average age of respondents in this sample is 41.05 years (mean), with a median of 39 years. The mean being slightly higher than the median suggests a mild right skew in the age distribution, i.e. there are some older respondents pulling the average upward. The most frequently occurring age is 55 years, indicating a notable cluster of participants in their mid-50s."*
+
+## Detailed: Measures of Variability or Dispersion
+
+```{r}
+#| echo: true
+
+
+var_age <- var(wvs_cleaned$age, na.rm = TRUE)
+sd_age <- sd(wvs_cleaned$age, na.rm = TRUE)
+range_age <- range(wvs_cleaned$age, na.rm = TRUE)
+iqr_age <- IQR(wvs_cleaned$age, na.rm = TRUE)
+
+cat("Variance of age:", var_age, "\n")
+cat("Standard deviation of age:", sd_age, "\n")
+cat("Range of age:", range_age[1], "to", range_age[2], "\n")
+cat("Interquartile range of age:", iqr_age, "\n")
+cat("between: ", quantile(wvs_cleaned$age, probs = c(0.25, 0.75)))
+
+```
+
+------------------------------------------------------------------------
+
+How we can interpret / report this:
+
+*"The age distribution of this sample is fairly wide spread. With a standard deviation of 14.31988, suggesting that most individuals' ages deviate from the mean by approximately 14.32 years. The range of ages spans from 18 to 95 years, which covers a wide range of age groups within the sample. The IQR, which represents the middle 50% of respondents, fall within a 23-year band (roughly ages 29 to 52)"*
+
+## Detailed: Distribution Shape
+
+How we can interpret / report the skewness and kurtosis of `age`:
+
+*"The age distribution shows a mild positive skew (skewness = 0.43), indicating a slight lean toward younger ages with some older respondents pulling the mean (41.05 years) above the median (39 years). The skew is modest enough to be considered approximately symmetric. The kurtosis of 2.49 is slightly below the normal distribution benchmark of 3, indicating a platykurtic distribution, i.e. ages are somewhat more evenly spread rather than sharply peaked around the mean."*

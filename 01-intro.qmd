@@ -13,31 +13,29 @@ format: revealjs
 library(tidyverse)
 ```
 
-## Preamble
+## Preamble - introductions
 
 - About Bella:
 
   - Senior Librarian, Research & Data Services team, SMU Libraries.
 
-  - Bachelor in Info Tech (IT), MSc in Info Studies from NTU.
-
-  - Have been with SMU since the pandemic era (2021).
-
-  - Have been doing this workshop since Aug 2023.
+  - Have been with SMU since the pandemic era (2021), I have been doing this workshop since Aug 2023.
 
 - About Wei:
 
   - Principal Librarian, Instruction and Learning Services, SMU Libraries.
 
   - Have been with SMU over 17 years. This is my 3rd run of R workshops!
+  
+## Preamble - About this workshop
 
-- About this workshop:
+- Live-coding format; code along with us!
 
-  - Live-coding format; code along with me!
+- Goal of workshop: to give you enough fundamentals (at least to the point that ChatGPT can't bluff you so easily) and confidence to explore R on your own.
 
-  - Goal of workshop: to give you enough fundamentals (at least to the point that ChatGPT can't bluff you so easily) and confidence to explore R on your own.
+- Don't be afraid to ask for help! We are all here to learn. 
 
-  - Don't be afraid to ask for help! We are all here to learn.
+- Raise your hands if you need help. One of us will come to you. 
 
 ## The outline for these workshops
 
@@ -94,21 +92,10 @@ Firstly, we need to be comfortable with the RStudio interface. We will use the R
 
 ## Before Coding
 
-- Setting up working directory
 - Creating projects
 - Creating folders and files
 
 ------------------------------------------------------------------------
-
-### Setting Up Working Directory
-
-- Working directory -\> where R will look for files (scripts, data, etc). Stay organized with all files and folders related to a project stored in one place.
-
-  - By default, it will be on your Desktop.
-
-  - Best practice is to use **R Project** to organize your files and data into projects.
-
-  - When using R Project, the working directory = project folder.
 
 ### Creating the project for this workshop
 
@@ -116,9 +103,13 @@ Firstly, we need to be comfortable with the RStudio interface. We will use the R
 
 2.  Enter `intro-r-socsci` as the name for this new folder (or "directory") and choose where you want to put this folder, e.g. `Desktop` or `Documents` if you are on Windows. This will be your working directory for the rest of the workshop!
 
+Projects will handle the working directory for you, ensuring that you're in the correct folder as you continue your project. 
+
 ------------------------------------------------------------------------
 
 ### Creating folders inside our working directory
+
+Create the following three folders:
 
 - `data` - we will save our raw data here. **It's best practice to keep the data here untouched.**
 
@@ -126,17 +117,12 @@ Firstly, we need to be comfortable with the RStudio interface. We will use the R
 
 - `fig-output` - we will save all the graphics we created here!
 
-### Notes
+## Note about file names and locations
 
-Don't:
-
-- Don't put your R projects inside your OneDrive folder as that may cause issues sometimes.
+- if possible, don't put your R projects inside your OneDrive folder as that may cause issues sometimes.
 
 - Folder/file names should avoid spaces, symbols, and special characters. Prefer folder/file names that are all in lower case.
 
-Do:
-
-- If for some reason your working directory is not what it should be change the working directory in the RStudio interface by navigating in the file browser to where your working directory should be, clicking on the blue gear icon “More”, and selecting “Set As Working Directory”.
 
 # Let's Code!
 
@@ -416,7 +402,7 @@ satisfaction_scores <- c(8, 7, 9, 6, 8)
 urban_rural <- c("Urban", "Rural", "Urban", "Urban", "Rural")
 ```
 
-## Vector Manipulations: Retrieve and update items
+## Vector Manipulations: Retrieve items
 
 Retrieve the first country in the vector
 
@@ -425,28 +411,20 @@ Retrieve the first country in the vector
 countries[1]
 ```
 
-Retrieves the first three satisfaction scores
+Retrieves the first three satisfaction scores - use `:`
 
 ```{r}
 #| echo: true
 satisfaction_scores[1:3]
 ```
 
-Retrieves the first and the third satisfaction scores
+Retrieves the first and the third satisfaction scores - use `c()`
 
 ```{r}
 #| echo: true
 satisfaction_scores[c(1,3)]
 ```
 
-Update the first satisfaction score
-
-```{r}
-#| echo: true
-
-satisfaction_scores[1] <- 7
-print(satisfaction_scores)
-```
 
 ## Why square brackets and not round brackets?
 
@@ -477,24 +455,7 @@ print(criteria)
 satisfaction_scores[criteria]
 ```
 
-## Vector Manipulations: Handle NA values
 
-- NA values indicate null values, or the absence of a value (0 is still a value!)
-
-- Summary functions like `mean` needs you to include argument called `na.rm` on how you want it to be handled.
-
-Survey data often contains missing values (NA):
-
-```{r}
-#| echo: true
-financial_satisfaction <- c(8, 7, NA, 6, 9, NA, 7)
-
-# By default, mean() will return NA if there are any NA values
-mean(financial_satisfaction)
-
-# Remove NA values before calculating mean by including na.rm = TRUE
-mean(financial_satisfaction, na.rm = TRUE)
-```
 
 ## Data Structures in R: Dataframe
 
@@ -518,7 +479,7 @@ print(survey_data)
 
 For this workshop, we will try loading a dataset from a file into a dataframe!
 
-Go to the course website and go to the ['Dataset'](https://smu-libraries.github.io/r-socsci/dataset.html) tab to download the data file and information about this WVS data
+Go to the course website and go to the ['Dataset'](https://smu-libraries.github.io/r-socsci/dataset.html) tab to download the data file and information about this synthetic WVS data
 
 Download this CSV and save it under your `data` folder in your R project!
 
@@ -548,54 +509,32 @@ Before use read_csv install and load package tidyverse. Install the package only
 library(tidyverse)
 
 wvs_data <- read_csv("data/wvs-4-countries.csv")
-head(wvs_data)
+str(wvs_data)
 ```
 
 Make sure to save the CSV file in your data folder! (No auto save)
 
 ## Exploring the WVS Dataset
 
-```{r}
-#| echo: true
-#| output: false
-#| eval: false
-
-dim(wvs_data) # <1>
-names(wvs_data) # <2>
-str(wvs_data) # <3>
-summary(wvs_data) # <4> 
-head(wvs_data, n=5) # <5>
-tail(wvs_data, n=5) # <6>
-```
-
-1.  return a vector of number of rows and columns
-2.  inspect columns
-3.  inspect structure
-4.  print the summary stats of the entire dataframe
-5.  view the first 5 rows
-6.  view the last 5 rows
-
-## Basic dataframe manipulations: Retrieving values
-
-Some basic dataframe functions before we move on to data wrangling next week:
+We already saw `str()` on the previous slide. Here's how to peek at the rows and pull out a column:
 
 ```{r}
 #| echo: true
 #| output: false
 #| eval: false
 
-wvs_data["country"] # <1>
-wvs_data$country # <2>
-wvs_data[3]  # <3>
-wvs_data[1, 4] # <4> 
-wvs_data[3, ] # <5>
+head(wvs_data, n=5) # <1>
+wvs_data["country"] # <2>
+wvs_data$country # <3>
 ```
 
-1.  retrieve column by column name (returns as tibble/dataframe)
-2.  another way to retrieve column by name (returns as vector)
-3.  retrieve column by index
-4.  get a cell at this row, column coord
-5.  get an entire row
+1.  view the first 5 rows
+2.  retrieve column by column name (returns as tibble/dataframe)
+3.  another way to retrieve column by name (returns as vector). We'll use this one a lot!
+
+::: aside
+More ways to explore a dataframe and retrieve values are in the Appendix.
+:::
 
 ## Data Structures in R: Factors
 
@@ -700,6 +639,28 @@ Check. Did you...
 
 - Packages: Collections of functions and data to perform tasks. Need to install and load packages.
 
+## Coming up next: why do we need to clean our data?
+
+Converting `country` and `education` into factors was our first taste of **data cleaning**: making the data reflect what it actually means. Next session is all about this, so here's why it matters:
+
+::: incremental
+- Researchers spend 60-80% of their time on data preparation - investing in proper wrangling upfront saves hours of debugging and rework later.
+- Poor data quality costs projects or organizations millions annually(!), and even one misclassified data point can skew entire analyses.
+- Clean data improves the workflow for statistical tests and can reveal hidden patterns that aren't visible in messy datasets
+- Well-documented data cleaning makes research transparent and reproducible, benefiting both future-you and collaborators.
+:::
+
+## Why do it in R? Can't I do this on excel?
+
+::: incremental
+- R code creates a permanent record of exactly what you did - Excel clicks and manual edits are hard to track and reproduce (unless you note down what you did).
+- R handles dates, times, text, and mixed data types much more reliably than Excel.
+- Excel can automatically "correct" your data in unwanted ways (like converting your dates from DDMMYY to MMDDYY)
+- Write the cleaning code once, apply it to multiple datasets or when data updates. Whereas Excel requires manual repetition of the same steps each time.
+- Complex joins, reshaping, and conditional operations that would take many Excel steps can be done in a few lines of R code.
+- R scripts can be easily shared, version controlled, and integrated into reproducible workflows
+:::
+
 # End of Session 1!
 
 Next Session: Data wrangling with `dplyr` and `tidyr` packages - we'll learn how to:
@@ -741,6 +702,36 @@ satisfaction_scores <- append(satisfaction_scores, 9, after = 2) # <4>
 3.  Add a score to the beginning
 4.  Insert a score at a specific position using append(vector_name, elements_to_be_added, from_the_position)
 
+## Appendix on Vector Manipulations: Handle NA values
+
+- NA values indicate null values, or the absence of a value (0 is still a value!)
+
+- Summary functions like `mean` needs you to include argument called `na.rm` on how you want it to be handled.
+
+Survey data often contains missing values (NA):
+
+```{r}
+#| echo: true
+financial_satisfaction <- c(8, 7, NA, 6, 9, NA, 7)
+
+# By default, mean() will return NA if there are any NA values
+mean(financial_satisfaction)
+
+# Remove NA values before calculating mean by including na.rm = TRUE
+mean(financial_satisfaction, na.rm = TRUE)
+```
+
+## Appendix on Vector Manipulations: Edit item
+
+Update the first satisfaction score
+
+```{r}
+#| echo: true
+
+satisfaction_scores[1] <- 7
+print(satisfaction_scores)
+```
+
 ## Appendix on Vector Manipulations: Remove items
 
 ```{r}
@@ -756,3 +747,45 @@ satisfaction_scores <- na.omit(satisfaction_scores) # <3>
 1.  Remove elements by index using "negative indexing"
 2.  Remove elements based on a condition using logical indexing. Remove these items which are FALSE.
 3.  Remove NA values from the vector
+
+## Appendix on Dataframes: More ways to explore
+
+```{r}
+#| echo: true
+#| output: false
+#| eval: false
+
+dim(wvs_data) # <1>
+names(wvs_data) # <2>
+str(wvs_data) # <3>
+summary(wvs_data) # <4>
+head(wvs_data, n=5) # <5>
+tail(wvs_data, n=5) # <6>
+```
+
+1.  return a vector of number of rows and columns
+2.  inspect columns
+3.  inspect structure
+4.  print the summary stats of the entire dataframe
+5.  view the first 5 rows
+6.  view the last 5 rows
+
+## Appendix on Dataframes: More ways to retrieve values
+
+```{r}
+#| echo: true
+#| output: false
+#| eval: false
+
+wvs_data["country"] # <1>
+wvs_data$country # <2>
+wvs_data[3]  # <3>
+wvs_data[1, 4] # <4>
+wvs_data[3, ] # <5>
+```
+
+1.  retrieve column by column name (returns as tibble/dataframe)
+2.  another way to retrieve column by name (returns as vector)
+3.  retrieve column by index
+4.  get a cell at this row, column coord
+5.  get an entire row

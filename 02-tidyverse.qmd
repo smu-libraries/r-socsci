@@ -45,25 +45,6 @@ wvs_data <- read_csv("data/wvs-4-countries.csv")
 glimpse(wvs_data)
 ```
 
-## Why do we need to clean our data?
-
-::: incremental
-- Researchers spend 60-80% of their time on data preparation - investing in proper wrangling upfront saves hours of debugging and rework later.
-- Poor data quality costs projects or organizations millions annually(!), and even one misclassified data point can skew entire analyses.
-- Clean data improves the workflow for statistical tests and can reveal hidden patterns that aren't visible in messy datasets
-- Well-documented data cleaning makes research transparent and reproducible, benefiting both future-you and collaborators.
-:::
-
-## Why do it in R? Can't I do this on excel?
-
-::: incremental
-- R code creates a permanent record of exactly what you did - Excel clicks and manual edits are hard to track and reproduce (unless you note down what you did).
-- R handles dates, times, text, and mixed data types much more reliably than Excel.
-- Excel can automatically "correct" your data in unwanted ways (like converting your dates from DDMMYY to MMDDYY)
-- Write the cleaning code once, apply it to multiple datasets or when data updates. Whereas Excel requires manual repetition of the same steps each time.
-- Complex joins, reshaping, and conditional operations that would take many Excel steps can be done in a few lines of R code.
-- R scripts can be easily shared, version controlled, and integrated into reproducible workflows
-:::
 
 ## What do I need to know before we begin?
 
