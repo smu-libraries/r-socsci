@@ -5,6 +5,14 @@ format: html
 
 For this workshop, we will be using dataset stored in a CSV file called `wvs-4-countries.csv`.
 
+::: {.callout-important appearance="simple"}
+## This is synthetic data
+
+`wvs-4-countries.csv` is a **synthetic** dataset modelled on the World Values Survey (WVS) Wave 7. It has the same variables, value ranges and overall patterns as the real data, but **every row is computer-generated: none of them is a real survey respondent**. The original WVS microdata can't be redistributed, so we use this stand-in for teaching.
+
+Results you get from this file will be close to, but not the same as, results from the real WVS. Please don't cite findings from it in your own research; download the official data from the [WVS website](https://www.worldvaluessurvey.org/WVSDocumentationWV7.jsp) instead.
+:::
+
 ### What is a CSV?
 
 A CSV (Comma-Separated Values) file is a type of file that stores data in a plain text format. Each line in the file represents a row of data, and within each row, individual pieces of data (like numbers or words) are separated by commas.
@@ -30,7 +38,7 @@ Save this file inside the `data` folder that we create together in Session 1, an
 
 The World Values Survey (<www.worldvaluessurvey.org>) is a global network of social scientists studying changing values and their impact on social and political life, led by an international team of scholars, with the WVS association and secretariat headquartered in Stockholm, Sweden.
 
-The actual questionnaire consists of over 200 questions with respondents from various countries. For the purpose of this workshop, we will use 15 variables/questions with respondents from four countries: Hong Kong SAR, Indonesia, Malaysia, and Turkey. Each country contributes 1,313 respondents, for a total of 5,252 rows. The 15 variables are:
+The actual questionnaire consists of over 200 questions with respondents from various countries. For the purpose of this workshop, our synthetic dataset mimics 15 variables/questions for four countries: Hong Kong SAR, Indonesia, Malaysia, and Turkey. Each country has 1,313 (synthetic) respondents, for a total of 5,252 rows. A small number of values are deliberately left missing, just like in real survey data. The 15 variables are:
 
 `country`
 
@@ -39,7 +47,7 @@ The actual questionnaire consists of over 200 questions with respondents from va
 
 `respondent_id`
 
-:   Numeric identifier unique to each survey respondent
+:   Numeric identifier unique to each (synthetic) respondent. These IDs are made up and don't match any real WVS respondent ID
 
 `age`
 
@@ -61,8 +69,8 @@ The actual questionnaire consists of over 200 questions with respondents from va
 
 `marital_status`
 
-:   Indicates current marital status: `Married`, `Single`, `Divorced`,
-    `Separated`, or `Widowed`
+:   Indicates current marital status: `Married`, `Living together as married`,
+    `Single`, `Divorced`, `Separated`, or `Widowed`
 
 `education`
 
@@ -109,10 +117,16 @@ The actual questionnaire consists of over 200 questions with respondents from va
     four sub-indices: defiance, disbelief, relativism, and scepticism.
 
 
-If you'd like to find out more about this data, including the original
+### How the synthetic data was made
+
+We generated the dataset from the real WVS Wave 7 responses for these four countries using the [`synthpop`](https://www.synthpop.org.uk/) R package, which learns how the variables relate to each other and then generates brand-new records from that model. Each country was synthesised separately so that differences between countries are kept. We checked that no synthetic row is identical to a real respondent's answers.
+
+If you'd like to find out more about the original survey, including the
 codebook and questionnaire, check out their homepage here:
 <https://www.worldvaluessurvey.org/WVSDocumentationWV7.jsp>
 
 ### References
+
+The synthetic data is derived from:
 
 Haerpfer, C., Inglehart, R., Moreno, A., Welzel, C., Kizilova, K., Diez-Medrano, J., Lagos, M., Norris, P., Ponarin, E. & Puranen B. (2022): World Values Survey Wave 7 (2017-2022) Cross-National Data-Set. Version: 4.0.0. World Values Survey Association. DOI: [doi.org/10.14281/18241.18](https://doi.org/10.14281/18241.18)

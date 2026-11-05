@@ -208,10 +208,10 @@ chisq.test(table(wvs_cleaned$education, wvs_cleaned$income_level))
 
 Report the statistic with its **degrees of freedom** and **sample size**, then the value and p:
 
-$$\chi^2(4,\ N = 5102) = 318.06,\ p < .001$$
+$$\chi^2(4,\ N = 5064) = 325.26,\ p < .001$$
 
-- `df` (4) and `X-squared` (318.06) come straight from the test output
-- $N$ (5102) is your total number of observations
+- `df` (4) and `X-squared` (325.26) come straight from the test output
+- $N$ (5064) is your total number of observations
 - For a table with $r$ rows and $c$ columns, $df = (r-1)(c-1)$
 
 # Both continuous → Correlation
@@ -309,10 +309,10 @@ cor.test(wvs_cleaned$emancipative_values,
 
 Report Pearson's correlation with its **degrees of freedom** in parentheses, the coefficient, and p:
 
-$$r(5100) = .46,\ p < .001$$
+$$r(5062) = .46,\ p < .001$$
 
-- `df` (5100) and `cor` (.46) are in the test output (here $df = N - 2$)
-- Good practice is to add the 95% CI too: *r*(5100) = .46, 95% CI [.44, .48], *p* < .001
+- `df` (5062) and `cor` (.46) are in the test output (here $df = N - 2$)
+- Good practice is to add the 95% CI too: *r*(5062) = .46, 95% CI [.43, .48], *p* < .001
 - *(APA rounds r to 2 decimals and drops the leading zero.)*
 
 ## Learning Check #1
@@ -439,10 +439,10 @@ Welch's t-test (also known as **unequal variances t-test**, is a more robust alt
 
 Report the **degrees of freedom**, the t statistic, and p:
 
-$$t(4547.9) = 23.42,\ p < .001$$
+$$t(4310.9) = 21.96,\ p < .001$$
 
 - Read `df` and `t` from the test output. With **Welch's** t-test the `df` is often a decimal — report it as shown.
-- Good practice is to also give each group's mean, e.g. urban (*M* = 0.39) vs rural (*M* = 0.28).
+- Good practice is to also give each group's mean, e.g. urban (*M* = 0.39) vs rural (*M* = 0.29).
 
 ::: {.callout-tip appearance="simple"}
 The same `t(df)` format is used for **every** t-test — see the next slides for the paired and one-sample versions.
@@ -599,9 +599,9 @@ t.test(wvs_cleaned$life_satisfaction,
 
 ## Reporting t in APA style (one-sample)
 
-$$t(5101) = 15.48,\ p < .001$$
+$$t(5063) = 14.65,\ p < .001$$
 
-Good practice is to also state the sample mean and the value it was compared against, e.g. the sample mean (*M* = 6.94) was significantly higher than the global average of 6.5.
+Good practice is to also state the sample mean and the value it was compared against, e.g. the sample mean (*M* = 6.91) was significantly higher than the global average of 6.5.
 
 ## Learning Check #2
 
@@ -696,9 +696,9 @@ The p-value is tiny — so there *is* a significant difference somewhere.
 
 Cite F with **both** degrees of freedom (the `country` df, then the `Residuals` df), the F value, and the p-value:
 
-$$F(3,\ 5098) = 360.00,\ p < .001$$
+$$F(3,\ 5060) = 318.25,\ p < .001$$
 
-- The numerator df (3) is from the `country` row, the denominator df (5098) from the `Residuals` row
+- The numerator df (3) is from the `country` row, the denominator df (5060) from the `Residuals` row
 - Write `p < .001` rather than R's `<2e-16`
 
 ## Side track: what *is* the F statistic?

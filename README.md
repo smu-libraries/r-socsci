@@ -20,7 +20,7 @@ Each session's slides are a [Quarto](https://quarto.org/) Reveal.js deck (`0X-*.
 
 ## The dataset
 
-All examples use a teaching extract of the [World Values Survey](https://www.worldvaluessurvey.org/) (Wave 7), covering four countries — **Hong Kong SAR, Indonesia, Malaysia, and Turkey** — with 15 selected variables. The raw file lives at [`data/wvs-4-countries.csv`](data/wvs-4-countries.csv); a cleaned version produced during the workshop is in [`data-output/`](data-output/). See [`dataset.qmd`](dataset.qmd) for the full data dictionary and source citation.
+All examples use a **synthetic** teaching dataset modelled on the [World Values Survey](https://www.worldvaluessurvey.org/) (Wave 7), covering four countries — **Hong Kong SAR, Indonesia, Malaysia, and Turkey** — with 15 selected variables. No row is a real respondent; the real WVS microdata isn't redistributed here. The raw file lives at [`data/wvs-4-countries.csv`](data/wvs-4-countries.csv); a cleaned version produced during the workshop is in [`data-output/`](data-output/). See [`dataset.qmd`](dataset.qmd) for the full data dictionary and source citation.
 
 Note that we may change the dataset from time to time, e.g. changing the country data used, or the variables used in the dataset. 
 

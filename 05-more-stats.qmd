@@ -148,11 +148,11 @@ summary(life_model1) #summarize the result
 
 Here is one possible way to narrate your result:
 
-> A linear regression analysis was conducted to assess the influence of secular values on life satisfaction in Hong Kong SAR, Indonesia, Malaysia, and Turkey. Secular values were a statistically significant, negative predictor of life satisfaction (B = -2.44, SE = 0.15, p \< 0.001).
+> A linear regression analysis was conducted to assess the influence of secular values on life satisfaction in Hong Kong SAR, Indonesia, Malaysia, and Turkey. Secular values were a statistically significant, negative predictor of life satisfaction (B = -1.95, SE = 0.15, p \< 0.001).
 
-> Because `secular_values` ranges from 0 to 1, the raw coefficient describes the change across the *entire* scale. It is easier to interpret in smaller steps: for each **0.1 increase** in secular values, life satisfaction decreases by about **0.24 units** (−2.44 × 0.1) — that is, more secular respondents reported slightly lower life satisfaction.
+> Because `secular_values` ranges from 0 to 1, the raw coefficient describes the change across the *entire* scale. It is easier to interpret in smaller steps: for each **0.1 increase** in secular values, life satisfaction decreases by about **0.20 units** (−1.95 × 0.1) — that is, more secular respondents reported slightly lower life satisfaction.
 
-> The model was statistically significant (F(1, 5100) = 256.13, p \< 0.001) but explained only about 4.8% of the variance in life satisfaction (R² = 0.048).
+> The model was statistically significant (F(1, 5062) = 167.71, p \< 0.001) but explained only about 3.2% of the variance in life satisfaction (R² = 0.032).
 
 ## Linear Regression: Multiple continuous predictors
 
@@ -172,9 +172,9 @@ summary(life_model2)
 
 ## Possible way to explain the result
 
-> A multiple regression analysis was conducted to examine how financial satisfaction and secular values predict life satisfaction. Financial satisfaction was a strong positive predictor (B = 0.52, SE = 0.01, p \< 0.001): for each one-unit increase in financial satisfaction (on the 1–10 scale), life satisfaction increased by about 0.52 units. Secular values were a significant negative predictor (B = -1.81, SE = 0.13, p \< 0.001); since this variable ranges 0–1, a 0.1 increase in secular values corresponds to about a 0.18-unit decrease in life satisfaction.
+> A multiple regression analysis was conducted to examine how financial satisfaction and secular values predict life satisfaction. Financial satisfaction was a strong positive predictor (B = 0.49, SE = 0.01, p \< 0.001): for each one-unit increase in financial satisfaction (on the 1–10 scale), life satisfaction increased by about 0.49 units. Secular values were a significant negative predictor (B = -1.51, SE = 0.13, p \< 0.001); since this variable ranges 0–1, a 0.1 increase in secular values corresponds to about a 0.15-unit decrease in life satisfaction.
 
-> The model was statistically significant (F(2, 5099) = 1405.49, p \< 0.001) and explained about 35.5% of the variance in life satisfaction (R² = 0.355).
+> The model was statistically significant (F(2, 5061) = 1190.51, p \< 0.001) and explained about 32.0% of the variance in life satisfaction (R² = 0.320).
 
 ## Reporting result: A sample regression table
 
@@ -269,9 +269,9 @@ summary(life_model3)
 
 Here is one possible way to narrate your result:
 
-> A linear regression analysis was conducted to examine how country predicts life satisfaction, with **Turkey as the reference group** (intercept = 6.48, SE = 0.06). Compared to Turkey, respondents in Indonesia reported significantly higher life satisfaction (B = 1.15, SE = 0.08, p \< 0.001), as did those in Malaysia (B = 0.51, SE = 0.08, p \< 0.001). Hong Kong SAR scored slightly higher, but the difference was not statistically significant (B = 0.14, SE = 0.08, p = 0.084).
+> A linear regression analysis was conducted to examine how country predicts life satisfaction, with **Turkey as the reference group** (intercept = 6.51, SE = 0.06). Compared to Turkey, respondents in Indonesia reported significantly higher life satisfaction (B = 1.02, SE = 0.08, p \< 0.001), as did those in Malaysia (B = 0.50, SE = 0.08, p \< 0.001). Hong Kong SAR scored slightly higher, but the difference was not statistically significant (B = 0.03, SE = 0.08, p = 0.675).
 
-> The model was statistically significant (F(3, 5098) = 88.22, p \< 0.001) but explained only about 4.9% of the variance in life satisfaction (R² = 0.049).
+> The model was statistically significant (F(3, 5060) = 75.90, p \< 0.001) but explained only about 4.3% of the variance in life satisfaction (R² = 0.043).
 
 ## Categorical predictor: changing the reference
 
@@ -470,9 +470,9 @@ There are several pseudo-R² flavors (McFadden, Cox-Snell, …). Pick one and be
 
 *(The intercept isn't typically interpreted as an odds ratio, so we'll ignore that for now)*
 
-> A logistic regression was performed to ascertain the effects of freedom of choice on the likelihood that individuals will be satisfied with life versus not satisfied. The logistic regression model was statistically significant, χ²(1, N = 5102) = 906.91, p \< .001.
+> A logistic regression was performed to ascertain the effects of freedom of choice on the likelihood that individuals will be satisfied with life versus not satisfied. The logistic regression model was statistically significant, χ²(1, N = 5064) = 809.31, p \< .001.
 
-> The model explained about 22.2% (Nagelkerke R²) of the variance in life satisfaction. Freedom of choice was associated with an **increased** likelihood of being satisfied with life (OR = 1.58, 95% CI \[1.53, 1.63\], p \< .001), indicating that for each one-unit increase in freedom of choice (1-10), the odds of being satisfied with life increased by about 58%.
+> The model explained about 20.1% (Nagelkerke R²) of the variance in life satisfaction. Freedom of choice was associated with an **increased** likelihood of being satisfied with life (OR = 1.53, 95% CI \[1.48, 1.58\], p \< .001), indicating that for each one-unit increase in freedom of choice (1-10), the odds of being satisfied with life increased by about 53%.
 
 ::: aside
 More on interpreting Odds Ratio: <https://stats.oarc.ucla.edu/other/mult-pkg/faq/general/faq-how-do-i-interpret-odds-ratios-in-logistic-regression/>
@@ -550,9 +550,9 @@ DescTools::PseudoR2(life_model6,
 
 *(The intercept isn't typically interpreted as an odds ratio, so we'll ignore that for now)*
 
-> A logistic regression was performed to ascertain the effects of marital status on the likelihood that individuals will be satisfied with life versus not satisfied. The logistic regression model was statistically significant, χ²(5, N = 5102) = 43.8, p \< .001.
+> A logistic regression was performed to ascertain the effects of marital status on the likelihood that individuals will be satisfied with life versus not satisfied. The logistic regression model was statistically significant, χ²(5, N = 5064) = 33.9, p \< .001.
 
-> The model explained about 1.2% of the variance in life satisfaction (Nagelkerke R² ≈ 0.012 — read it off the `PseudoR2()` output). Compared to **single** respondents (the reference group), **married** respondents had significantly higher odds of being satisfied with life (OR = 1.47, 95% CI \[1.29, 1.67\], p \< .001) — roughly 47% higher odds. None of the other categories (widowed, divorced, separated, or living together) differed significantly from single respondents (all p \> .05).
+> The model explained about 0.9% of the variance in life satisfaction (Nagelkerke R² ≈ 0.009 — read it off the `PseudoR2()` output). Compared to **single** respondents (the reference group), **married** respondents had significantly higher odds of being satisfied with life (OR = 1.43, 95% CI \[1.26, 1.62\], p \< .001) — roughly 43% higher odds. None of the other categories (widowed, divorced, separated, or living together) differed significantly from single respondents (all p \> .05).
 
 ::: aside
 More on logistic regression: <https://stats.oarc.ucla.edu/r/dae/logit-regression/>

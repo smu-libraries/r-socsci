@@ -101,7 +101,7 @@ wvs_cleaned |>
 
 How we can report this:
 
-*"Respondents' ages range from 18 to 95 (M = 41.05, SD = 14.32). The median of 39 is slightly below the mean, hinting at a mild right skew. The middle 50% of respondents are aged roughly 29 to 52 (IQR = 23)."*
+*"Respondents' ages range from 18 to 95 (M = 40.82, SD = 14.37). The median of 38 is slightly below the mean, hinting at a mild right skew. The middle 50% of respondents are aged roughly 29 to 52 (IQR = 23)."*
 
 ::: aside
 Want each measure explained step by step, plus how to get the mode? See the Appendix.
@@ -143,8 +143,8 @@ skewness(wvs_cleaned$age, na.rm = TRUE)
 kurtosis(wvs_cleaned$age, na.rm = TRUE)
 ```
 
-- **Skewness ≈ 0.43**: a mild right skew, i.e. a few older respondents pull the mean above the median. Close to 0 means roughly symmetric.
-- **Kurtosis ≈ 2.49**: a bit below 3 (the normal distribution), so ages are spread fairly evenly rather than sharply peaked.
+- **Skewness ≈ 0.47**: a mild right skew, i.e. a few older respondents pull the mean above the median. Close to 0 means roughly symmetric.
+- **Kurtosis ≈ 2.56**: a bit below 3 (the normal distribution), so ages are spread fairly evenly rather than sharply peaked.
 
 ## Anatomy of ggplot code
 
@@ -661,7 +661,7 @@ R doesn't have a built-in function for mode, so we need the `DescTools` package 
 
 How we can interpret / report this:
 
-*"The average age of respondents in this sample is 41.05 years (mean), with a median of 39 years. The mean being slightly higher than the median suggests a mild right skew in the age distribution, i.e. there are some older respondents pulling the average upward. The most frequently occurring age is 55 years, indicating a notable cluster of participants in their mid-50s."*
+*"The average age of respondents in this sample is 40.82 years (mean), with a median of 38 years. The mean being slightly higher than the median suggests a mild right skew in the age distribution, i.e. there are some older respondents pulling the average upward. The most frequently occurring age is 55 years, indicating a notable cluster of participants in their mid-50s."*
 
 ## Detailed: Measures of Variability or Dispersion
 
@@ -686,10 +686,10 @@ cat("between: ", quantile(wvs_cleaned$age, probs = c(0.25, 0.75)))
 
 How we can interpret / report this:
 
-*"The age distribution of this sample is fairly wide spread. With a standard deviation of 14.31988, suggesting that most individuals' ages deviate from the mean by approximately 14.32 years. The range of ages spans from 18 to 95 years, which covers a wide range of age groups within the sample. The IQR, which represents the middle 50% of respondents, fall within a 23-year band (roughly ages 29 to 52)"*
+*"The age distribution of this sample is fairly wide spread. With a standard deviation of 14.36836, suggesting that most individuals' ages deviate from the mean by approximately 14.37 years. The range of ages spans from 18 to 95 years, which covers a wide range of age groups within the sample. The IQR, which represents the middle 50% of respondents, fall within a 23-year band (roughly ages 29 to 52)"*
 
 ## Detailed: Distribution Shape
 
 How we can interpret / report the skewness and kurtosis of `age`:
 
-*"The age distribution shows a mild positive skew (skewness = 0.43), indicating a slight lean toward younger ages with some older respondents pulling the mean (41.05 years) above the median (39 years). The skew is modest enough to be considered approximately symmetric. The kurtosis of 2.49 is slightly below the normal distribution benchmark of 3, indicating a platykurtic distribution, i.e. ages are somewhat more evenly spread rather than sharply peaked around the mean."*
+*"The age distribution shows a mild positive skew (skewness = 0.47), indicating a slight lean toward younger ages with some older respondents pulling the mean (40.82 years) above the median (38 years). The skew is modest enough to be considered approximately symmetric. The kurtosis of 2.56 is slightly below the normal distribution benchmark of 3, indicating a platykurtic distribution, i.e. ages are somewhat more evenly spread rather than sharply peaked around the mean."*
